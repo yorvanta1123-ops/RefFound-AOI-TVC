@@ -1,0 +1,48 @@
+{
+  "per_slot_r0": {
+    "roc": 86.12,
+    "pr": 55.63,
+    "r30": 31.37,
+    "match_ms_per_board": 26.03
+  },
+  "per_slot_r1": {
+    "roc": 88.39,
+    "pr": 62.66,
+    "r30": 37.64,
+    "match_ms_per_board": 80.95
+  },
+  "per_slot_r2": {
+    "roc": 88.99,
+    "pr": 66.11,
+    "r30": 42.8,
+    "match_ms_per_board": 189.62
+  },
+  "per_slot_r3": {
+    "roc": 88.78,
+    "pr": 66.9,
+    "r30": 44.28,
+    "match_ms_per_board": 354.31
+  },
+  "per_slot_global": {
+    "roc": 88.96,
+    "pr": 69.53,
+    "r30": 45.02,
+    "match_ms_per_board": 97.8
+  },
+  "bootstrap_r2_vs_global": {
+    "delta_pr_pp": -3.34,
+    "ci95_pr": [
+      -5.83,
+      -0.92
+    ],
+    "p_pr": 0.011
+  },
+  "bootstrap_r2_vs_r0": {
+    "delta_pr_pp": 10.18,
+    "ci95_pr": [
+      5.85,
+      14.42
+    ],
+    "p_pr": 0.0
+  }
+}

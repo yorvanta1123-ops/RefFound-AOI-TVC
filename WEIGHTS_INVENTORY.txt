@@ -1,0 +1,27 @@
+# RefFound-AOI Trained Checkpoint Inventory (v1.0-tvc-submission)
+# Release Archive: tvc_nested_e2e_20weights.tar.gz
+# Archive Size (bytes): 102742770
+# Archive SHA-256: f0db4045134b69c452057b5a9d26299945d160c79243ac455a30e934daefd8e5
+# Download: https://github.com/yorvanta1123-ops/RefFound-AOI-TVC/releases/tag/v1.0-tvc-submission
+
+## Archive Contents (20 per-fold fresh-retrained checkpoints for Table 3(b))
+53bfcb142b8753cf55af5d2ed13c26cf1d900a525748eb2a5f087a5c3637f31f     3712003  nested_e2e_weights/fresh_fdss_fold0.pt
+9a4b38c3d30bf2a98bcf0fa38fd2db7a72e7422916afe2cd01fababbaaf45caf     3712003  nested_e2e_weights/fresh_fdss_fold1.pt
+760d80ea8fd9c4799e9feb2541588cf31ddbd9076a1c60596b6473cf8c269119     3712003  nested_e2e_weights/fresh_fdss_fold2.pt
+93006617cbe8bba06e18484b5bff442ac6e74e7d674a98feed0c9ff12151a238     3712003  nested_e2e_weights/fresh_fdss_fold3.pt
+b8c154c306277e9d82cdfcfbc667dfe13d2d173ba685159afa8e6d94d0cd464f     3712003  nested_e2e_weights/fresh_fdss_fold4.pt
+b94fc6dcf4192320e3b71b987e81180ffdd43bc576b4333a690cb0f06e8a125b     5470355  nested_e2e_weights/fresh_hr224_fold0.pt
+2231304ed2e1a8da0015a0e25d20fc30e34c982971cb9f363126d9f434334cac     5470355  nested_e2e_weights/fresh_hr224_fold1.pt
+4539d44d463166a12e61ce9c60a16d6b40d3124fd0c2e754fe2b5e581ec0998b     5470355  nested_e2e_weights/fresh_hr224_fold2.pt
+1806c1b12b0f81154016b8e854959804d2c48ffefb38ab62add308c92be25bfc     5470355  nested_e2e_weights/fresh_hr224_fold3.pt
+14a86bfa2ad36df292907d7d20e03e29d322f07ae70a89d49065b24c9423f3ac     5470355  nested_e2e_weights/fresh_hr224_fold4.pt
+c6f6c6752d48f2594bb32568228965aba0a323789dd9dc8784c4de9b4ed21723     6588265  nested_e2e_weights/fresh_sod128_fold0.pt
+22b53aa64752ba8769bc929a3ed7734e26d9a7f9d249090a8ccc241f77c816bf     6588265  nested_e2e_weights/fresh_sod128_fold1.pt
+762fa9591c66e38c091a59c2bdbbbd9d131217833b4abb71c889b56d77532535     6588265  nested_e2e_weights/fresh_sod128_fold2.pt
+27532c15f4bf45b073baeaa439b651527c5a6bf9f2f58be58532e50af64e027e     6588265  nested_e2e_weights/fresh_sod128_fold3.pt
+756a64c1a4dfd0cdaf93406d4fa29a1230bdf5ac1b7990db1b2b2a630ec2e0c5     6588265  nested_e2e_weights/fresh_sod128_fold4.pt
+092afdc180314a340a4e15fcce654b48c3a67575ce08d0bc3ddefbc7b9f02b97     6588265  nested_e2e_weights/fresh_sod192_fold0.pt
+e2d6d482d6241989b3a44425423f15f456edca13257b6bf42596ffbb1359ff68     6588265  nested_e2e_weights/fresh_sod192_fold1.pt
+b1c66408253070f1bbb5f7e255095566c2365f3ebf8a4091985667fd3899d8ba     6588265  nested_e2e_weights/fresh_sod192_fold2.pt
+a53e8e67c325fb5b0877c40911b9596fa2828c3263170d62b4be0f0a5298aa7e     6588265  nested_e2e_weights/fresh_sod192_fold3.pt
+cef5a736aeebf6d53e39022b736464c41b4c1ebc057b734c739fa2dfc2d05130     6588265  nested_e2e_weights/fresh_sod192_fold4.pt

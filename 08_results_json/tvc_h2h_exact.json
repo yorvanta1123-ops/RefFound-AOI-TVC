@@ -1,0 +1,236 @@
+{
+  "Branch1_SOD_HR_Optical": {
+    "roc": 97.77,
+    "pr": 92.74,
+    "pooled_fp10": {
+      "recall": 70.48,
+      "tp": 191,
+      "fp": 10,
+      "correct_slot_brds": 113,
+      "mislocated_brds": 0,
+      "nrm_brds_fa": 4,
+      "glare_fp": 3,
+      "dmg_recall": 75.71,
+      "deb_recall": 62.04
+    },
+    "pooled_fp30": {
+      "recall": 80.07,
+      "tp": 217,
+      "fp": 30,
+      "correct_slot_brds": 125,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 6,
+      "glare_fp": 4,
+      "dmg_recall": 83.62,
+      "deb_recall": 75.0
+    },
+    "locked_198": {
+      "target_fpr": 1.98,
+      "tp": 217,
+      "recall": 80.07,
+      "fp": 35,
+      "actual_fpr": 2.3,
+      "correct_slot_brds": 126,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 8,
+      "glare_fp": 4,
+      "dmg_recall": 84.75,
+      "deb_recall": 74.07
+    },
+    "locked_165": {
+      "target_fpr": 1.65,
+      "tp": 207,
+      "recall": 76.38,
+      "fp": 28,
+      "actual_fpr": 1.84,
+      "correct_slot_brds": 120,
+      "mislocated_brds": 1,
+      "nrm_brds_fa": 6,
+      "glare_fp": 4,
+      "dmg_recall": 81.92,
+      "deb_recall": 68.52
+    },
+    "dmg_pr": 88.02,
+    "deb_pr": 70.48
+  },
+  "RefFound_AOI_Lite": {
+    "roc": 98.03,
+    "pr": 93.66,
+    "pooled_fp10": {
+      "recall": 74.17,
+      "tp": 201,
+      "fp": 10,
+      "correct_slot_brds": 117,
+      "mislocated_brds": 1,
+      "nrm_brds_fa": 4,
+      "glare_fp": 2,
+      "dmg_recall": 79.66,
+      "deb_recall": 65.74
+    },
+    "pooled_fp30": {
+      "recall": 85.61,
+      "tp": 232,
+      "fp": 30,
+      "correct_slot_brds": 132,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 8,
+      "glare_fp": 3,
+      "dmg_recall": 88.7,
+      "deb_recall": 81.48
+    },
+    "locked_198": {
+      "target_fpr": 1.98,
+      "tp": 229,
+      "recall": 84.5,
+      "fp": 35,
+      "actual_fpr": 2.3,
+      "correct_slot_brds": 129,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 10,
+      "glare_fp": 3,
+      "dmg_recall": 88.14,
+      "deb_recall": 79.63
+    },
+    "locked_165": {
+      "target_fpr": 1.65,
+      "tp": 227,
+      "recall": 83.76,
+      "fp": 30,
+      "actual_fpr": 1.97,
+      "correct_slot_brds": 128,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 9,
+      "glare_fp": 3,
+      "dmg_recall": 87.01,
+      "deb_recall": 79.63
+    },
+    "dmg_pr": 89.07,
+    "deb_pr": 74.47
+  },
+  "RefFound_AOI_Lite_FDSS": {
+    "roc": 97.97,
+    "pr": 93.62,
+    "pooled_fp10": {
+      "recall": 74.17,
+      "tp": 201,
+      "fp": 10,
+      "correct_slot_brds": 117,
+      "mislocated_brds": 1,
+      "nrm_brds_fa": 4,
+      "glare_fp": 2,
+      "dmg_recall": 79.66,
+      "deb_recall": 65.74
+    },
+    "pooled_fp30": {
+      "recall": 85.98,
+      "tp": 233,
+      "fp": 30,
+      "correct_slot_brds": 132,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 8,
+      "glare_fp": 3,
+      "dmg_recall": 88.7,
+      "deb_recall": 82.41
+    },
+    "locked_198": {
+      "target_fpr": 1.98,
+      "tp": 230,
+      "recall": 84.87,
+      "fp": 35,
+      "actual_fpr": 2.3,
+      "correct_slot_brds": 129,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 10,
+      "glare_fp": 3,
+      "dmg_recall": 88.14,
+      "deb_recall": 80.56
+    },
+    "locked_165": {
+      "target_fpr": 1.65,
+      "tp": 228,
+      "recall": 84.13,
+      "fp": 30,
+      "actual_fpr": 1.97,
+      "correct_slot_brds": 128,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 9,
+      "glare_fp": 3,
+      "dmg_recall": 87.57,
+      "deb_recall": 79.63
+    },
+    "dmg_pr": 89.53,
+    "deb_pr": 75.27
+  },
+  "RefFound_AOI_Full": {
+    "roc": 98.09,
+    "pr": 93.71,
+    "pooled_fp10": {
+      "recall": 76.38,
+      "tp": 207,
+      "fp": 10,
+      "correct_slot_brds": 119,
+      "mislocated_brds": 1,
+      "nrm_brds_fa": 4,
+      "glare_fp": 2,
+      "dmg_recall": 81.36,
+      "deb_recall": 69.44
+    },
+    "pooled_fp30": {
+      "recall": 85.61,
+      "tp": 232,
+      "fp": 30,
+      "correct_slot_brds": 130,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 8,
+      "glare_fp": 3,
+      "dmg_recall": 88.7,
+      "deb_recall": 81.48
+    },
+    "locked_198": {
+      "target_fpr": 1.98,
+      "tp": 228,
+      "recall": 84.13,
+      "fp": 33,
+      "actual_fpr": 2.17,
+      "correct_slot_brds": 128,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 9,
+      "glare_fp": 3,
+      "dmg_recall": 88.7,
+      "deb_recall": 77.78
+    },
+    "locked_165": {
+      "target_fpr": 1.65,
+      "tp": 224,
+      "recall": 82.66,
+      "fp": 31,
+      "actual_fpr": 2.04,
+      "correct_slot_brds": 126,
+      "mislocated_brds": 2,
+      "nrm_brds_fa": 8,
+      "glare_fp": 3,
+      "dmg_recall": 87.01,
+      "deb_recall": 76.85
+    },
+    "dmg_pr": 90.05,
+    "deb_pr": 74.55
+  },
+  "bootstrap_Lite_vs_Branch1": {
+    "delta_pr_pp": 0.92,
+    "p_pr": 0.031,
+    "ci95_pr": [
+      0.11,
+      1.71
+    ],
+    "p_r30": 0.07
+  },
+  "bootstrap_LiteFDSS_vs_Branch1": {
+    "delta_pr_pp": 0.88,
+    "p_pr": 0.043,
+    "ci95_pr": [
+      0.03,
+      1.74
+    ],
+    "p_r30": 0.063
+  }
+}
