@@ -19,6 +19,17 @@ Official code, board-grouped 5-fold splits, evaluation JSON logs, VisA public PC
 | `WEIGHTS_INVENTORY.txt` | Complete checkpoint inventory with byte sizes and SHA-256 checksums for the 20 independently retrained fold checkpoints. |
 | `SHA256SUMS.txt` | SHA-256 checksums for all tracked repository files and the release weights archive. |
 
+## Direct Artifact-to-File Mapping (Manuscript Traceability)
+
+| Manuscript Claim / Table | Exact Repository Path |
+| :--- | :--- |
+| Board-grouped 5-fold splitting & upper-1.65% / Q85 threshold-locking code | `05_tvc_a5000_experiments/exp_tvc_strict_nested_e2e.py`, `05_tvc_a5000_experiments/exp_tvc_reviewer_controls.py` |
+| Registration shift stats (`stage2_shift_stats`), Table 2(a), & Fig. 6 perturbation tests | `01_lot1_and_registration/exp_part10b_strict_perfold_a5000.py`, `08_results_json/dsp_part10b_strict_perfold_a5000.json` |
+| Table 2(b) controlled 2×2 & same-slot global vs. local search ablations | `05_tvc_a5000_experiments/exp_tvc_2x2_exact.py`, `05_tvc_a5000_experiments/exp_tvc_global_vs_local.py`, `08_results_json/tvc_2x2_exact.json`, `08_results_json/tvc_global_vs_local.json` |
+| Table 3(a)–(c) head-to-head, fresh single-seed retraining, & board-level Q85 controls | `05_tvc_a5000_experiments/exp_tvc_h2h_exact.py`, `08_results_json/tvc_h2h_exact.json`, `08_results_json/tvc_reviewer_controls.json`, `08_results_json/tvc_strict_nested_e2e.json` |
+| Table 5 & Fig. 8 VisA `pcb1–pcb4` evaluation, ViT layer depth, & FDSS-Net ablation | `06_sota_baselines_and_visa/download_visa_pcb.py`, `06_sota_baselines_and_visa/exp_part6_visa_public_eval.py`, `06_sota_baselines_and_visa/exp_part12a_visa_pixel_pro_a5000.py`, `05_tvc_a5000_experiments/exp_tvc_a5000_suite.py`, `08_results_json/tvc_a5000_results.json` |
+| 20 trained per-fold checkpoints (Table 3(b)) & SHA-256 inventory | [Release `v1.0-tvc-submission`](https://github.com/yorvanta1123-ops/RefFound-AOI-TVC/releases/tag/v1.0-tvc-submission), `WEIGHTS_INVENTORY.txt`, `SHA256SUMS.txt` |
+
 ## Trained Model Weights
 
 - **20 Independent Per-Fold Checkpoints (Table 3(b))**: Download `tvc_nested_e2e_20weights.tar.gz` (102.7 MB; SHA-256: `f0db4045134b69c452057b5a9d26299945d160c79243ac455a30e934daefd8e5`) from [GitHub Release `v1.0-tvc-submission`](https://github.com/yorvanta1123-ops/RefFound-AOI-TVC/releases/tag/v1.0-tvc-submission).
