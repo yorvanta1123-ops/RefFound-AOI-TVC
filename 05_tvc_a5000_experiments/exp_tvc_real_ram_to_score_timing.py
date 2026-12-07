@@ -512,6 +512,10 @@ with open(CSV_IN, "r", encoding="utf-8") as fp:
             }
 
 # 4. Run 5 warmup boards + 30 timed boards for BOTH 1x and 4x TTA
+#    (a) Stage-level breakdown + score/alarm parity against published 1,790-row CSV
+#    (b) Separate UNBROKEN single-stopwatch RAM-to-alarm wall-clock passes per configuration
+#        (including Stage 1, Stage 2 + photometric gain, H2D transfer, GPU inference/bank match,
+#        logit fusion, and locked threshold alarm decision)
 timing_summary = {
     "gpu": torch.cuda.get_device_name(0),
     "outer_fold_benchmarked": 0,
@@ -521,18 +525,81 @@ timing_summary = {
     "real_bank_sizes_per_slot": bank_sizes,
     "configurations": {},
     "parity_vs_published_csv_max_abs_diff": {},
+    "alarm_flips_vs_published_csv": {},
 }
 
-torch.cuda.reset_peak_memory_stats(device)
-for tta_sfx, use_4x in [("1x", False), ("4x", True)]:
-    stages = {k: [] for k in ["stage1_cpu_ms", "stage2_phot_cpu_ms", "branch1_gpu_ms", "fdss_gpu_ms", "found_extract_gpu_ms", "bank_match_gpu_ms", "reshead_gpu_ms", "fusion_thr_cpu_ms"]}
-    totals = {k: [] for k in ["Branch1_Nested", "Lite_Scalar_Nested", "Lite_Residual_Nested", "Lite_Residual_FDSS_Nested"]}
-    max_diffs = {k: 0.0 for k in totals}
+def run_single_config_e2e(raw_bgr, cfg_name, use_4x, tta_sfx):
+    Q10, _, _ = preprocess_raw_board(raw_bgr)
+    qt = torch.from_numpy(Q10).to(device)
+    flips_list = ([], [3], [2], [2, 3]) if use_4x else ([],)
+    s128_l, s192_l, hr22_l = [], [], []
+    with torch.no_grad():
+        for flips in flips_list:
+            q_t = torch.flip(qt, dims=flips) if flips else qt
+            m_t = torch.flip(med_t, dims=flips) if flips else med_t
+            md_t = torch.flip(mad_t, dims=flips) if flips else mad_t
+            with torch.amp.autocast("cuda"):
+                l1, _ = m_s128(build_15ch_gpu(q_t, m_t, md_t, 128, 256))
+                l2, _ = m_s192(build_15ch_gpu(q_t, m_t, md_t, 192, 384))
+                l3, _ = m_hr22(build_17ch_gpu(q_t, m_t, md_t))
+            for ll, dst in ((l1, s128_l), (l2, s192_l), (l3, hr22_l)):
+                pr = torch.sigmoid(ll).float()
+                dst.append(1.0 - (1.0 - pr[:, 0]) * (1.0 - pr[:, 1]))
+        p128 = torch.stack(s128_l, dim=0).mean(dim=0).cpu().numpy()
+        p192 = torch.stack(s192_l, dim=0).mean(dim=0).cpu().numpy()
+        phr  = torch.stack(hr22_l, dim=0).mean(dim=0).cpu().numpy()
+        s128_l, s192_l, hr22_l = lg(p128), lg(p192), lg(phr)
 
+        if cfg_name == "Branch1_Nested":
+            return apply_fusion(np.stack([s128_l, s192_l, hr22_l], axis=1), fusion0[f"{tta_sfx}_Branch1_Nested"])
+
+        pfd = None
+        if cfg_name == "Lite_Residual_FDSS_Nested":
+            fd_l = []
+            for flips in flips_list:
+                q_t = torch.flip(qt, dims=flips) if flips else qt
+                m_t = torch.flip(med_t, dims=flips) if flips else med_t
+                md_t = torch.flip(mad_t, dims=flips) if flips else mad_t
+                with torch.amp.autocast("cuda"):
+                    lf = m_fdss(q_t, m_t, md_t)
+                fd_l.append(torch.sigmoid(lf[:, 2]).float())
+            pfd = torch.stack(fd_l, dim=0).mean(dim=0).cpu().numpy()
+
+        xd = (F.interpolate(qt, size=(336, 630), mode="bilinear", align_corners=False) - IM_MEAN) / IM_STD
+        with torch.amp.autocast("cuda"):
+            od = dino.forward_intermediates(xd, indices=[11, 17], intermediates_only=True)
+            ow = wrn((qt - IM_MEAN) / IM_STD)[0].float()
+        fd = F.normalize(0.5 * (F.normalize(od[0].float(), dim=1) + F.normalize(od[1].float(), dim=1)), dim=1).half()
+        fw = F.normalize(ow, dim=1).half()
+
+        rd, dt1, dt3, _, _ = match_and_reshead_10slots(fd, bank_d_hwcm, META_D, rh_dino)
+        rw, wt1, wt3, _, _ = match_and_reshead_10slots(fw, bank_w_hwcm, META_W, rh_wrn)
+
+        if cfg_name == "Lite_Scalar_Nested":
+            return apply_fusion(np.stack([s128_l, s192_l, hr22_l, dt1, dt3, wt1, wt3], axis=1), fusion0[f"{tta_sfx}_Lite_Scalar_Nested"])
+        rd_l, rw_l = lg(rd), lg(rw)
+        if cfg_name == "Lite_Residual_Nested":
+            return apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_Nested"])
+        return apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l, lg(pfd)], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_FDSS_Nested"])
+
+torch.cuda.reset_peak_memory_stats(device)
+cfg_names = ["Branch1_Nested", "Lite_Scalar_Nested", "Lite_Residual_Nested", "Lite_Residual_FDSS_Nested"]
+for tta_sfx, use_4x in [("1x", False), ("4x", True)]:
+    stages = {k: [] for k in ["stage1_cpu_ms", "stage2_phot_cpu_ms", "h2d_ms", "branch1_gpu_ms", "fdss_gpu_ms", "found_extract_gpu_ms", "bank_match_gpu_ms", "reshead_gpu_ms", "fusion_thr_cpu_ms"]}
+    sum_totals = {k: [] for k in cfg_names}
+    wall_totals = {k: [] for k in cfg_names}
+    max_diffs = {k: 0.0 for k in cfg_names}
+    slot_flips_165 = {k: 0 for k in cfg_names}
+    brd_flips_165 = {k: 0 for k in cfg_names}
+    brd_flips_q85 = {k: 0 for k in cfg_names}
+
+    # Pass A: Stage breakdown + exact score & alarm-flip parity across all 35 Fold 0 boards (350 slots)
     for idx_b, (bn, raw_bgr) in enumerate(ram_boards):
-        t_start = time.perf_counter()
         Q10, dt_s1, dt_s2 = preprocess_raw_board(raw_bgr)
+        t_h2d = time.perf_counter()
         qt = torch.from_numpy(Q10).to(device)
+        torch.cuda.synchronize()
+        dt_h2d = (time.perf_counter() - t_h2d) * 1000.0
         p128, p192, phr, pfd, dt_b1, dt_fd = run_optical_and_fdss(qt, use_4x)
 
         t_fe = time.perf_counter()
@@ -554,32 +621,52 @@ for tta_sfx, use_4x in [("1x", False), ("4x", True)]:
         t_fus = time.perf_counter()
         s128_l, s192_l, hr22_l, fdss_l = lg(p128), lg(p192), lg(phr), lg(pfd)
         rd_l, rw_l = lg(rd), lg(rw)
-        sc_b1, _, _   = apply_fusion(np.stack([s128_l, s192_l, hr22_l], axis=1), fusion0[f"{tta_sfx}_Branch1_Nested"])
-        sc_lsc, _, _  = apply_fusion(np.stack([s128_l, s192_l, hr22_l, dt1, dt3, wt1, wt3], axis=1), fusion0[f"{tta_sfx}_Lite_Scalar_Nested"])
-        sc_lres, _, _ = apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_Nested"])
-        sc_full, _, _ = apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l, fdss_l], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_FDSS_Nested"])
+        out_map = {
+            "Branch1_Nested": apply_fusion(np.stack([s128_l, s192_l, hr22_l], axis=1), fusion0[f"{tta_sfx}_Branch1_Nested"]),
+            "Lite_Scalar_Nested": apply_fusion(np.stack([s128_l, s192_l, hr22_l, dt1, dt3, wt1, wt3], axis=1), fusion0[f"{tta_sfx}_Lite_Scalar_Nested"]),
+            "Lite_Residual_Nested": apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_Nested"]),
+            "Lite_Residual_FDSS_Nested": apply_fusion(np.stack([s128_l, s192_l, hr22_l, rd_l, rw_l, fdss_l], axis=1), fusion0[f"{tta_sfx}_Lite_Residual_FDSS_Nested"]),
+        }
         dt_fus = (time.perf_counter() - t_fus) * 1000.0
 
-        for s in range(10):
-            ref_s = csv_ref[(bn, s)]
-            max_diffs["Branch1_Nested"] = max(max_diffs["Branch1_Nested"], abs(sc_b1[s] - ref_s[f"{tta_sfx}_Branch1_Nested"]))
-            max_diffs["Lite_Scalar_Nested"] = max(max_diffs["Lite_Scalar_Nested"], abs(sc_lsc[s] - ref_s[f"{tta_sfx}_Lite_Scalar_Nested"]))
-            max_diffs["Lite_Residual_Nested"] = max(max_diffs["Lite_Residual_Nested"], abs(sc_lres[s] - ref_s[f"{tta_sfx}_Lite_Residual_Nested"]))
-            max_diffs["Lite_Residual_FDSS_Nested"] = max(max_diffs["Lite_Residual_FDSS_Nested"], abs(sc_full[s] - ref_s[f"{tta_sfx}_Lite_Residual_FDSS_Nested"]))
+        for k in cfg_names:
+            sc_arr, flg_165, flg_q85 = out_map[k]
+            thr_165 = fusion0[f"{tta_sfx}_{k}"]["thr_165"]
+            thr_q85 = fusion0[f"{tta_sfx}_{k}"]["thr_q85"]
+            ref_arr = np.array([csv_ref[(bn, s)][f"{tta_sfx}_{k}"] for s in range(10)], dtype=np.float64)
+            max_diffs[k] = max(max_diffs[k], float(np.max(np.abs(sc_arr - ref_arr))))
+            ref_flg_165 = ref_arr >= thr_165
+            slot_flips_165[k] += int(np.sum(flg_165 != ref_flg_165))
+            if bool(flg_165.any()) != bool(ref_flg_165.any()):
+                brd_flips_165[k] += 1
+            if bool(flg_q85) != bool(ref_arr.max() >= thr_q85):
+                brd_flips_q85[k] += 1
 
         if idx_b >= 5:
             stages["stage1_cpu_ms"].append(dt_s1)
             stages["stage2_phot_cpu_ms"].append(dt_s2)
+            stages["h2d_ms"].append(dt_h2d)
             stages["branch1_gpu_ms"].append(dt_b1)
             stages["fdss_gpu_ms"].append(dt_fd)
             stages["found_extract_gpu_ms"].append(dt_fe)
             stages["bank_match_gpu_ms"].append(dt_match)
             stages["reshead_gpu_ms"].append(dt_rh)
             stages["fusion_thr_cpu_ms"].append(dt_fus)
-            totals["Branch1_Nested"].append(dt_s1 + dt_s2 + dt_b1 + dt_fus)
-            totals["Lite_Scalar_Nested"].append(dt_s1 + dt_s2 + dt_b1 + dt_fe + dt_match + dt_fus)
-            totals["Lite_Residual_Nested"].append(dt_s1 + dt_s2 + dt_b1 + dt_fe + dt_match + dt_rh + dt_fus)
-            totals["Lite_Residual_FDSS_Nested"].append(dt_s1 + dt_s2 + dt_b1 + dt_fd + dt_fe + dt_match + dt_rh + dt_fus)
+            sum_totals["Branch1_Nested"].append(dt_s1 + dt_s2 + dt_h2d + dt_b1 + dt_fus)
+            sum_totals["Lite_Scalar_Nested"].append(dt_s1 + dt_s2 + dt_h2d + dt_b1 + dt_fe + dt_match + dt_fus)
+            sum_totals["Lite_Residual_Nested"].append(dt_s1 + dt_s2 + dt_h2d + dt_b1 + dt_fe + dt_match + dt_rh + dt_fus)
+            sum_totals["Lite_Residual_FDSS_Nested"].append(dt_s1 + dt_s2 + dt_h2d + dt_b1 + dt_fd + dt_fe + dt_match + dt_rh + dt_fus)
+
+    # Pass B: Unbroken single-stopwatch RAM-to-alarm wall-clock timing separately per configuration
+    for k in cfg_names:
+        for idx_b, (_, raw_bgr) in enumerate(ram_boards):
+            torch.cuda.synchronize()
+            t0_w = time.perf_counter()
+            _, _, _ = run_single_config_e2e(raw_bgr, k, use_4x, tta_sfx)
+            torch.cuda.synchronize()
+            dt_w = (time.perf_counter() - t0_w) * 1000.0
+            if idx_b >= 5:
+                wall_totals[k].append(dt_w)
 
     def summarize(arr):
         a = np.array(arr, dtype=np.float64)
@@ -592,9 +679,18 @@ for tta_sfx, use_4x in [("1x", False), ("4x", True)]:
 
     timing_summary["configurations"][tta_sfx] = {
         "stages_ms": {k: summarize(v) for k, v in stages.items()},
-        "end_to_end_ram_to_score_ms": {k: summarize(v) for k, v in totals.items()},
+        "sum_of_stages_ms": {k: summarize(v) for k, v in sum_totals.items()},
+        "unbroken_wall_clock_ram_to_alarm_ms": {k: summarize(v) for k, v in wall_totals.items()},
     }
     timing_summary["parity_vs_published_csv_max_abs_diff"][tta_sfx] = {k: round(v, 6) for k, v in max_diffs.items()}
+    timing_summary["alarm_flips_vs_published_csv"][tta_sfx] = {
+        k: {
+            "slot_flips_at_thr165_of_350": slot_flips_165[k],
+            "board_flips_at_thr165_of_35": brd_flips_165[k],
+            "board_flips_at_thrq85_of_35": brd_flips_q85[k],
+        }
+        for k in cfg_names
+    }
 
 timing_summary["peak_vram_gib"] = round(float(torch.cuda.max_memory_allocated(device) / (1024 ** 3)), 3)
 with open(OUT_JS, "w", encoding="utf-8") as fp:
