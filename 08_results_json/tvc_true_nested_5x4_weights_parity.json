@@ -1,0 +1,48 @@
+{
+  "archive": "/home/gongwl/tvc_exp/tvc_true_nested_5x4_outer_weights.tar.gz",
+  "size_bytes": 137468359,
+  "sha256": "0deebc60830e5631a4959b1719e0713c58dc597f0fcadbf50f04adf92a4c1c9c",
+  "parity": {
+    "fold_0": {
+      "sod128_max_diff": 0.877888,
+      "sod192_max_diff": 0.357294,
+      "hr224_max_diff": 0.732998,
+      "fdss_max_diff": 0.75618,
+      "res_d_max_diff": 0.0,
+      "res_w_max_diff": 0.0
+    },
+    "fold_1": {
+      "sod128_max_diff": 0.836141,
+      "sod192_max_diff": 0.43634,
+      "hr224_max_diff": 0.654999,
+      "fdss_max_diff": 0.352543,
+      "res_d_max_diff": 0.0,
+      "res_w_max_diff": 0.0
+    },
+    "fold_2": {
+      "sod128_max_diff": 0.573989,
+      "sod192_max_diff": 0.34577,
+      "hr224_max_diff": 0.512644,
+      "fdss_max_diff": 0.613113,
+      "res_d_max_diff": 0.0,
+      "res_w_max_diff": 0.0
+    },
+    "fold_3": {
+      "sod128_max_diff": 0.476811,
+      "sod192_max_diff": 0.634234,
+      "hr224_max_diff": 0.663999,
+      "fdss_max_diff": 0.577042,
+      "res_d_max_diff": 0.0,
+      "res_w_max_diff": 0.0
+    },
+    "fold_4": {
+      "sod128_max_diff": 0.402813,
+      "sod192_max_diff": 0.362157,
+      "hr224_max_diff": 0.518303,
+      "fdss_max_diff": 0.68869,
+      "res_d_max_diff": 0.0,
+      "res_w_max_diff": 0.0
+    }
+  },
+  "wall_sec": 1548.9
+}
