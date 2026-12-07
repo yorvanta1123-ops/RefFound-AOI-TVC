@@ -1,0 +1,867 @@
+{
+  "environment_and_hardware": {
+    "hostname": "csnsdaq",
+    "os": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cpu_model": "AMD EPYC 7313 16-Core Processor",
+    "cpu_logical_cores": 32,
+    "gpu_name": "NVIDIA RTX A5000",
+    "gpu_total_gib": 23.55,
+    "python": "3.9.19",
+    "pytorch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "timm": "1.0.30",
+    "opencv": "4.10.0",
+    "numpy": "2.0.1",
+    "raw_png_metadata": {
+      "lot1_b2": {
+        "count": 88,
+        "sample": "GPPD-RO-26B2-001-BACK.png",
+        "size": [
+          5472,
+          3648
+        ],
+        "mode": "RGB",
+        "info_keys": [],
+        "info_str": {}
+      },
+      "lot1_b3": {
+        "count": 192,
+        "sample": "GPPD-RO-26B3-001-BACK.png",
+        "size": [
+          5472,
+          3648
+        ],
+        "mode": "RGB",
+        "info_keys": [],
+        "info_str": {}
+      },
+      "lot2_b4": {
+        "count": 360,
+        "sample": "GPPD-RO-26B4-001-BACK.png",
+        "size": [
+          5472,
+          3648
+        ],
+        "mode": "RGB",
+        "info_keys": [],
+        "info_str": {}
+      }
+    }
+  },
+  "visa_unified_audit": {
+    "dataset_counts": {
+      "pcb1": {
+        "train_normal": 904,
+        "test_normal": 100,
+        "test_anomaly": 100
+      },
+      "pcb2": {
+        "train_normal": 901,
+        "test_normal": 100,
+        "test_anomaly": 100
+      },
+      "pcb3": {
+        "train_normal": 905,
+        "test_normal": 101,
+        "test_anomaly": 100
+      },
+      "pcb4": {
+        "train_normal": 904,
+        "test_normal": 101,
+        "test_anomaly": 100
+      }
+    },
+    "full_bank_k3": {
+      "r0": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 87.79,
+            "ap": 86.25,
+            "f1_max": 82.41
+          },
+          "img_top3_border2": {
+            "auroc": 90.46,
+            "ap": 88.76,
+            "f1_max": 86.41
+          },
+          "pixel_auroc": 99.39,
+          "pixel_ap": 64.04,
+          "normalized_aupro_030": 94.69,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 88.09,
+            "ap": 86.96,
+            "f1_max": 83.42
+          },
+          "img_top3_border2": {
+            "auroc": 91.03,
+            "ap": 90.47,
+            "f1_max": 85.71
+          },
+          "pixel_auroc": 98.16,
+          "pixel_ap": 11.44,
+          "normalized_aupro_030": 86.86,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 92.38,
+            "ap": 92.05,
+            "f1_max": 88.57
+          },
+          "img_top3_border2": {
+            "auroc": 94.37,
+            "ap": 94.48,
+            "f1_max": 88.78
+          },
+          "pixel_auroc": 98.45,
+          "pixel_ap": 25.42,
+          "normalized_aupro_030": 80.9,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.04,
+            "ap": 98.98,
+            "f1_max": 96.12
+          },
+          "img_top3_border2": {
+            "auroc": 99.06,
+            "ap": 99.02,
+            "f1_max": 96.59
+          },
+          "pixel_auroc": 97.65,
+          "pixel_ap": 29.42,
+          "normalized_aupro_030": 84.96,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 91.83,
+            "ap": 91.06,
+            "f1_max": 87.63
+          },
+          "img_top3_border2": {
+            "auroc": 93.73,
+            "ap": 93.18,
+            "f1_max": 89.37
+          },
+          "pixel_auroc": 98.41,
+          "pixel_ap": 32.58,
+          "normalized_aupro_030": 86.85
+        }
+      },
+      "r1": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 93.86,
+            "ap": 93.0,
+            "f1_max": 87.0
+          },
+          "img_top3_border2": {
+            "auroc": 95.16,
+            "ap": 93.8,
+            "f1_max": 90.91
+          },
+          "pixel_auroc": 99.55,
+          "pixel_ap": 75.59,
+          "normalized_aupro_030": 96.52,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 93.77,
+            "ap": 93.46,
+            "f1_max": 89.55
+          },
+          "img_top3_border2": {
+            "auroc": 94.8,
+            "ap": 95.01,
+            "f1_max": 90.45
+          },
+          "pixel_auroc": 98.33,
+          "pixel_ap": 14.65,
+          "normalized_aupro_030": 88.24,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 96.98,
+            "ap": 97.21,
+            "f1_max": 92.86
+          },
+          "img_top3_border2": {
+            "auroc": 97.57,
+            "ap": 97.77,
+            "f1_max": 92.39
+          },
+          "pixel_auroc": 98.74,
+          "pixel_ap": 23.92,
+          "normalized_aupro_030": 85.58,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.71,
+            "ap": 99.71,
+            "f1_max": 98.0
+          },
+          "img_top3_border2": {
+            "auroc": 99.65,
+            "ap": 99.67,
+            "f1_max": 97.51
+          },
+          "pixel_auroc": 98.43,
+          "pixel_ap": 48.36,
+          "normalized_aupro_030": 88.55,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 96.08,
+            "ap": 95.84,
+            "f1_max": 91.85
+          },
+          "img_top3_border2": {
+            "auroc": 96.79,
+            "ap": 96.56,
+            "f1_max": 92.81
+          },
+          "pixel_auroc": 98.76,
+          "pixel_ap": 40.63,
+          "normalized_aupro_030": 89.72
+        }
+      },
+      "r2": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 95.15,
+            "ap": 95.32,
+            "f1_max": 89.0
+          },
+          "img_top3_border2": {
+            "auroc": 95.9,
+            "ap": 96.09,
+            "f1_max": 91.92
+          },
+          "pixel_auroc": 99.55,
+          "pixel_ap": 77.68,
+          "normalized_aupro_030": 96.65,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 95.48,
+            "ap": 95.83,
+            "f1_max": 89.9
+          },
+          "img_top3_border2": {
+            "auroc": 96.19,
+            "ap": 96.93,
+            "f1_max": 92.23
+          },
+          "pixel_auroc": 98.33,
+          "pixel_ap": 15.82,
+          "normalized_aupro_030": 88.5,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 97.73,
+            "ap": 98.13,
+            "f1_max": 93.94
+          },
+          "img_top3_border2": {
+            "auroc": 98.07,
+            "ap": 98.33,
+            "f1_max": 93.33
+          },
+          "pixel_auroc": 98.78,
+          "pixel_ap": 21.63,
+          "normalized_aupro_030": 86.41,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.82,
+            "ap": 99.83,
+            "f1_max": 98.49
+          },
+          "img_top3_border2": {
+            "auroc": 99.72,
+            "ap": 99.74,
+            "f1_max": 98.0
+          },
+          "pixel_auroc": 98.55,
+          "pixel_ap": 47.69,
+          "normalized_aupro_030": 89.06,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 97.05,
+            "ap": 97.28,
+            "f1_max": 92.83
+          },
+          "img_top3_border2": {
+            "auroc": 97.47,
+            "ap": 97.77,
+            "f1_max": 93.87
+          },
+          "pixel_auroc": 98.8,
+          "pixel_ap": 40.7,
+          "normalized_aupro_030": 90.16
+        }
+      },
+      "r3": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 95.79,
+            "ap": 96.31,
+            "f1_max": 89.34
+          },
+          "img_top3_border2": {
+            "auroc": 96.44,
+            "ap": 96.79,
+            "f1_max": 91.92
+          },
+          "pixel_auroc": 99.56,
+          "pixel_ap": 78.38,
+          "normalized_aupro_030": 96.71,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 95.73,
+            "ap": 96.22,
+            "f1_max": 89.9
+          },
+          "img_top3_border2": {
+            "auroc": 96.36,
+            "ap": 97.15,
+            "f1_max": 92.71
+          },
+          "pixel_auroc": 98.34,
+          "pixel_ap": 16.47,
+          "normalized_aupro_030": 88.6,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 97.9,
+            "ap": 98.24,
+            "f1_max": 93.81
+          },
+          "img_top3_border2": {
+            "auroc": 98.02,
+            "ap": 98.28,
+            "f1_max": 93.33
+          },
+          "pixel_auroc": 98.77,
+          "pixel_ap": 19.32,
+          "normalized_aupro_030": 86.79,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.81,
+            "ap": 99.82,
+            "f1_max": 98.49
+          },
+          "img_top3_border2": {
+            "auroc": 99.72,
+            "ap": 99.74,
+            "f1_max": 98.49
+          },
+          "pixel_auroc": 98.57,
+          "pixel_ap": 46.65,
+          "normalized_aupro_030": 89.18,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 97.31,
+            "ap": 97.65,
+            "f1_max": 92.89
+          },
+          "img_top3_border2": {
+            "auroc": 97.63,
+            "ap": 97.99,
+            "f1_max": 94.11
+          },
+          "pixel_auroc": 98.81,
+          "pixel_ap": 40.2,
+          "normalized_aupro_030": 90.32
+        }
+      }
+    },
+    "sub200_seed42_k1": {
+      "r0": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 84.97,
+            "ap": 82.7,
+            "f1_max": 81.78
+          },
+          "img_top3_border2": {
+            "auroc": 87.4,
+            "ap": 84.32,
+            "f1_max": 82.69
+          },
+          "pixel_auroc": 99.13,
+          "pixel_ap": 46.99,
+          "normalized_aupro_030": 93.13,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 84.81,
+            "ap": 83.39,
+            "f1_max": 80.95
+          },
+          "img_top3_border2": {
+            "auroc": 87.78,
+            "ap": 86.46,
+            "f1_max": 84.16
+          },
+          "pixel_auroc": 98.0,
+          "pixel_ap": 10.73,
+          "normalized_aupro_030": 86.47,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 89.37,
+            "ap": 89.56,
+            "f1_max": 82.83
+          },
+          "img_top3_border2": {
+            "auroc": 92.58,
+            "ap": 92.46,
+            "f1_max": 88.15
+          },
+          "pixel_auroc": 98.35,
+          "pixel_ap": 24.83,
+          "normalized_aupro_030": 79.35,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 98.87,
+            "ap": 98.87,
+            "f1_max": 94.63
+          },
+          "img_top3_border2": {
+            "auroc": 98.67,
+            "ap": 98.63,
+            "f1_max": 94.47
+          },
+          "pixel_auroc": 97.38,
+          "pixel_ap": 26.99,
+          "normalized_aupro_030": 83.13,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 89.5,
+            "ap": 88.63,
+            "f1_max": 85.05
+          },
+          "img_top3_border2": {
+            "auroc": 91.61,
+            "ap": 90.47,
+            "f1_max": 87.37
+          },
+          "pixel_auroc": 98.22,
+          "pixel_ap": 27.38,
+          "normalized_aupro_030": 85.52
+        }
+      },
+      "r2": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 90.78,
+            "ap": 87.49,
+            "f1_max": 86.27
+          },
+          "img_top3_border2": {
+            "auroc": 92.45,
+            "ap": 89.32,
+            "f1_max": 88.67
+          },
+          "pixel_auroc": 99.49,
+          "pixel_ap": 72.92,
+          "normalized_aupro_030": 96.39,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 92.61,
+            "ap": 92.81,
+            "f1_max": 87.31
+          },
+          "img_top3_border2": {
+            "auroc": 94.71,
+            "ap": 95.32,
+            "f1_max": 90.16
+          },
+          "pixel_auroc": 98.24,
+          "pixel_ap": 15.15,
+          "normalized_aupro_030": 88.57,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 96.45,
+            "ap": 96.88,
+            "f1_max": 91.1
+          },
+          "img_top3_border2": {
+            "auroc": 97.3,
+            "ap": 97.75,
+            "f1_max": 92.39
+          },
+          "pixel_auroc": 98.72,
+          "pixel_ap": 21.46,
+          "normalized_aupro_030": 85.66,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.47,
+            "ap": 99.42,
+            "f1_max": 97.56
+          },
+          "img_top3_border2": {
+            "auroc": 99.58,
+            "ap": 99.58,
+            "f1_max": 97.54
+          },
+          "pixel_auroc": 98.34,
+          "pixel_ap": 45.97,
+          "normalized_aupro_030": 87.91,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 94.83,
+            "ap": 94.15,
+            "f1_max": 90.56
+          },
+          "img_top3_border2": {
+            "auroc": 96.01,
+            "ap": 95.49,
+            "f1_max": 92.19
+          },
+          "pixel_auroc": 98.7,
+          "pixel_ap": 38.88,
+          "normalized_aupro_030": 89.63
+        }
+      },
+      "global": {
+        "pcb1": {
+          "img_top6_full": {
+            "auroc": 92.43,
+            "ap": 89.06,
+            "f1_max": 87.38
+          },
+          "img_top3_border2": {
+            "auroc": 93.21,
+            "ap": 90.03,
+            "f1_max": 90.0
+          },
+          "pixel_auroc": 99.52,
+          "pixel_ap": 75.0,
+          "normalized_aupro_030": 96.56,
+          "n_cc": 510
+        },
+        "pcb2": {
+          "img_top6_full": {
+            "auroc": 94.66,
+            "ap": 95.12,
+            "f1_max": 89.47
+          },
+          "img_top3_border2": {
+            "auroc": 95.43,
+            "ap": 96.2,
+            "f1_max": 90.26
+          },
+          "pixel_auroc": 98.4,
+          "pixel_ap": 36.25,
+          "normalized_aupro_030": 89.25,
+          "n_cc": 452
+        },
+        "pcb3": {
+          "img_top6_full": {
+            "auroc": 97.51,
+            "ap": 97.95,
+            "f1_max": 92.31
+          },
+          "img_top3_border2": {
+            "auroc": 97.84,
+            "ap": 98.13,
+            "f1_max": 92.78
+          },
+          "pixel_auroc": 98.81,
+          "pixel_ap": 34.87,
+          "normalized_aupro_030": 86.64,
+          "n_cc": 401
+        },
+        "pcb4": {
+          "img_top6_full": {
+            "auroc": 99.76,
+            "ap": 99.76,
+            "f1_max": 98.52
+          },
+          "img_top3_border2": {
+            "auroc": 99.74,
+            "ap": 99.74,
+            "f1_max": 98.02
+          },
+          "pixel_auroc": 98.38,
+          "pixel_ap": 43.91,
+          "normalized_aupro_030": 88.19,
+          "n_cc": 545
+        },
+        "macro_avg_4pcb": {
+          "img_top6_full": {
+            "auroc": 96.09,
+            "ap": 95.47,
+            "f1_max": 91.92
+          },
+          "img_top3_border2": {
+            "auroc": 96.56,
+            "ap": 96.03,
+            "f1_max": 92.76
+          },
+          "pixel_auroc": 98.78,
+          "pixel_ap": 47.51,
+          "normalized_aupro_030": 90.16
+        }
+      }
+    },
+    "sample_selection_log": {
+      "pcb1": {
+        "n_eligible_anomalies": 100,
+        "best": {
+          "idx": 102,
+          "file": "002.JPG",
+          "s0": 2.643,
+          "s2": 3.351,
+          "gain": 0.708
+        },
+        "median": {
+          "idx": 159,
+          "file": "059.JPG",
+          "s0": 4.381,
+          "s2": 4.463,
+          "gain": 0.083
+        },
+        "worst": {
+          "idx": 151,
+          "file": "051.JPG",
+          "s0": 2.583,
+          "s2": 1.266,
+          "gain": -1.317
+        }
+      },
+      "pcb2": {
+        "n_eligible_anomalies": 100,
+        "best": {
+          "idx": 179,
+          "file": "079.JPG",
+          "s0": 3.165,
+          "s2": 3.55,
+          "gain": 0.385
+        },
+        "median": {
+          "idx": 153,
+          "file": "053.JPG",
+          "s0": 1.554,
+          "s2": 1.555,
+          "gain": 0.001
+        },
+        "worst": {
+          "idx": 152,
+          "file": "052.JPG",
+          "s0": 3.56,
+          "s2": 2.215,
+          "gain": -1.345
+        }
+      },
+      "pcb3": {
+        "n_eligible_anomalies": 100,
+        "best": {
+          "idx": 113,
+          "file": "012.JPG",
+          "s0": 2.925,
+          "s2": 3.415,
+          "gain": 0.49
+        },
+        "median": {
+          "idx": 191,
+          "file": "090.JPG",
+          "s0": 3.603,
+          "s2": 3.691,
+          "gain": 0.088
+        },
+        "worst": {
+          "idx": 145,
+          "file": "044.JPG",
+          "s0": 4.953,
+          "s2": 3.014,
+          "gain": -1.94
+        }
+      },
+      "pcb4": {
+        "n_eligible_anomalies": 100,
+        "best": {
+          "idx": 190,
+          "file": "089.JPG",
+          "s0": 3.255,
+          "s2": 3.866,
+          "gain": 0.611
+        },
+        "median": {
+          "idx": 104,
+          "file": "003.JPG",
+          "s0": 2.686,
+          "s2": 2.688,
+          "gain": 0.002
+        },
+        "worst": {
+          "idx": 195,
+          "file": "094.JPG",
+          "s0": 4.206,
+          "s2": 3.001,
+          "gain": -1.205
+        }
+      }
+    }
+  },
+  "fig1_same_shift_audit": {
+    "B048_CN2_normal_glare": {
+      "board": 48,
+      "slot": "CN2",
+      "synthetic_shift_xy_px": [
+        4.0,
+        4.0
+      ],
+      "phaseCorrelate_recovered_xy_px": [
+        -4.041,
+        -4.635
+      ],
+      "phaseCorrelate_response": 0.6502,
+      "interior_mean_diff_shifted": 0.0466,
+      "interior_mean_diff_after_stage2": 0.0151,
+      "interior_mean_diff_original_real": 0.014,
+      "dino_r0_interior_max": 0.6826,
+      "dino_r2_interior_max": 0.36,
+      "dino_r0_top3_mean": 0.6431,
+      "dino_r2_top3_mean": 0.3235
+    },
+    "B087_CN6_solder_ball": {
+      "board": 87,
+      "slot": "CN6",
+      "synthetic_shift_xy_px": [
+        4.0,
+        4.0
+      ],
+      "phaseCorrelate_recovered_xy_px": [
+        -3.896,
+        -4.64
+      ],
+      "phaseCorrelate_response": 0.58,
+      "interior_mean_diff_shifted": 0.042,
+      "interior_mean_diff_after_stage2": 0.0148,
+      "interior_mean_diff_original_real": 0.0129,
+      "dino_r0_interior_max": 0.6848,
+      "dino_r2_interior_max": 0.4484,
+      "dino_r0_top3_mean": 0.5994,
+      "dino_r2_top3_mean": 0.3811
+    }
+  },
+  "table6_timing_vram_benchmark": {
+    "protocol": {
+      "warmup_boards": 5,
+      "repeats": 20,
+      "batch_slots_per_board": 10,
+      "precision": "FP16 autocast",
+      "scope": "GPU compute from resident tensors + H2D separately"
+    },
+    "h2d_10slots_ms": {
+      "mean_ms": 0.21,
+      "std_ms": 0.0,
+      "median_ms": 0.21,
+      "peak_vram_gib": 13.065,
+      "peak_vram_mib": 13378.1
+    },
+    "branch1_1x_noTTA": {
+      "mean_ms": 18.32,
+      "std_ms": 0.04,
+      "median_ms": 18.31,
+      "peak_vram_gib": 13.41,
+      "peak_vram_mib": 13732.2
+    },
+    "branch1_4x_TTA": {
+      "mean_ms": 70.28,
+      "std_ms": 0.08,
+      "median_ms": 70.29,
+      "peak_vram_gib": 13.272,
+      "peak_vram_mib": 13590.8
+    },
+    "fdss_1x_noTTA": {
+      "mean_ms": 4.68,
+      "std_ms": 0.07,
+      "median_ms": 4.72,
+      "peak_vram_gib": 13.302,
+      "peak_vram_mib": 13620.9
+    },
+    "fdss_4x_TTA": {
+      "mean_ms": 18.88,
+      "std_ms": 0.49,
+      "median_ms": 18.7,
+      "peak_vram_gib": 13.222,
+      "peak_vram_mib": 13539.1
+    },
+    "dinov2L_plus_wrn50_extract": {
+      "mean_ms": 154.45,
+      "std_ms": 0.56,
+      "median_ms": 154.51,
+      "peak_vram_gib": 13.387,
+      "peak_vram_mib": 13708.4
+    },
+    "slice_local_shift_r2_both_backbones": {
+      "mean_ms": 574.56,
+      "std_ms": 2.39,
+      "median_ms": 574.86,
+      "peak_vram_gib": 13.299,
+      "peak_vram_mib": 13618.7
+    },
+    "global_match_dinov2L_only": {
+      "mean_ms": 90.06,
+      "std_ms": 0.41,
+      "median_ms": 90.07,
+      "peak_vram_gib": 13.553,
+      "peak_vram_mib": 13878.3
+    },
+    "lite_fdss_gpu_1x_noTTA": {
+      "mean_ms": 769.83,
+      "std_ms": 2.75,
+      "median_ms": 770.35,
+      "peak_vram_gib": 13.387,
+      "peak_vram_mib": 13708.4
+    },
+    "lite_fdss_gpu_4x_TTA": {
+      "mean_ms": 851.92,
+      "std_ms": 2.67,
+      "median_ms": 851.97,
+      "peak_vram_gib": 13.387,
+      "peak_vram_mib": 13708.4
+    }
+  },
+  "total_seconds": 481.7
+}

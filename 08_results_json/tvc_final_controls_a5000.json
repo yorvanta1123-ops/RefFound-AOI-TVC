@@ -1,0 +1,132 @@
+{
+  "same_backbone_timing": {
+    "gpu": "NVIDIA RTX A5000",
+    "n_slots": 10,
+    "refs_per_slot": 115,
+    "warmup": 5,
+    "repeats": 20,
+    "DINOv2_L_24x45": {
+      "local_r2_ms": {
+        "mean_ms": 338.92,
+        "std_ms": 0.39
+      },
+      "global_dense_ms": {
+        "mean_ms": 42.01,
+        "std_ms": 1.32
+      },
+      "speedup_global_vs_local": 8.07,
+      "peak_vram_gib": 5.27
+    },
+    "WRN50_2_28x53": {
+      "local_r2_ms": {
+        "mean_ms": 224.98,
+        "std_ms": 0.84
+      },
+      "global_dense_ms": {
+        "mean_ms": 50.39,
+        "std_ms": 0.28
+      },
+      "speedup_global_vs_local": 4.46,
+      "peak_vram_gib": 4.22
+    }
+  },
+  "equal_capacity_mixed_slot_control": {
+    "Ms_per_slot": {
+      "other_slot_r2_equal_cap": {
+        "roc": 74.2,
+        "ap": 26.01,
+        "r30": 0.37
+      },
+      "mixed_all10_r0_equal_cap": {
+        "roc": 85.59,
+        "ap": 52.32,
+        "r30": 24.35
+      },
+      "mixed_all10_r2_equal_cap": {
+        "roc": 89.78,
+        "ap": 64.8,
+        "r30": 38.38
+      },
+      "same_slot_r2": {
+        "roc": 88.99,
+        "ap": 66.14,
+        "r30": 42.8
+      },
+      "same_vs_mixed_r2_boot": {
+        "raw_delta_ap": 1.34,
+        "boot_mean": 1.11,
+        "ci95": [
+          -2.32,
+          4.45
+        ],
+        "p_two_sided": 0.521
+      }
+    },
+    "AllN_boards": {
+      "other_slot_r2_equal_cap": {
+        "roc": 72.75,
+        "ap": 23.93,
+        "r30": 0.0
+      },
+      "mixed_all10_r0_equal_cap": {
+        "roc": 70.55,
+        "ap": 24.9,
+        "r30": 0.0
+      },
+      "mixed_all10_r2_equal_cap": {
+        "roc": 81.17,
+        "ap": 35.27,
+        "r30": 0.0
+      },
+      "same_slot_r2": {
+        "roc": 87.7,
+        "ap": 60.6,
+        "r30": 37.64
+      },
+      "same_vs_mixed_r2_boot": {
+        "raw_delta_ap": 25.34,
+        "boot_mean": 25.46,
+        "ci95": [
+          20.93,
+          30.35
+        ],
+        "p_two_sided": 0.0
+      }
+    }
+  },
+  "code_truth_audit": {
+    "eval_per_slot_patchcore_calls": [
+      "L131: def eval_per_slot_patchcore(F_all_cpu, rad=1, topk_nn=3, agg_top_pct=0.01):",
+      "L208: sc = eval_per_slot_patchcore(fb[li], rad=1)",
+      "L212: sc = eval_per_slot_patchcore(f_mid, rad=1)",
+      "L221: sc = eval_per_slot_patchcore(fl16[li], rad=1)",
+      "L225: sc = eval_per_slot_patchcore(f_mid, rad=1)",
+      "L234: sc = eval_per_slot_patchcore(fl24[li], rad=2)",
+      "L238: sc = eval_per_slot_patchcore(f_mid, rad=2)",
+      "L247: sc = eval_per_slot_patchcore(fcx[si], rad=rad)",
+      "L254: sc = eval_per_slot_patchcore(fwr[si], rad=rad)"
+    ],
+    "paired_bootstrap_vs_tail": [
+      "L886:             v = np.where(np.cumsum(~ys) <= 30)[0]",
+      "L887:             return 100.0 * float(ys[:v[-1] + 1].sum() / yb.sum()) if len(v) > 0 else 0.0",
+      "L888:         dr30.append(r30(sa) - r30(sb))",
+      "L889:     dap, dr30 = np.array(dap), np.array(dr30)",
+      "L890:     raw_dap = round(100.0 * float(average_precision_score(Y_any.reshape(-1) > 0.5, sc_a) - average_precision_score(Y_any.reshape(-1) > 0.5, sc_b)), 2)",
+      "L891:     return {",
+      "L892:         \"raw_delta_ap_pp\": raw_dap,",
+      "L893:         \"boot_mean_delta_ap_pp\": round(float(dap.mean()), 2),",
+      "L894:         \"p_ap\": round(float(2.0 * min((dap <= 0).mean(), (dap >= 0).mean())), 4),",
+      "L895:         \"ci95_ap\": [round(float(np.quantile(dap, 0.025)), 2), round(float(np.quantile(dap, 0.975)), 2)],",
+      "L896:         \"boot_mean_delta_r30_pp\": round(float(dr30.mean()), 2),",
+      "L897:         \"p_r30\": round(float(2.0 * min((dr30 <= 0).mean(), (dr30 >= 0).mean())), 4),",
+      "L898:     }",
+      "L899: ",
+      "L900: results = {",
+      "L901:     \"gpu\": torch.cuda.get_device_name(0),",
+      "L902:     \"protocol\": \"Truly outer-fold isolated 5x4 end-to-end nested CV (templates, CNNs, FDSS, boundary-masked r=2 banks, residual verifier heads, fusion weights, and thresholds strictly inside outer training folds)\",",
+      "L903:     \"outer_fold_board_ids\": outer_fold_board_ids,",
+      "L904:     \"tta_4x\": {},",
+      "L905:     \"no_tta_1x\": {},"
+    ]
+  }
+}
