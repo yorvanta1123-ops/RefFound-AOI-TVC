@@ -13,7 +13,7 @@ Part 10B (DSP Supplemental Experiments — Two-Stage Registration Ablation + Sig
      - Illumination/exposure gain drift: alpha in {0.65, 0.80, 1.00, 1.25, 1.50}
      - Additive White Gaussian Sensor Noise (AWGN): sigma in {0, 5, 10, 20} (uint8)
      - Artificial residual spatial misalignment: delta in {0, 2, 4, 6} pixels (diagonal shift)
-  3. Generates publication-grade 3-panel Fig8_DSP_Registration_and_Robustness_EN.png & .svg in D:\gemini_Work\figures_EN\.
+  3. Generates publication-grade 3-panel Fig8_DSP_Registration_and_Robustness_EN.png & .svg in the configured output figure directory.
 """
 import os, sys, re, glob, json, time, gc
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -34,7 +34,7 @@ BASE = r"D:\pcba_b4_inference_20261123"
 V7_TOOL = os.path.join(BASE, "RO_PCBA_v7_一键检测工具")
 RAW_DIR = r"D:\download\feishu_download\photo_origin_ro_b4\photo_origin_ro_b4"
 REV_DIR = os.path.join(BASE, "improved_model_v13", "reviewer_experiments")
-FIG_DIR = r"D:\gemini_Work\figures_EN"
+FIG_DIR = os.environ.get("REFFOUND_FIG_DIR", os.path.join(".", "figures"))
 OUT_JSON = os.path.join(REV_DIR, "dsp_part10b_reg_and_robustness.json")
 
 sys.path.insert(0, V7_TOOL)

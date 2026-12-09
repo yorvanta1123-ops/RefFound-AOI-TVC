@@ -537,7 +537,7 @@ print(f"  Bootstrap Opt  r2 vs global: {control_c['bootstrap_opt_r2_vs_global']}
 print(f"  Bootstrap Fuse r2 vs global: {control_c['bootstrap_fuse_r2_vs_global']}", flush=True)
 
 out = {"gpu": gpu_name, "wall_sec": round(time.time() - t0, 1), "control_a_all_normal_boards": control_a, "control_b_board_locked": control_b, "control_c_sup_local_vs_global": control_c}
-out_p = r"D:\gemini_Work\TVC_Springer_RefFound_AOI\results\tvc_reviewer_controls.json"
+out_p = os.environ.get("REFFOUND_CONTROLS_OUT", os.path.join(".", "results", "tvc_reviewer_controls.json"))
 with open(out_p, "w", encoding="utf-8") as f:
     json.dump(out, f, indent=2)
 print(f"\nALL THREE REVIEWER CONTROLS DONE in {out['wall_sec']}s -> {out_p}", flush=True)

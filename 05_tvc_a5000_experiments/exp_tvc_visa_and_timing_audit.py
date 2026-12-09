@@ -2,7 +2,7 @@
 """
 TVC Unified VisA Audit, RTX A5000 Timing/VRAM Benchmark (Table 6),
 Same-Shift Fig. 1 Verification, and Raw PNG Metadata Audit.
-Runs strictly on server GPU (gongwl@10.1.53.200, NVIDIA RTX A5000).
+Runs on an NVIDIA RTX A5000 GPU workstation.
 """
 import os, sys, csv, gc, json, time, platform, subprocess
 os.environ["OMP_NUM_THREADS"] = "1"
