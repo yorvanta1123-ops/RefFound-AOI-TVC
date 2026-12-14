@@ -1,0 +1,99 @@
+{
+  "figure": "Fig. 11",
+  "protocol": "outer_fold_isolated_5x4_nested_cv_4x_tta_exact_per_fold_locked_165pct_thresholds",
+  "source_csv": "08_results_json/tvc_zero_leak_5x4_per_connector_scores.csv",
+  "thresholds_json": "08_results_json/p0_p1_exact_unification_a5000.json",
+  "cases": [
+    {
+      "case_key": "B164_CN2",
+      "board_slot": "B164-CN2",
+      "outer_fold": 4,
+      "y_any": 1,
+      "category": "B164-CN2 | GT+ | Joint TP (Dmg+Deb)",
+      "branch1_4x_score": 0.77525,
+      "branch1_fold_thr_165": 0.263693,
+      "branch1_decision": "TP",
+      "lite_residual_4x_score": 0.989857,
+      "lite_residual_fold_thr_165": 0.350692,
+      "lite_residual_decision": "TP"
+    },
+    {
+      "case_key": "B021_CN6",
+      "board_slot": "B021-CN6",
+      "outer_fold": 1,
+      "y_any": 1,
+      "category": "B021-CN6 | GT+ | Opt-FN Recovered (Deb)",
+      "branch1_4x_score": 0.260075,
+      "branch1_fold_thr_165": 0.301765,
+      "branch1_decision": "FN",
+      "lite_residual_4x_score": 0.693824,
+      "lite_residual_fold_thr_165": 0.387155,
+      "lite_residual_decision": "TP"
+    },
+    {
+      "case_key": "B154_CN2",
+      "board_slot": "B154-CN2",
+      "outer_fold": 4,
+      "y_any": 1,
+      "category": "B154-CN2 | GT+ | Opt-FN Recovered (Dmg)",
+      "branch1_4x_score": 0.083836,
+      "branch1_fold_thr_165": 0.263693,
+      "branch1_decision": "FN",
+      "lite_residual_4x_score": 0.416526,
+      "lite_residual_fold_thr_165": 0.350692,
+      "lite_residual_decision": "TP"
+    },
+    {
+      "case_key": "B068_CN2",
+      "board_slot": "B068-CN2",
+      "outer_fold": 3,
+      "y_any": 0,
+      "category": "B068-CN2 | GT- | Glare FP Eliminated",
+      "branch1_4x_score": 0.29731,
+      "branch1_fold_thr_165": 0.265483,
+      "branch1_decision": "FP",
+      "lite_residual_4x_score": 0.197842,
+      "lite_residual_fold_thr_165": 0.290008,
+      "lite_residual_decision": "TN"
+    },
+    {
+      "case_key": "B118_CN10",
+      "board_slot": "B118-CN10",
+      "outer_fold": 3,
+      "y_any": 0,
+      "category": "B118-CN10 | GT- | Glare FP Eliminated",
+      "branch1_4x_score": 0.321476,
+      "branch1_fold_thr_165": 0.265483,
+      "branch1_decision": "FP",
+      "lite_residual_4x_score": 0.19392,
+      "lite_residual_fold_thr_165": 0.290008,
+      "lite_residual_decision": "TN"
+    },
+    {
+      "case_key": "B127_CN4",
+      "board_slot": "B127-CN4",
+      "outer_fold": 2,
+      "y_any": 1,
+      "category": "B127-CN4 | GT+ | Newly Missed (TP->FN)",
+      "branch1_4x_score": 0.371413,
+      "branch1_fold_thr_165": 0.334321,
+      "branch1_decision": "TP",
+      "lite_residual_4x_score": 0.213171,
+      "lite_residual_fold_thr_165": 0.265252,
+      "lite_residual_decision": "FN"
+    },
+    {
+      "case_key": "B038_CN8",
+      "board_slot": "B038-CN8",
+      "outer_fold": 3,
+      "y_any": 1,
+      "category": "B038-CN8 | GT+ | Shared Hard FN (4-6px)",
+      "branch1_4x_score": 0.068124,
+      "branch1_fold_thr_165": 0.265483,
+      "branch1_decision": "FN",
+      "lite_residual_4x_score": 0.106241,
+      "lite_residual_fold_thr_165": 0.290008,
+      "lite_residual_decision": "FN"
+    }
+  ]
+}
