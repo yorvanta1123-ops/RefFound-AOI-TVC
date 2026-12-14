@@ -24,6 +24,7 @@ import os, sys, re, gc, glob, json, time, random, itertools
 from concurrent.futures import ThreadPoolExecutor
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import cv2
 cv2.setNumThreads(0)
@@ -515,6 +516,7 @@ def main():
         ("r2_Q",     "r2",   "Q"),
         ("r2_D",     "r2",   "D"),
         ("r2_S",     "r2",   "S"),
+        ("r2_QS",    "r2",   "QS"),
         ("r2_QD",    "r2",   "QD"),
     ]
     inner_store = {}
@@ -528,9 +530,38 @@ def main():
         if os.path.exists(sp_cache_p):
             zc = np.load(sp_cache_p)
             split_res = {ef: {k[len(f"f{ef}_"):]: zc[k] for k in zc.files if k.startswith(f"f{ef}_")} for ef in excl_folds}
+            missing_cfgs = [(cn, mr, fm) for (cn, mr, fm) in CONFIGS if f"{cn}_d" not in split_res[excl_folds[0]]]
+            if not missing_cfgs:
+                if len(excl_folds) == 2: inner_store[excl_folds] = split_res
+                else: outer_store[excl_folds[0]] = split_res[excl_folds[0]]
+                print(f"  [{si:2d}/15] split excl={excl_folds} loaded from cache", flush=True)
+                continue
+            # Incrementally compute ONLY missing configs (e.g., r2_QS) while preserving all existing cached predictions
+            excl_set = set(excl_folds)
+            tr_b_mask = np.array([(b % 5) not in excl_set for b in valid_bnums], dtype=bool)
+            tr_b = np.where(tr_b_mask)[0].tolist()
+            tr_idx = np.where(~np.isin(F_flat, list(excl_set)))[0]
+            eval_b_lists = {ef: np.where((valid_bnums % 5) == ef)[0].tolist() for ef in excl_folds}
+            active_b = sorted(list(set(tr_b) | set(sum(eval_b_lists.values(), []))))
+            Q_norm = build_q_norm(tr_b_mask, active_b)
+            feats_d, feats_w = extract_feats(Q_norm, active_b)
+            del Q_norm
+            need_mrs = sorted(list({mr for _, mr, _ in missing_cfgs}))
+            packs_d = {mr: compute_residuals(feats_d, tr_b, eval_b_lists, mode_r=mr) for mr in need_mrs}
+            packs_w = {mr: compute_residuals(feats_w, tr_b, eval_b_lists, mode_r=mr) for mr in need_mrs}
+            del feats_d, feats_w; torch.cuda.empty_cache()
+            for cname, mr, fm in missing_cfgs:
+                pd_out = fit_predict_head(packs_d[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_d[mr][1], feat_mode=fm)
+                pw_out = fit_predict_head(packs_w[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_w[mr][1], feat_mode=fm)
+                for ef in excl_folds:
+                    split_res[ef][f"{cname}_d"] = pd_out[ef]
+                    split_res[ef][f"{cname}_w"] = pw_out[ef]
+            sv = {f"f{ef}_{k}": v for ef, rd in split_res.items() for k, v in rd.items()}
+            np.savez_compressed(sp_cache_p, **sv)
             if len(excl_folds) == 2: inner_store[excl_folds] = split_res
             else: outer_store[excl_folds[0]] = split_res[excl_folds[0]]
-            print(f"  [{si:2d}/15] split excl={excl_folds} loaded from cache", flush=True)
+            print(f"  [{si:2d}/15] split excl={excl_folds} added {[c[0] for c in missing_cfgs]} in {time.time()-ts:.1f}s", flush=True)
+            del packs_d, packs_w; gc.collect()
             continue
 
         z_b1 = np.load(os.path.join(CACHE_DIR, f"split_excl_{tag}.npz"))
@@ -629,6 +660,7 @@ def main():
             "lock165_fpr": round(100.0 * float(lock165[~yt].sum() / (~yt).sum()), 2),
             "lock165_tp": int(lock165[yt].sum()),
             "lock165_fp": int(lock165[~yt].sum()),
+            "lock165_glare_fp": int((lock165 & (HN_f > 0.5) & (~yt)).sum()),
         }
 
     oofs = {}
@@ -656,12 +688,17 @@ def main():
         "solo_r2_vs_rinf":  board_paired_bootstrap(Y_any, oofs["solo_r2_QDS"],    oofs["solo_rinf_QDS"]),
         "solo_QDS_vs_Q":    board_paired_bootstrap(Y_any, oofs["solo_r2_QDS"],    oofs["solo_r2_Q"]),
         "solo_QD_vs_Q":     board_paired_bootstrap(Y_any, oofs["solo_r2_QD"],     oofs["solo_r2_Q"]),
+        "solo_QS_vs_Q":     board_paired_bootstrap(Y_any, oofs["solo_r2_QS"],     oofs["solo_r2_Q"]),
+        "solo_QDS_vs_QS":   board_paired_bootstrap(Y_any, oofs["solo_r2_QDS"],    oofs["solo_r2_QS"]),
         "solo_QDS_vs_S":    board_paired_bootstrap(Y_any, oofs["solo_r2_QDS"],    oofs["solo_r2_S"]),
         "fused_QDS_vs_Q":   board_paired_bootstrap(Y_any, oofs["fused_r2_QDS"],   oofs["fused_r2_Q"]),
+        "fused_QS_vs_B1":   board_paired_bootstrap(Y_any, oofs["fused_r2_QS"],    oofs["Branch1"]),
+        "fused_QS_vs_Q":    board_paired_bootstrap(Y_any, oofs["fused_r2_QS"],    oofs["fused_r2_Q"]),
+        "fused_QDS_vs_QS":  board_paired_bootstrap(Y_any, oofs["fused_r2_QDS"],   oofs["fused_r2_QS"]),
     }
 
     out = {
-        "experiment": "P1 Industrial Lot-II Supervised Radius (r=0,2,inf) & Residual-Head Feature (Q,D,S,Q+D,Q+D+S) Ablation (Exact 5x4 Nested CV)",
+        "experiment": "P1 Industrial Lot-II Supervised Radius (r=0,2,inf) & Residual-Head Feature (Q,D,S,Q+S,Q+D,Q+D+S) Ablation (Exact 5x4 Nested CV)",
         "elapsed_sec": round(time.time() - t0_all, 1),
         "results": results,
         "paired_bootstrap": boots,

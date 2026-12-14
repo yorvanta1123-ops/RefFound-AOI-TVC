@@ -1,6 +1,6 @@
 {
-  "experiment": "P1 Industrial Lot-II Supervised Radius (r=0,2,inf) & Residual-Head Feature (Q,D,S,Q+D,Q+D+S) Ablation (Exact 5x4 Nested CV)",
-  "elapsed_sec": 2134.1,
+  "experiment": "P1 Industrial Lot-II Supervised Radius (r=0,2,inf) & Residual-Head Feature (Q,D,S,Q+S,Q+D,Q+D+S) Ablation (Exact 5x4 Nested CV)",
+  "elapsed_sec": 1082.5,
   "results": {
     "fused_lite_residual": {
       "Branch1": {
@@ -10,7 +10,8 @@
         "lock165_rec": 68.63,
         "lock165_fpr": 1.71,
         "lock165_tp": 186,
-        "lock165_fp": 26
+        "lock165_fp": 26,
+        "lock165_glare_fp": 5
       },
       "r0_QDS": {
         "roc": 96.17,
@@ -19,7 +20,8 @@
         "lock165_rec": 70.48,
         "lock165_fpr": 1.38,
         "lock165_tp": 191,
-        "lock165_fp": 21
+        "lock165_fp": 21,
+        "lock165_glare_fp": 3
       },
       "r2_QDS": {
         "roc": 96.03,
@@ -28,7 +30,8 @@
         "lock165_rec": 73.43,
         "lock165_fpr": 1.38,
         "lock165_tp": 199,
-        "lock165_fp": 21
+        "lock165_fp": 21,
+        "lock165_glare_fp": 3
       },
       "rinf_QDS": {
         "roc": 95.99,
@@ -37,7 +40,8 @@
         "lock165_rec": 70.11,
         "lock165_fpr": 1.51,
         "lock165_tp": 190,
-        "lock165_fp": 23
+        "lock165_fp": 23,
+        "lock165_glare_fp": 3
       },
       "r2_Q": {
         "roc": 95.59,
@@ -46,7 +50,8 @@
         "lock165_rec": 71.96,
         "lock165_fpr": 1.38,
         "lock165_tp": 195,
-        "lock165_fp": 21
+        "lock165_fp": 21,
+        "lock165_glare_fp": 3
       },
       "r2_D": {
         "roc": 96.18,
@@ -55,7 +60,8 @@
         "lock165_rec": 71.96,
         "lock165_fpr": 1.78,
         "lock165_tp": 195,
-        "lock165_fp": 27
+        "lock165_fp": 27,
+        "lock165_glare_fp": 3
       },
       "r2_S": {
         "roc": 96.11,
@@ -64,7 +70,18 @@
         "lock165_rec": 69.37,
         "lock165_fpr": 1.51,
         "lock165_tp": 188,
-        "lock165_fp": 23
+        "lock165_fp": 23,
+        "lock165_glare_fp": 2
+      },
+      "r2_QS": {
+        "roc": 96.11,
+        "ap": 89.16,
+        "r30": 76.01,
+        "lock165_rec": 73.06,
+        "lock165_fpr": 1.38,
+        "lock165_tp": 198,
+        "lock165_fp": 21,
+        "lock165_glare_fp": 2
       },
       "r2_QD": {
         "roc": 95.98,
@@ -73,7 +90,8 @@
         "lock165_rec": 73.8,
         "lock165_fpr": 1.78,
         "lock165_tp": 200,
-        "lock165_fp": 27
+        "lock165_fp": 27,
+        "lock165_glare_fp": 3
       }
     },
     "standalone_reshead_dinov2l": {
@@ -84,7 +102,8 @@
         "lock165_rec": 55.72,
         "lock165_fpr": 1.45,
         "lock165_tp": 151,
-        "lock165_fp": 22
+        "lock165_fp": 22,
+        "lock165_glare_fp": 0
       },
       "r2_QDS": {
         "roc": 91.89,
@@ -93,7 +112,8 @@
         "lock165_rec": 62.36,
         "lock165_fpr": 1.45,
         "lock165_tp": 169,
-        "lock165_fp": 22
+        "lock165_fp": 22,
+        "lock165_glare_fp": 1
       },
       "rinf_QDS": {
         "roc": 91.86,
@@ -102,7 +122,8 @@
         "lock165_rec": 58.3,
         "lock165_fpr": 1.51,
         "lock165_tp": 158,
-        "lock165_fp": 23
+        "lock165_fp": 23,
+        "lock165_glare_fp": 1
       },
       "r2_Q": {
         "roc": 91.13,
@@ -111,7 +132,8 @@
         "lock165_rec": 63.1,
         "lock165_fpr": 1.71,
         "lock165_tp": 171,
-        "lock165_fp": 26
+        "lock165_fp": 26,
+        "lock165_glare_fp": 2
       },
       "r2_D": {
         "roc": 88.02,
@@ -120,7 +142,8 @@
         "lock165_rec": 51.29,
         "lock165_fpr": 1.45,
         "lock165_tp": 139,
-        "lock165_fp": 22
+        "lock165_fp": 22,
+        "lock165_glare_fp": 1
       },
       "r2_S": {
         "roc": 89.56,
@@ -129,7 +152,18 @@
         "lock165_rec": 39.85,
         "lock165_fpr": 1.71,
         "lock165_tp": 108,
-        "lock165_fp": 26
+        "lock165_fp": 26,
+        "lock165_glare_fp": 0
+      },
+      "r2_QS": {
+        "roc": 92.62,
+        "ap": 81.98,
+        "r30": 63.1,
+        "lock165_rec": 62.73,
+        "lock165_fpr": 1.84,
+        "lock165_tp": 170,
+        "lock165_fp": 28,
+        "lock165_glare_fp": 2
       },
       "r2_QD": {
         "roc": 90.62,
@@ -138,7 +172,8 @@
         "lock165_rec": 61.25,
         "lock165_fpr": 1.58,
         "lock165_tp": 166,
-        "lock165_fp": 24
+        "lock165_fp": 24,
+        "lock165_glare_fp": 1
       }
     }
   },
@@ -305,6 +340,42 @@
         "p": 0.3513
       }
     },
+    "solo_QS_vs_Q": {
+      "ap": {
+        "delta": 1.02,
+        "ci95": [
+          0.05,
+          2.04
+        ],
+        "p": 0.0315
+      },
+      "r30": {
+        "delta": -3.32,
+        "ci95": [
+          -7.23,
+          2.9
+        ],
+        "p": 0.3603
+      }
+    },
+    "solo_QDS_vs_QS": {
+      "ap": {
+        "delta": -0.96,
+        "ci95": [
+          -2.49,
+          0.45
+        ],
+        "p": 0.1974
+      },
+      "r30": {
+        "delta": 1.11,
+        "ci95": [
+          -6.03,
+          6.25
+        ],
+        "p": 1.0
+      }
+    },
     "solo_QDS_vs_S": {
       "ap": {
         "delta": 14.02,
@@ -339,6 +410,60 @@
           5.94
         ],
         "p": 0.3583
+      }
+    },
+    "fused_QS_vs_B1": {
+      "ap": {
+        "delta": 1.79,
+        "ci95": [
+          0.31,
+          3.29
+        ],
+        "p": 0.0185
+      },
+      "r30": {
+        "delta": 5.17,
+        "ci95": [
+          1.06,
+          10.6
+        ],
+        "p": 0.0205
+      }
+    },
+    "fused_QS_vs_Q": {
+      "ap": {
+        "delta": 0.19,
+        "ci95": [
+          -0.64,
+          0.99
+        ],
+        "p": 0.5892
+      },
+      "r30": {
+        "delta": 2.58,
+        "ci95": [
+          -1.78,
+          5.64
+        ],
+        "p": 0.4173
+      }
+    },
+    "fused_QDS_vs_QS": {
+      "ap": {
+        "delta": 0.04,
+        "ci95": [
+          -0.5,
+          0.57
+        ],
+        "p": 0.8971
+      },
+      "r30": {
+        "delta": 1.11,
+        "ci95": [
+          -2.55,
+          3.08
+        ],
+        "p": 0.962
       }
     }
   }

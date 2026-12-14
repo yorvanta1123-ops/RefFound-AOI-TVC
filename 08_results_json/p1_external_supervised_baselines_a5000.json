@@ -4,7 +4,7 @@
   "reproduction_script": "06_sota_baselines_and_visa/exp_p1_visa_baselines_and_ablations_a5000.py (--baselines-only)",
   "protocol": {
     "splits": "Exact same outer-fold isolated Stage-2 test splits as RefFound-AOI (5-fold CV; internal 20% normal holdout per fold for operating threshold locking)",
-    "convnext_base": "timm convnext_base.fb_in22k_ft_in1k_384 fine-tuning Stage 3 + classifier head under low-VRAM envelope (4x TTA)",
+    "convnext_base": "timm convnext_base.fb_in22k_ft_in1k fine-tuning Stage 3 + classifier head at native/256x256 input under low-VRAM envelope (4x TTA)",
     "supersimplenet_adapted": "Frozen WRN50-2 Stage-2+3 feature adaptor + Gaussian feature-space anomaly noise + supervised segmentation/classification head (adapted implementation of Rolih et al., ICPR 2024)"
   },
   "visa_5fold_isolated": {
