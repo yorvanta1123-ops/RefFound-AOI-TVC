@@ -151,10 +151,11 @@ def fit_nonneg_logreg(X_tr, y_tr, reg_l2=0.5):
 
 
 def eval_convnext_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=12, bs=16, is_lot2=False):
-    """Low-VRAM (<1.4 GiB) ConvNeXt-Base fine-tuning (stages 2+3 + head) with 4x TTA & out-of-fold threshold."""
+    """Low-VRAM (<1.4 GiB) ConvNeXt-Base fine-tuning (stage 3 + head) with 4x TTA & out-of-fold threshold."""
     N = len(labels)
     oof_4x = np.zeros(N, dtype=np.float64)
     lock_pred = np.zeros(N, dtype=bool)
+    per_fold = []
     for f in range(5):
         Q_f = Q_folds_list[f]  # (N, 3, H, W) float32 [0,1] isolated for fold f
         tr_idx = np.where(fold_ids != f)[0]
@@ -216,6 +217,16 @@ def eval_convnext_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=
         thr = float(np.quantile(cal_sc, 1.0 - fpr_budget))
         oof_4x[va_idx] = va_sc
         lock_pred[va_idx] = (va_sc >= thr)
+        yvf = labels[va_idx] > 0.5
+        pvf = (va_sc >= thr)
+        per_fold.append({
+            "fold": int(f), "thr": round(thr, 6),
+            "roc": round(100.0 * float(roc_auc_score(yvf, va_sc)), 2),
+            "ap": round(100.0 * float(average_precision_score(yvf, va_sc)), 2),
+            "lock_rec": round(100.0 * float(pvf[yvf].sum() / max(int(yvf.sum()), 1)), 2),
+            "lock_fpr": round(100.0 * float(pvf[~yvf].sum() / max(int((~yvf).sum()), 1)), 2),
+            "lock_tp": int(pvf[yvf].sum()), "lock_fp": int(pvf[~yvf].sum()),
+        })
         del model; torch.cuda.empty_cache()
 
     yb = labels > 0.5
@@ -229,6 +240,7 @@ def eval_convnext_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=
         "lock_fpr": round(100.0 * float(lock_pred[~yb].sum() / (~yb).sum()), 2),
         "lock_tp": int(lock_pred[yb].sum()),
         "lock_fp": int(lock_pred[~yb].sum()),
+        "per_fold": per_fold,
     }
     if is_lot2:
         res["r30"] = round(tie_grouped_r30(yb, oof_4x, 30)[0], 2)
@@ -236,11 +248,12 @@ def eval_convnext_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=
 
 
 def eval_supersimplenet_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=16, bs=24, is_lot2=False):
-    """Same-protocol SuperSimpleNet-adapted (frozen WRN50-2 layers 2+3 + supervised adaptor/head)."""
+    """SuperSimpleNet-adapted (frozen WRN50-2 layers 2+3 + supervised adaptor/head) on same outer-fold splits."""
     wrn23 = timm.create_model("wide_resnet50_2", pretrained=True, features_only=True, out_indices=(2, 3)).to(device).half().eval()
     N = len(labels)
     oof = np.zeros(N, dtype=np.float64)
     lock_pred = np.zeros(N, dtype=bool)
+    per_fold = []
     for f in range(5):
         Q_f = Q_folds_list[f]
         tr_idx = np.where(fold_ids != f)[0]
@@ -305,6 +318,16 @@ def eval_supersimplenet_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, e
         thr = float(np.quantile(cal_sc, 1.0 - fpr_budget))
         oof[va_idx] = va_sc
         lock_pred[va_idx] = (va_sc >= thr)
+        yvf = labels[va_idx] > 0.5
+        pvf = (va_sc >= thr)
+        per_fold.append({
+            "fold": int(f), "thr": round(thr, 6),
+            "roc": round(100.0 * float(roc_auc_score(yvf, va_sc)), 2),
+            "ap": round(100.0 * float(average_precision_score(yvf, va_sc)), 2),
+            "lock_rec": round(100.0 * float(pvf[yvf].sum() / max(int(yvf.sum()), 1)), 2),
+            "lock_fpr": round(100.0 * float(pvf[~yvf].sum() / max(int((~yvf).sum()), 1)), 2),
+            "lock_tp": int(pvf[yvf].sum()), "lock_fp": int(pvf[~yvf].sum()),
+        })
         del net, F_wrn; torch.cuda.empty_cache()
 
     del wrn23; torch.cuda.empty_cache()
@@ -319,6 +342,7 @@ def eval_supersimplenet_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, e
         "lock_fpr": round(100.0 * float(lock_pred[~yb].sum() / (~yb).sum()), 2),
         "lock_tp": int(lock_pred[yb].sum()),
         "lock_fp": int(lock_pred[~yb].sum()),
+        "per_fold": per_fold,
     }
     if is_lot2:
         res["r30"] = round(tie_grouped_r30(yb, oof, 30)[0], 2)
@@ -695,16 +719,38 @@ def main():
         return Q.reshape(N_b * R, 3, H_F, W_F)
 
     Q_l2_folds = [build_lot2_fold_Q(f) for f in range(5)]
-    _, l2_cx = eval_convnext_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=12, bs=6, is_lot2=True)
-    _, l2_ss = eval_supersimplenet_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=16, bs=16, is_lot2=True)
+    l2_cx_oof, l2_cx = eval_convnext_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=12, bs=6, is_lot2=True)
+    l2_ss_oof, l2_ss = eval_supersimplenet_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=16, bs=16, is_lot2=True)
     print(f"  [Lot-II Raw 5-Fold in {time.time()-tl:.1f}s] ConvNeXt-Base: AP={l2_cx['ap']} R@30={l2_cx['r30']} Lock={l2_cx['lock_rec']}% (FP={l2_cx['lock_fp']}) | SuperSimpleNet: AP={l2_ss['ap']} R@30={l2_ss['r30']} Lock={l2_ss['lock_rec']}% (FP={l2_ss['lock_fp']})", flush=True)
     del Q_l2_folds, padded_all; gc.collect()
+
+    # Save standalone external-baseline JSON + per-image OOF predictions immediately
+    base_json = os.path.join(VISA_E2E_OUT, "p1_external_supervised_baselines_a5000.json")
+    base_npz  = os.path.join(VISA_E2E_OUT, "p1_external_supervised_baselines_oofs.npz")
+    ext_out = {
+        "experiment": "P1 External Supervised Baselines (ConvNeXt-Base & SuperSimpleNet-adapted) on Identical Outer-Fold Test Splits (VisA pcb1-4 & Lot-II Raw 5-Fold)",
+        "elapsed_sec": round(time.time() - t0_all, 1),
+        "visa_external_supervised": visa_ext,
+        "lot2_raw_external_supervised": {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss},
+    }
+    with open(base_json, "w", encoding="utf-8") as fp:
+        json.dump(ext_out, fp, indent=2)
+    npz_dict = {"lot2_y": Ya_f, "lot2_convnext_oof": l2_cx_oof, "lot2_supersimplenet_oof": l2_ss_oof}
+    for pi, pcb in enumerate(PCBS):
+        npz_dict[f"{pcb}_y"] = all_y[pi]
+        npz_dict[f"{pcb}_convnext_oof"] = all_cx[pi]
+        npz_dict[f"{pcb}_supersimplenet_oof"] = all_ss[pi]
+    np.savez_compressed(base_npz, **npz_dict)
+    print(f"  Saved external baselines JSON -> {base_json} and OOFs -> {base_npz}", flush=True)
+
+    if "--baselines-only" in sys.argv:
+        return
 
     # 3. VisA pcb3 & pcb4 Supervised Radius (r=0,2,inf) & Q/D/S Ablation
     visa_ab = run_visa_pcb3_pcb4_radius_and_qds()
 
     out = {
-        "experiment": "P1 Same-Protocol External Supervised Baselines (VisA & Lot-II) + VisA pcb3/4 Radius & Q/D/S Ablation",
+        "experiment": "P1 External Supervised Baselines (VisA & Lot-II) + VisA pcb3/4 Radius & Q/D/S Ablation",
         "elapsed_sec": round(time.time() - t0_all, 1),
         "visa_external_supervised": visa_ext,
         "lot2_raw_external_supervised": {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss},

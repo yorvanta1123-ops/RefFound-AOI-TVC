@@ -1,0 +1,55 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+
+=== PART 1: Cross-Domain Feature Ablation (Lot-II Q/D/S/QD/QDS -> Public VisA pcb1-4) ===
+  [Part 1 Lot-II Outer Fold 0] done in 57.2s
+  [Part 1 Lot-II Outer Fold 1] done in 55.7s
+  [Part 1 Lot-II Outer Fold 2] done in 55.9s
+  [Part 1 Lot-II Outer Fold 3] done in 55.3s
+  [Part 1 Lot-II Outer Fold 4] done in 56.1s
+=== PART 1 DONE in 369.8s ===
+  [Lot-II S   -> VisA] MeanAP=89.28 EnsAP=89.27 | B1_ens=52.75(0.43%) | R@0.5/1/2%=60.00/63.00/74.50
+  [Lot-II Q   -> VisA] MeanAP=80.05 EnsAP=81.11 | B1_ens=37.00(0.81%) | R@0.5/1/2%=33.50/40.00/48.75
+  [Lot-II D   -> VisA] MeanAP=61.79 EnsAP=64.48 | B1_ens=26.00(1.18%) | R@0.5/1/2%=21.00/26.00/34.75
+  [Lot-II QD  -> VisA] MeanAP=79.95 EnsAP=81.34 | B1_ens=45.25(1.49%) | R@0.5/1/2%=39.00/46.50/57.75
+  [Lot-II QDS -> VisA] MeanAP=87.69 EnsAP=88.50 | B1_ens=54.50(1.24%) | R@0.5/1/2%=50.00/57.50/66.00
+  [Unlab d_t3      -> VisA] AP=90.85 | B1=59.00(0.43%) | R@0.5/1/2%=64.75/71.00/78.00
+
+=== PART 2: Strictly Controlled Fair Few-Shot Warm-Start vs. Scratch + Unified d_t3 ===
+  [Part 2 pcb1 in 104.9s] d_t3 AP=82.49 | k5 Scr/Warm(LR+5MLP)=93.69/94.19 | Pure5MLP=88.65/91.63
+  [Part 2 pcb2 in 118.6s] d_t3 AP=85.31 | k5 Scr/Warm(LR+5MLP)=93.73/94.13 | Pure5MLP=90.04/90.83
+  [Part 2 pcb3 in 119.3s] d_t3 AP=92.16 | k5 Scr/Warm(LR+5MLP)=96.59/96.36 | Pure5MLP=93.57/93.91
+  [Part 2 pcb4 in 118.7s] d_t3 AP=98.59 | k5 Scr/Warm(LR+5MLP)=98.67/98.75 | Pure5MLP=91.90/93.56
+=== PART 2 DONE in 461.5s ===
+  [k0_dino_t3        ] AP=89.64±0.18(seed) | B1=58.56±0.58/0.43% | B2=66.88/1.11% | R@1%=70.69
+  [k0_dino_t1        ] AP=87.98±0.26(seed) | B1=52.19±0.52/0.49% | B2=62.19/1.11% | R@1%=63.75
+  [k0_lot2_resd      ] AP=90.78±0.27(seed) | B1=67.06±0.90/0.74% | B2=73.94/1.24% | R@1%=73.75
+  [full_regimeC      ] AP=99.47±0.11(seed) | B1=97.38±0.32/1.36% | B2=97.38/1.74% | R@1%=98.31
+  [k5_scratch_lrmlp  ] AP=95.67±0.85(seed) | B1=83.69±4.23/0.74% | B2=87.00/1.25% | R@1%=86.75
+  [k5_warm_lrmlp     ] AP=95.86±0.49(seed) | B1=85.25±2.20/0.83% | B2=87.88/1.39% | R@1%=86.75
+  [k5_scratch_mlp    ] AP=91.04±1.53(seed) | B1=63.12±8.22/0.92% | B2=72.00/1.75% | R@1%=68.06
+  [k5_warm_mlp       ] AP=92.48±0.77(seed) | B1=69.12±4.34/0.88% | B2=78.75/1.86% | R@1%=73.88
+  [k10_scratch_lrmlp ] AP=96.23±0.48(seed) | B1=88.00±2.18/0.69% | B2=89.56/1.61% | R@1%=89.44
+  [k10_warm_lrmlp    ] AP=96.22±0.45(seed) | B1=87.38±2.48/0.92% | B2=90.12/1.65% | R@1%=88.88
+  [k10_scratch_mlp   ] AP=93.06±0.35(seed) | B1=75.31±2.73/1.09% | B2=81.94/2.16% | R@1%=77.31
+  [k10_warm_mlp      ] AP=93.83±0.43(seed) | B1=76.12±3.86/0.83% | B2=84.25/1.68% | R@1%=79.81
+  [k20_scratch_lrmlp ] AP=96.54±0.30(seed) | B1=87.00±3.00/1.02% | B2=90.94/1.60% | R@1%=90.06
+  [k20_warm_lrmlp    ] AP=96.47±0.31(seed) | B1=88.75±1.63/0.99% | B2=90.25/1.62% | R@1%=89.06
+  [k20_scratch_mlp   ] AP=94.35±0.38(seed) | B1=80.56±2.77/1.00% | B2=87.75/2.08% | R@1%=83.25
+  [k20_warm_mlp      ] AP=94.71±0.42(seed) | B1=82.19±2.55/0.87% | B2=87.69/1.83% | R@1%=83.88
+
+=== PART 3: Matched-FPR Retrospective Recall + Exact Nested Inner-OOF 1.00% Threshold Audit ===
+  [Unified Target pcb1] ready in 68.3s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=403 nrm + 100 anom | s2=0.675px
+  [Unified Target pcb2] ready in 69.9s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=400 nrm + 100 anom | s2=0.185px
+  [Unified Target pcb3] ready in 68.9s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=405 nrm + 100 anom | s2=0.264px
+  [Unified Target pcb4] ready in 69.1s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=404 nrm + 100 anom | s2=0.202px
+=== PART 3 DONE in 663.3s ===
+  [V2V DINOv2L_Scalar_t3   ] R@0.5/1/2% Ens = 64.75 / 71.00 / 78.00 | L2V Ens = 64.75 / 71.00 / 78.00
+  [V2V DINOv2L_Scalar_t1   ] R@0.5/1/2% Ens = 56.75 / 64.25 / 76.25 | L2V Ens = 56.75 / 64.25 / 76.25
+  [V2V ResHead_DINOv2L_Only] R@0.5/1/2% Ens = 63.92 / 70.58 / 81.92 | L2V Ens = 61.25 / 73.50 / 80.00
+  [V2V Branch1             ] R@0.5/1/2% Ens = 11.83 / 17.25 / 23.17 | L2V Ens = 11.25 / 17.50 / 20.25
+  [V2V Lite_Scalar         ] R@0.5/1/2% Ens = 58.25 / 69.25 / 77.50 | L2V Ens = 50.25 / 61.50 / 71.25
+  [V2V Lite_Residual       ] R@0.5/1/2% Ens = 62.50 / 72.42 / 80.33 | L2V Ens = 54.75 / 67.00 / 75.25
+  [V2V Lite_Residual_FDSS  ] R@0.5/1/2% Ens = 59.17 / 68.33 / 76.83 | L2V Ens = 59.25 / 69.25 / 77.75
+  [True Nested Inner-OOF A100 Check]: {'Branch1': {'A100_true_nested_rec': 0.3, 'A100_true_nested_fpr': 0.06}, 'Lite_Scalar': {'A100_true_nested_rec': 5.5, 'A100_true_nested_fpr': 0.06}, 'Lite_Residual': {'A100_true_nested_rec': 1.9, 'A100_true_nested_fpr': 0.01}, 'Lite_Residual_FDSS': {'A100_true_nested_rec': 3.15, 'A100_true_nested_fpr': 0.01}}
+
+ALL 3 FINAL REVIEWER CONTROLS SAVED -> /home/gongwl/tvc_exp/visa_v2_exp/p1_final_reviewer_controls_a5000.json (1494.6s)

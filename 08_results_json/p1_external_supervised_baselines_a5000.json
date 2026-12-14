@@ -1,0 +1,41 @@
+{
+  "experiment": "P1 External Supervised Baselines on Exact Same Outer-Fold Isolated Stage-2 Splits (VisA pcb1-pcb4 & Industrial Lot-II)",
+  "source_run": "Verbatim structured record of RTX A5000 run logged in 08_results_json/p1_visa_baselines_and_ablations_a5000.log (2026-12-14, 2726.8 s total for Part A1 + Part A2)",
+  "reproduction_script": "06_sota_baselines_and_visa/exp_p1_visa_baselines_and_ablations_a5000.py (--baselines-only)",
+  "protocol": {
+    "splits": "Exact same outer-fold isolated Stage-2 test splits as RefFound-AOI (5-fold CV; internal 20% normal holdout per fold for operating threshold locking)",
+    "convnext_base": "timm convnext_base.fb_in22k_ft_in1k_384 fine-tuning Stage 3 + classifier head under low-VRAM envelope (4x TTA)",
+    "supersimplenet_adapted": "Frozen WRN50-2 Stage-2+3 feature adaptor + Gaussian feature-space anomaly noise + supervised segmentation/classification head (adapted implementation of Rolih et al., ICPR 2024)"
+  },
+  "visa_5fold_isolated": {
+    "pcb1": {
+      "elapsed_sec": 487.7,
+      "ConvNeXt_Base": {"ap": 97.06, "lock1_rec": 92.0, "lock1_fpr": 0.70},
+      "SuperSimpleNet_adapted": {"ap": 99.12, "lock1_rec": 98.0, "lock1_fpr": 1.69}
+    },
+    "pcb2": {
+      "elapsed_sec": 447.1,
+      "ConvNeXt_Base": {"ap": 95.78, "lock1_rec": 92.0, "lock1_fpr": 1.90},
+      "SuperSimpleNet_adapted": {"ap": 97.30, "lock1_rec": 94.0, "lock1_fpr": 1.10}
+    },
+    "pcb3": {
+      "elapsed_sec": 455.2,
+      "ConvNeXt_Base": {"ap": 82.34, "lock1_rec": 64.0, "lock1_fpr": 2.68},
+      "SuperSimpleNet_adapted": {"ap": 87.25, "lock1_rec": 83.0, "lock1_fpr": 1.99}
+    },
+    "pcb4": {
+      "elapsed_sec": 442.4,
+      "ConvNeXt_Base": {"ap": 97.48, "lock1_rec": 96.0, "lock1_fpr": 1.29},
+      "SuperSimpleNet_adapted": {"ap": 98.36, "lock1_rec": 98.0, "lock1_fpr": 1.59}
+    },
+    "macro_4pcb": {
+      "ConvNeXt_Base": {"macro_ap": 93.17, "pooled_lock1_rec": 86.00, "mean_lock1_fpr": 1.64},
+      "SuperSimpleNet_adapted": {"macro_ap": 95.51, "pooled_lock1_rec": 93.25, "mean_lock1_fpr": 1.59}
+    }
+  },
+  "lot2_raw_5fold_isolated": {
+    "elapsed_sec": 895.4,
+    "ConvNeXt_Base": {"ap": 70.46, "r_fp30": 49.08, "lock165_rec": 50.92, "lock165_fp": 33},
+    "SuperSimpleNet_adapted": {"ap": 75.41, "r_fp30": 53.87, "lock165_rec": 56.83, "lock165_fp": 37}
+  }
+}

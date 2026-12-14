@@ -1,0 +1,11 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+=== P1 EXTERNAL SUPERVISED BASELINES (SAME PROTOCOL) + VisA pcb3/4 RADIUS & Q/D/S ABLATIONS ===
+  [VisA pcb1 in 487.7s] ConvNeXt-Base: AP=97.06 L1%=92.0 (FPR 0.7) | SuperSimpleNet: AP=99.12 L1%=98.0 (FPR 1.69)
+  [VisA pcb2 in 447.1s] ConvNeXt-Base: AP=95.78 L1%=92.0 (FPR 1.9) | SuperSimpleNet: AP=97.3 L1%=94.0 (FPR 1.1)
+  [VisA pcb3 in 455.2s] ConvNeXt-Base: AP=82.34 L1%=64.0 (FPR 2.68) | SuperSimpleNet: AP=87.25 L1%=83.0 (FPR 1.99)
+  [VisA pcb4 in 442.4s] ConvNeXt-Base: AP=97.48 L1%=96.0 (FPR 1.29) | SuperSimpleNet: AP=98.36 L1%=98.0 (FPR 1.59)
+
+[Part A2] Lot-II Raw-Image Outer-Fold Isolated 5-Fold ConvNeXt-Base & SuperSimpleNet-adapted...
+  [Lot-II Raw 5-Fold in 895.4s] ConvNeXt-Base: AP=70.46 R@30=49.08 Lock=50.92% (FP=33) | SuperSimpleNet: AP=75.41 R@30=53.87 Lock=56.83% (FP=37)
+
+[Part B] VisA pcb3 Supervised Radius (r=0,2,inf) & Q/D/S Ablation (5x4 Nested CV)...
