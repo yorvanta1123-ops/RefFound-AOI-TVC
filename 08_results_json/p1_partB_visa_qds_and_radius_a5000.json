@@ -1,0 +1,198 @@
+{
+  "experiment": "P1 Part B: VisA pcb3 & pcb4 Supervised Radius (r=0,2,inf) & ResHead Feature (Q,D,S,Q+D,Q+D+S) Ablation",
+  "elapsed_sec": 3467.5,
+  "visa_pcb3_pcb4_radius_and_qds": {
+    "pcb3": {
+      "fused": {
+        "Branch1": {
+          "roc": 99.41,
+          "ap": 94.53,
+          "lock1_rec": 87.0,
+          "lock1_fpr": 1.19
+        },
+        "r0_QDS": {
+          "roc": 99.58,
+          "ap": 97.02,
+          "lock1_rec": 94.0,
+          "lock1_fpr": 0.99
+        },
+        "r2_QDS": {
+          "roc": 99.52,
+          "ap": 96.62,
+          "lock1_rec": 94.0,
+          "lock1_fpr": 0.89
+        },
+        "rinf_QDS": {
+          "roc": 99.71,
+          "ap": 97.53,
+          "lock1_rec": 93.0,
+          "lock1_fpr": 0.8
+        },
+        "r2_Q": {
+          "roc": 99.75,
+          "ap": 96.69,
+          "lock1_rec": 96.0,
+          "lock1_fpr": 0.99
+        },
+        "r2_D": {
+          "roc": 99.69,
+          "ap": 97.56,
+          "lock1_rec": 91.0,
+          "lock1_fpr": 0.89
+        },
+        "r2_S": {
+          "roc": 99.42,
+          "ap": 96.22,
+          "lock1_rec": 92.0,
+          "lock1_fpr": 1.19
+        },
+        "r2_QD": {
+          "roc": 99.79,
+          "ap": 97.85,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.99
+        }
+      },
+      "solo_dinov2l": {
+        "r0_QDS": {
+          "roc": 97.28,
+          "ap": 92.36,
+          "lock1_rec": 84.0,
+          "lock1_fpr": 0.8
+        },
+        "r2_QDS": {
+          "roc": 99.15,
+          "ap": 95.26,
+          "lock1_rec": 93.0,
+          "lock1_fpr": 0.89
+        },
+        "rinf_QDS": {
+          "roc": 99.1,
+          "ap": 93.94,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 0.89
+        },
+        "r2_Q": {
+          "roc": 97.8,
+          "ap": 93.77,
+          "lock1_rec": 87.0,
+          "lock1_fpr": 0.8
+        },
+        "r2_D": {
+          "roc": 96.46,
+          "ap": 89.43,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.89
+        },
+        "r2_S": {
+          "roc": 97.43,
+          "ap": 89.92,
+          "lock1_rec": 84.0,
+          "lock1_fpr": 0.99
+        },
+        "r2_QD": {
+          "roc": 98.13,
+          "ap": 93.76,
+          "lock1_rec": 89.0,
+          "lock1_fpr": 0.8
+        }
+      }
+    },
+    "pcb4": {
+      "fused": {
+        "Branch1": {
+          "roc": 99.58,
+          "ap": 95.25,
+          "lock1_rec": 97.0,
+          "lock1_fpr": 1.29
+        },
+        "r0_QDS": {
+          "roc": 99.94,
+          "ap": 99.28,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.09
+        },
+        "r2_QDS": {
+          "roc": 99.94,
+          "ap": 99.3,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 0.9
+        },
+        "rinf_QDS": {
+          "roc": 99.96,
+          "ap": 99.64,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 1.0
+        },
+        "r2_Q": {
+          "roc": 99.94,
+          "ap": 99.42,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 0.9
+        },
+        "r2_D": {
+          "roc": 99.9,
+          "ap": 98.46,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 0.8
+        },
+        "r2_S": {
+          "roc": 99.92,
+          "ap": 99.12,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 1.09
+        },
+        "r2_QD": {
+          "roc": 99.86,
+          "ap": 97.47,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 0.8
+        }
+      },
+      "solo_dinov2l": {
+        "r0_QDS": {
+          "roc": 99.87,
+          "ap": 98.81,
+          "lock1_rec": 93.0,
+          "lock1_fpr": 1.19
+        },
+        "r2_QDS": {
+          "roc": 99.95,
+          "ap": 99.45,
+          "lock1_rec": 99.0,
+          "lock1_fpr": 0.6
+        },
+        "rinf_QDS": {
+          "roc": 99.92,
+          "ap": 99.21,
+          "lock1_rec": 97.0,
+          "lock1_fpr": 0.8
+        },
+        "r2_Q": {
+          "roc": 99.67,
+          "ap": 96.66,
+          "lock1_rec": 96.0,
+          "lock1_fpr": 0.9
+        },
+        "r2_D": {
+          "roc": 99.04,
+          "ap": 91.83,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 1.29
+        },
+        "r2_S": {
+          "roc": 99.85,
+          "ap": 98.69,
+          "lock1_rec": 93.0,
+          "lock1_fpr": 1.09
+        },
+        "r2_QD": {
+          "roc": 99.73,
+          "ap": 96.95,
+          "lock1_rec": 94.0,
+          "lock1_fpr": 0.9
+        }
+      }
+    }
+  }
+}

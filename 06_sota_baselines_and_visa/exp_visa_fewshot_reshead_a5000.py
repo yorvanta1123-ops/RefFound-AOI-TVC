@@ -33,21 +33,20 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler, normalize
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["HF_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = "/home/gongwl/.cache/torch"
-os.environ["VISA_DIR"] = "/home/gongwl/caee_exp/VisA_pcb"
-os.environ["VISA_E2E_OUT"] = "/home/gongwl/tvc_exp/visa_v2_exp"
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+VISA_DIR     = os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
+VISA_E2E_OUT = os.environ.setdefault("VISA_E2E_OUT", "./visa_outputs")
+LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", "./lot2_outer_weights")
+OUT_JSON     = os.path.join(VISA_E2E_OUT, "visa_fewshot_reshead_adaptation_a5000.json")
 
-sys.path.insert(0, "/home/gongwl/tvc_exp/visa_v2_exp")
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
 
 import exp_visa_pcb_e2e_supervised as base
 import exp_visa_cross_layout_transfer as xfer
 import exp_unified_cross_transfer_a5000 as uni
 
-LOT2_WT_DIR = "/home/gongwl/tvc_exp/zero_leak_5x4_outer_weights"
-OUT_JSON = "/home/gongwl/tvc_exp/visa_v2_exp/visa_fewshot_reshead_adaptation_a5000.json"
 PCBS = ["pcb1", "pcb2", "pcb3", "pcb4"]
 SEEDS = [42, 43, 44, 45, 46]
 K_LIST = [5, 10, 20]

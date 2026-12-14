@@ -15,7 +15,7 @@ Source domain:
   Zero VisA images, zero VisA labels, zero fine-tuning, zero retraining.
 
 Target domain:
-  Public VisA pcb1-pcb4 (/home/gongwl/caee_exp/VisA_pcb), using the exact same
+  Public VisA pcb1-pcb4 (set via VISA_DIR), using the exact same
   strict 4-way disjoint partition as exp_visa_cross_layout_transfer.py:
     - anchor (1 normal): Stage-1 geometric reference ONLY (excluded from all banks/eval)
     - ref_nrm (400 normal): builds target Stage-2 template, Eq.(3) M_phot, med/MAD,
@@ -40,22 +40,21 @@ import torch.nn.functional as F
 from sklearn.preprocessing import normalize
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["HF_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = "/home/gongwl/.cache/torch"
-os.environ["VISA_DIR"] = "/home/gongwl/caee_exp/VisA_pcb"
-os.environ["VISA_E2E_OUT"] = "/home/gongwl/tvc_exp/visa_v2_exp"
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+VISA_DIR     = os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
+VISA_E2E_OUT = os.environ.setdefault("VISA_E2E_OUT", "./visa_outputs")
+LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", "./lot2_outer_weights")
+V7_TOOL_DIR  = os.environ.get("V7_TOOL_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "01_lot1_and_registration"))
 
-sys.path.insert(0, "/home/gongwl/tvc_exp/visa_v2_exp")
-sys.path.insert(0, "/home/gongwl/dsp_a5000_exp/v7_tool")
+for _p in (os.path.dirname(os.path.abspath(__file__)), V7_TOOL_DIR):
+    if _p not in sys.path and os.path.isdir(_p):
+        sys.path.insert(0, _p)
 
 import exp_visa_pcb_e2e_supervised as base
 import exp_visa_cross_layout_transfer as xfer
 from infer_ro_back_v7 import RefDiffNetV6DualClass, FullResCenterNetFPNV7
 
-LOT2_WT_DIR = "/home/gongwl/tvc_exp/zero_leak_5x4_outer_weights"
-OUT_JSON = "/home/gongwl/tvc_exp/visa_v2_exp/lot2_to_visa_cross_domain_transfer.json"
+OUT_JSON = os.path.join(VISA_E2E_OUT, "lot2_to_visa_cross_domain_transfer.json")
 PCBS = ["pcb1", "pcb2", "pcb3", "pcb4"]
 MODES = [
     "DINOv2L_Scalar",
@@ -335,13 +334,14 @@ def main():
     print(f"  Loaded 5 Lot-II outer-fold fusion packages from {LOT2_WT_DIR}", flush=True)
 
     # Compute Lot-II source DINOv2L_Scalar & ResHead_DINOv2L 1.65% thresholds from Lot-II outer_fold caches if available
-    lot2_cache_dir = "/home/gongwl/tvc_exp/zero_leak_5x4_cache"
-    lot2_meta = np.load("/home/gongwl/dsp_a5000_exp/v9_local_kref_224x420.npz")
-    Y_lot2 = lot2_meta["Y_any"].astype(np.float32)  # (179, 10)
+    lot2_cache_dir = os.environ.get("LOT2_CACHE_DIR", "./08_results_json/zero_leak_5x4_cache")
+    lot2_meta_path = os.environ.get("LOT2_META_NPZ", "./lot2_data/v9_local_kref_224x420.npz")
+    lot2_oofs_path = os.environ.get("LOT2_OOFS_NPZ", "./08_results_json/tvc_zero_leak_5x4_oofs.npz")
     lot2_extra_thr = {f: {} for f in range(5)}
-    if os.path.isdir(lot2_cache_dir):
-        # Load board fold IDs from oofs if available
-        oofs_l2 = np.load("/home/gongwl/tvc_exp/tvc_zero_leak_5x4_oofs.npz")
+    if os.path.isdir(lot2_cache_dir) and os.path.isfile(lot2_meta_path) and os.path.isfile(lot2_oofs_path):
+        lot2_meta = np.load(lot2_meta_path)
+        Y_lot2 = lot2_meta["Y_any"].astype(np.float32)  # (179, 10)
+        oofs_l2 = np.load(lot2_oofs_path)
         bfolds_l2 = oofs_l2["bfolds"] if "bfolds" in oofs_l2 else None
         if bfolds_l2 is not None:
             for f in range(5):
@@ -474,7 +474,7 @@ def main():
     out = {
         "experiment": "Cross-Domain Frozen Transfer: Proprietary Industrial Lot-II (5 Outer Folds) -> Public VisA pcb1-pcb4",
         "source_weights_dir": LOT2_WT_DIR,
-        "target_dataset": "/home/gongwl/caee_exp/VisA_pcb",
+        "target_dataset": os.environ.get("VISA_DIR", "./data/VisA_pcb"),
         "zero_target_defect_labels": True,
         "zero_retraining": True,
         "input_sizing_note": "Optical CNNs & FDSSNet run at their exact frozen Lot-II trained sizes (128x240, 192x360, 224x420) with strict=True checkpoint loading; frozen DINOv2-L (336x336) and WRN50-2 (256x256) run at native square VisA resolution.",

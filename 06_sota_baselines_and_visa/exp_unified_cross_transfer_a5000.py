@@ -18,24 +18,24 @@ import numpy as np
 import torch
 from sklearn.metrics import roc_auc_score, average_precision_score
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["HF_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = "/home/gongwl/.cache/torch"
-os.environ["VISA_DIR"] = "/home/gongwl/caee_exp/VisA_pcb"
-os.environ["VISA_E2E_OUT"] = "/home/gongwl/tvc_exp/visa_v2_exp"
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+VISA_DIR     = os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
+VISA_E2E_OUT = os.environ.setdefault("VISA_E2E_OUT", "./visa_outputs")
+LOT2_ROOT    = os.environ.get("LOT2_ROOT", "./lot2_outputs")
+LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", os.path.join(LOT2_ROOT, "zero_leak_5x4_outer_weights"))
+V7_TOOL_DIR  = os.environ.get("V7_TOOL_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "01_lot1_and_registration"))
 
-sys.path.insert(0, "/home/gongwl/tvc_exp/visa_v2_exp")
-sys.path.insert(0, "/home/gongwl/dsp_a5000_exp/v7_tool")
+for _p in (os.path.dirname(os.path.abspath(__file__)), V7_TOOL_DIR):
+    if _p not in sys.path and os.path.isdir(_p):
+        sys.path.insert(0, _p)
 
 import exp_visa_pcb_e2e_supervised as base
 import exp_visa_cross_layout_transfer as xfer
 import exp_lot2_to_visa_transfer as l2mod
 from infer_ro_back_v7 import RefDiffNetV6DualClass, FullResCenterNetFPNV7
 
-LOT2_WT_DIR = "/home/gongwl/tvc_exp/zero_leak_5x4_outer_weights"
-OUT_JSON = "/home/gongwl/tvc_exp/visa_v2_exp/unified_cross_layout_and_lot2_transfer_a5000.json"
-QUAL_NPZ = "/home/gongwl/tvc_exp/visa_v2_exp/visa_qualitative_cases.npz"
+OUT_JSON = os.path.join(VISA_E2E_OUT, "unified_cross_layout_and_lot2_transfer_a5000.json")
+QUAL_NPZ = os.path.join(VISA_E2E_OUT, "visa_qualitative_cases.npz")
 
 PCBS = ["pcb1", "pcb2", "pcb3", "pcb4"]
 MODES = [
@@ -165,11 +165,10 @@ def compute_visa_reshead_source_thresholds():
 def compute_lot2_extra_thresholds():
     """Compute Lot-II locked 1.65% source thresholds for DINOv2L_Scalar & ResHead_DINOv2L_Only from saved inner caches."""
     out = {f: {} for f in range(5)}
-    cdir = "/home/gongwl/tvc_exp/zero_leak_5x4_cache"
-    oofs_l2 = np.load("/home/gongwl/tvc_exp/tvc_zero_leak_5x4_oofs.npz")
-    meta = np.load("/home/gongwl/dsp_a5000_exp/v9_local_kref_224x420.npz")
-    Y_l2 = meta["Y_any"].astype(np.float32)
-    bfolds = oofs_l2["bfolds"] if "bfolds" in oofs_l2 else None
+    cdir = os.path.join(LOT2_ROOT, "zero_leak_5x4_cache")
+    oofs_l2 = np.load(os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz"))
+    Y_l2 = oofs_l2["Y_any"].reshape(-1).astype(np.float32)
+    bfolds = (oofs_l2["valid_bnums"] % 5) if "valid_bnums" in oofs_l2 else None
     if bfolds is not None and os.path.isdir(cdir):
         for f in range(5):
             d_vals, rd_vals, y_vals = [], [], []
