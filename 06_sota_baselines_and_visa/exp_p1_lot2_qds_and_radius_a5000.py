@@ -67,6 +67,18 @@ def sig(z):
     return 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0)))
 
 
+class MainResHeadMLP(nn.Module):
+    """Exact Table 3 / Table 11(b) architecture from exp_tvc_zero_leak_5x4_e2e.py (192 + 32 -> 64 -> 1)."""
+    def __init__(self, d_e, d_t):
+        super().__init__()
+        self.ep = nn.Sequential(nn.Dropout(0.50), nn.Linear(d_e, 192), nn.LayerNorm(192), nn.GELU(), nn.Dropout(0.35))
+        self.tp = nn.Sequential(nn.Linear(d_t, 32), nn.LayerNorm(32), nn.GELU(), nn.Dropout(0.20))
+        self.hd = nn.Sequential(nn.Linear(224, 64), nn.LayerNorm(64), nn.GELU(), nn.Dropout(0.30), nn.Linear(64, 1))
+
+    def forward(self, xe, xt):
+        return self.hd(torch.cat([self.ep(xe), self.tp(xt)], dim=1)).squeeze(1)
+
+
 class ResHeadMLP(nn.Module):
     def __init__(self, d_e, d_t):
         super().__init__()
@@ -452,8 +464,8 @@ def main():
             del r_hwmc; torch.cuda.empty_cache()
         return (tr_qs, tr_ds, tr_st), eval_out
 
-    def fit_predict_head(tr_pack, y_tr, hn_tr, eval_packs, feat_mode="QDS", seeds=(101, 202, 303), epochs=34):
-        """feat_mode in ('Q', 'D', 'S', 'QD', 'QDS')."""
+    def fit_predict_head(tr_pack, y_tr, hn_tr, eval_packs, feat_mode="QDS", seeds=(101, 202, 303), epochs=34, use_main_arch=False):
+        """feat_mode in ('Q', 'D', 'S', 'QS', 'QD', 'QDS')."""
         tr_qs, tr_ds, tr_st = tr_pack
         n_s = tr_qs.shape[0] * tr_qs.shape[1]; C = tr_qs.shape[2]
         use_q = "Q" in feat_mode; use_d = "D" in feat_mode; use_s = "S" in feat_mode
@@ -478,7 +490,7 @@ def main():
         mlps = []
         for sd in seeds:
             set_seed(sd)
-            m = ResHeadMLP(Xe_tr.shape[1], Xt_tr.shape[1]).to(device)
+            m = (MainResHeadMLP(Xe_tr.shape[1], Xt_tr.shape[1]) if use_main_arch else ResHeadMLP(Xe_tr.shape[1], Xt_tr.shape[1])).to(device)
             opt = torch.optim.AdamW(m.parameters(), lr=1.0e-3, weight_decay=5e-2)
             sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=2e-5)
             for _ in range(epochs):
@@ -510,14 +522,16 @@ def main():
 
     # Run all 15 splits (10 inner + 5 outer)
     CONFIGS = [
-        ("r0_QDS",   "r0",   "QDS"),
-        ("r2_QDS",   "r2",   "QDS"),
-        ("rinf_QDS", "rinf", "QDS"),
-        ("r2_Q",     "r2",   "Q"),
-        ("r2_D",     "r2",   "D"),
-        ("r2_S",     "r2",   "S"),
-        ("r2_QS",    "r2",   "QS"),
-        ("r2_QD",    "r2",   "QD"),
+        ("r0_QDS",          "r0",   "QDS", False),
+        ("r2_QDS",          "r2",   "QDS", False),
+        ("rinf_QDS",        "rinf", "QDS", False),
+        ("r2_Q",            "r2",   "Q",   False),
+        ("r2_D",            "r2",   "D",   False),
+        ("r2_S",            "r2",   "S",   False),
+        ("r2_QS",           "r2",   "QS",  False),
+        ("r2_QD",           "r2",   "QD",  False),
+        ("r2_QS_mainarch",  "r2",   "QS",  True),
+        ("r2_QDS_mainarch", "r2",   "QDS", True),
     ]
     inner_store = {}
     outer_store = {}
@@ -530,13 +544,13 @@ def main():
         if os.path.exists(sp_cache_p):
             zc = np.load(sp_cache_p)
             split_res = {ef: {k[len(f"f{ef}_"):]: zc[k] for k in zc.files if k.startswith(f"f{ef}_")} for ef in excl_folds}
-            missing_cfgs = [(cn, mr, fm) for (cn, mr, fm) in CONFIGS if f"{cn}_d" not in split_res[excl_folds[0]]]
+            missing_cfgs = [(cn, mr, fm, uma) for (cn, mr, fm, uma) in CONFIGS if f"{cn}_d" not in split_res[excl_folds[0]]]
             if not missing_cfgs:
                 if len(excl_folds) == 2: inner_store[excl_folds] = split_res
                 else: outer_store[excl_folds[0]] = split_res[excl_folds[0]]
                 print(f"  [{si:2d}/15] split excl={excl_folds} loaded from cache", flush=True)
                 continue
-            # Incrementally compute ONLY missing configs (e.g., r2_QS) while preserving all existing cached predictions
+            # Incrementally compute ONLY missing configs while preserving all existing cached predictions
             excl_set = set(excl_folds)
             tr_b_mask = np.array([(b % 5) not in excl_set for b in valid_bnums], dtype=bool)
             tr_b = np.where(tr_b_mask)[0].tolist()
@@ -546,13 +560,13 @@ def main():
             Q_norm = build_q_norm(tr_b_mask, active_b)
             feats_d, feats_w = extract_feats(Q_norm, active_b)
             del Q_norm
-            need_mrs = sorted(list({mr for _, mr, _ in missing_cfgs}))
+            need_mrs = sorted(list({mr for _, mr, _, _ in missing_cfgs}))
             packs_d = {mr: compute_residuals(feats_d, tr_b, eval_b_lists, mode_r=mr) for mr in need_mrs}
             packs_w = {mr: compute_residuals(feats_w, tr_b, eval_b_lists, mode_r=mr) for mr in need_mrs}
             del feats_d, feats_w; torch.cuda.empty_cache()
-            for cname, mr, fm in missing_cfgs:
-                pd_out = fit_predict_head(packs_d[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_d[mr][1], feat_mode=fm)
-                pw_out = fit_predict_head(packs_w[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_w[mr][1], feat_mode=fm)
+            for cname, mr, fm, uma in missing_cfgs:
+                pd_out = fit_predict_head(packs_d[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_d[mr][1], feat_mode=fm, use_main_arch=uma)
+                pw_out = fit_predict_head(packs_w[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_w[mr][1], feat_mode=fm, use_main_arch=uma)
                 for ef in excl_folds:
                     split_res[ef][f"{cname}_d"] = pd_out[ef]
                     split_res[ef][f"{cname}_w"] = pw_out[ef]
@@ -589,9 +603,9 @@ def main():
             "hr22_4x": z_b1[f"f{ef}_hr22_4x"],
         } for ef in excl_folds}
 
-        for cname, mr, fm in CONFIGS:
-            pd_out = fit_predict_head(packs_d[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_d[mr][1], feat_mode=fm)
-            pw_out = fit_predict_head(packs_w[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_w[mr][1], feat_mode=fm)
+        for cname, mr, fm, uma in CONFIGS:
+            pd_out = fit_predict_head(packs_d[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_d[mr][1], feat_mode=fm, use_main_arch=uma)
+            pw_out = fit_predict_head(packs_w[mr][0], Ya_f[tr_idx], HN_f[tr_idx], packs_w[mr][1], feat_mode=fm, use_main_arch=uma)
             for ef in excl_folds:
                 split_res[ef][f"{cname}_d"] = pd_out[ef]
                 split_res[ef][f"{cname}_w"] = pw_out[ef]
@@ -669,7 +683,7 @@ def main():
     oofs["Branch1"], results["fused_lite_residual"]["Branch1"] = eval_cfg(
         lambda r: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr22_4x"])], axis=1)
     )
-    for cname, _, _ in CONFIGS:
+    for cname, _, _, _ in CONFIGS:
         oofs[f"fused_{cname}"], results["fused_lite_residual"][cname] = eval_cfg(
             lambda r, c=cname: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr22_4x"]), lg(r[f"{c}_d"]), lg(r[f"{c}_w"])], axis=1)
         )
@@ -695,6 +709,10 @@ def main():
         "fused_QS_vs_B1":   board_paired_bootstrap(Y_any, oofs["fused_r2_QS"],    oofs["Branch1"]),
         "fused_QS_vs_Q":    board_paired_bootstrap(Y_any, oofs["fused_r2_QS"],    oofs["fused_r2_Q"]),
         "fused_QDS_vs_QS":  board_paired_bootstrap(Y_any, oofs["fused_r2_QDS"],   oofs["fused_r2_QS"]),
+        "mainarch_solo_QDS_vs_QS":  board_paired_bootstrap(Y_any, oofs["solo_r2_QDS_mainarch"],  oofs["solo_r2_QS_mainarch"]),
+        "mainarch_fused_QDS_vs_QS": board_paired_bootstrap(Y_any, oofs["fused_r2_QDS_mainarch"], oofs["fused_r2_QS_mainarch"]),
+        "mainarch_fused_QS_vs_B1":  board_paired_bootstrap(Y_any, oofs["fused_r2_QS_mainarch"],  oofs["Branch1"]),
+        "mainarch_fused_QDS_vs_B1": board_paired_bootstrap(Y_any, oofs["fused_r2_QDS_mainarch"], oofs["Branch1"]),
     }
 
     out = {

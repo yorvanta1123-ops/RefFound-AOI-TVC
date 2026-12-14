@@ -1,23 +1,23 @@
 === P1 LOT-II CORE ABLATIONS: SUPERVISED RADIUS (r=0,2,inf) & RESHEAD FEATURES (Q,D,S,Q+D,Q+D+S) ===
   Stage-1 done in 21.4s
-  [ 1/15] split excl=(0, 1) added ['r2_QS'] in 65.8s
-  [ 2/15] split excl=(0, 2) added ['r2_QS'] in 65.1s
-  [ 3/15] split excl=(0, 3) added ['r2_QS'] in 65.5s
-  [ 4/15] split excl=(0, 4) added ['r2_QS'] in 65.3s
-  [ 5/15] split excl=(1, 2) added ['r2_QS'] in 65.5s
-  [ 6/15] split excl=(1, 3) added ['r2_QS'] in 65.5s
-  [ 7/15] split excl=(1, 4) added ['r2_QS'] in 65.6s
-  [ 8/15] split excl=(2, 3) added ['r2_QS'] in 65.5s
-  [ 9/15] split excl=(2, 4) added ['r2_QS'] in 65.3s
-  [10/15] split excl=(3, 4) added ['r2_QS'] in 65.4s
-  [11/15] split excl=(0,) added ['r2_QS'] in 70.2s
-  [12/15] split excl=(1,) added ['r2_QS'] in 70.2s
-  [13/15] split excl=(2,) added ['r2_QS'] in 69.9s
-  [14/15] split excl=(3,) added ['r2_QS'] in 70.2s
-  [15/15] split excl=(4,) added ['r2_QS'] in 70.4s
+  [ 1/15] split excl=(0, 1) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 71.8s
+  [ 2/15] split excl=(0, 2) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.8s
+  [ 3/15] split excl=(0, 3) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.7s
+  [ 4/15] split excl=(0, 4) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.4s
+  [ 5/15] split excl=(1, 2) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.6s
+  [ 6/15] split excl=(1, 3) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.6s
+  [ 7/15] split excl=(1, 4) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.9s
+  [ 8/15] split excl=(2, 3) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.6s
+  [ 9/15] split excl=(2, 4) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.6s
+  [10/15] split excl=(3, 4) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 70.7s
+  [11/15] split excl=(0,) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 77.3s
+  [12/15] split excl=(1,) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 77.5s
+  [13/15] split excl=(2,) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 77.6s
+  [14/15] split excl=(3,) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 77.4s
+  [15/15] split excl=(4,) added ['r2_QS_mainarch', 'r2_QDS_mainarch'] in 77.7s
 
 ==============================================================================================
-=== P1 LOT-II ABLATIONS DONE in 1082.5s -> /home/gongwl/tvc_exp/p1_lot2_qds_and_radius_ablation_a5000.json ===
+=== P1 LOT-II ABLATIONS DONE in 1184.7s -> /home/gongwl/tvc_exp/p1_lot2_qds_and_radius_ablation_a5000.json ===
 --- Standalone ResHead_DINOv2L ---
   r0_QDS    : ROC=90.61 | AP=78.35 | R@FP30=58.30 | Lock1.65%=55.72% (FP=22)
   r2_QDS    : ROC=91.89 | AP=81.02 | R@FP30=64.21 | Lock1.65%=62.36% (FP=22)
@@ -27,6 +27,8 @@
   r2_S      : ROC=89.56 | AP=67.00 | R@FP30=45.39 | Lock1.65%=39.85% (FP=26)
   r2_QS     : ROC=92.62 | AP=81.98 | R@FP30=63.10 | Lock1.65%=62.73% (FP=28)
   r2_QD     : ROC=90.62 | AP=79.73 | R@FP30=62.36 | Lock1.65%=61.25% (FP=24)
+  r2_QS_mainarch: ROC=92.88 | AP=82.94 | R@FP30=66.05 | Lock1.65%=64.58% (FP=27)
+  r2_QDS_mainarch: ROC=92.09 | AP=81.80 | R@FP30=63.10 | Lock1.65%=62.73% (FP=25)
 --- Fused Lite-Residual (Branch 1 + ResHeads, 5x4 Nested CV) ---
   Branch1   : ROC=95.03 | AP=87.37 | R@FP30=70.85 | Lock1.65%=68.63% (TP=186, FP=26)
   r0_QDS    : ROC=96.17 | AP=88.74 | R@FP30=74.17 | Lock1.65%=70.48% (TP=191, FP=21)
@@ -37,6 +39,8 @@
   r2_S      : ROC=96.11 | AP=88.65 | R@FP30=71.22 | Lock1.65%=69.37% (TP=188, FP=23)
   r2_QS     : ROC=96.11 | AP=89.16 | R@FP30=76.01 | Lock1.65%=73.06% (TP=198, FP=21)
   r2_QD     : ROC=95.98 | AP=89.01 | R@FP30=77.12 | Lock1.65%=73.80% (TP=200, FP=27)
+  r2_QS_mainarch: ROC=95.99 | AP=89.16 | R@FP30=75.28 | Lock1.65%=73.06% (TP=198, FP=22)
+  r2_QDS_mainarch: ROC=96.07 | AP=89.33 | R@FP30=77.49 | Lock1.65%=73.06% (TP=198, FP=21)
 --- Key Paired Bootstraps ---
   fused_r2_vs_B1    : dAP=+1.83 CI[0.28, 3.35] p=0.0135 | dR30=+6.27 CI[1.46, 11.07] p=0.0135
   fused_r0_vs_B1    : dAP=+1.37 CI[-0.07, 2.86] p=0.0675 | dR30=+3.32 CI[-0.36, 9.41] p=0.0785
@@ -54,3 +58,7 @@
   fused_QS_vs_B1    : dAP=+1.79 CI[0.31, 3.29] p=0.0185 | dR30=+5.17 CI[1.06, 10.6] p=0.0205
   fused_QS_vs_Q     : dAP=+0.19 CI[-0.64, 0.99] p=0.5892 | dR30=+2.58 CI[-1.78, 5.64] p=0.4173
   fused_QDS_vs_QS   : dAP=+0.04 CI[-0.5, 0.57] p=0.8971 | dR30=+1.11 CI[-2.55, 3.08] p=0.962
+  mainarch_solo_QDS_vs_QS: dAP=-1.14 CI[-2.21, -0.04] p=0.0425 | dR30=-2.95 CI[-8.51, 2.21] p=0.2564
+  mainarch_fused_QDS_vs_QS: dAP=+0.17 CI[-0.29, 0.66] p=0.4873 | dR30=+2.21 CI[-1.08, 3.97] p=0.5512
+  mainarch_fused_QS_vs_B1: dAP=+1.79 CI[0.12, 3.45] p=0.0375 | dR30=+4.43 CI[0.73, 10.35] p=0.0295
+  mainarch_fused_QDS_vs_B1: dAP=+1.96 CI[0.33, 3.62] p=0.0215 | dR30=+6.64 CI[1.5, 11.45] p=0.0125

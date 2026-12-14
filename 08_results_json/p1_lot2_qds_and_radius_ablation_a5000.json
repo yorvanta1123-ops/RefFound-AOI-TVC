@@ -1,6 +1,6 @@
 {
   "experiment": "P1 Industrial Lot-II Supervised Radius (r=0,2,inf) & Residual-Head Feature (Q,D,S,Q+S,Q+D,Q+D+S) Ablation (Exact 5x4 Nested CV)",
-  "elapsed_sec": 1082.5,
+  "elapsed_sec": 1184.7,
   "results": {
     "fused_lite_residual": {
       "Branch1": {
@@ -92,6 +92,26 @@
         "lock165_tp": 200,
         "lock165_fp": 27,
         "lock165_glare_fp": 3
+      },
+      "r2_QS_mainarch": {
+        "roc": 95.99,
+        "ap": 89.16,
+        "r30": 75.28,
+        "lock165_rec": 73.06,
+        "lock165_fpr": 1.45,
+        "lock165_tp": 198,
+        "lock165_fp": 22,
+        "lock165_glare_fp": 3
+      },
+      "r2_QDS_mainarch": {
+        "roc": 96.07,
+        "ap": 89.33,
+        "r30": 77.49,
+        "lock165_rec": 73.06,
+        "lock165_fpr": 1.38,
+        "lock165_tp": 198,
+        "lock165_fp": 21,
+        "lock165_glare_fp": 3
       }
     },
     "standalone_reshead_dinov2l": {
@@ -174,6 +194,26 @@
         "lock165_tp": 166,
         "lock165_fp": 24,
         "lock165_glare_fp": 1
+      },
+      "r2_QS_mainarch": {
+        "roc": 92.88,
+        "ap": 82.94,
+        "r30": 66.05,
+        "lock165_rec": 64.58,
+        "lock165_fpr": 1.78,
+        "lock165_tp": 175,
+        "lock165_fp": 27,
+        "lock165_glare_fp": 3
+      },
+      "r2_QDS_mainarch": {
+        "roc": 92.09,
+        "ap": 81.8,
+        "r30": 63.1,
+        "lock165_rec": 62.73,
+        "lock165_fpr": 1.65,
+        "lock165_tp": 170,
+        "lock165_fp": 25,
+        "lock165_glare_fp": 2
       }
     }
   },
@@ -464,6 +504,78 @@
           3.08
         ],
         "p": 0.962
+      }
+    },
+    "mainarch_solo_QDS_vs_QS": {
+      "ap": {
+        "delta": -1.14,
+        "ci95": [
+          -2.21,
+          -0.04
+        ],
+        "p": 0.0425
+      },
+      "r30": {
+        "delta": -2.95,
+        "ci95": [
+          -8.51,
+          2.21
+        ],
+        "p": 0.2564
+      }
+    },
+    "mainarch_fused_QDS_vs_QS": {
+      "ap": {
+        "delta": 0.17,
+        "ci95": [
+          -0.29,
+          0.66
+        ],
+        "p": 0.4873
+      },
+      "r30": {
+        "delta": 2.21,
+        "ci95": [
+          -1.08,
+          3.97
+        ],
+        "p": 0.5512
+      }
+    },
+    "mainarch_fused_QS_vs_B1": {
+      "ap": {
+        "delta": 1.79,
+        "ci95": [
+          0.12,
+          3.45
+        ],
+        "p": 0.0375
+      },
+      "r30": {
+        "delta": 4.43,
+        "ci95": [
+          0.73,
+          10.35
+        ],
+        "p": 0.0295
+      }
+    },
+    "mainarch_fused_QDS_vs_B1": {
+      "ap": {
+        "delta": 1.96,
+        "ci95": [
+          0.33,
+          3.62
+        ],
+        "p": 0.0215
+      },
+      "r30": {
+        "delta": 6.64,
+        "ci95": [
+          1.5,
+          11.45
+        ],
+        "p": 0.0125
       }
     }
   }
