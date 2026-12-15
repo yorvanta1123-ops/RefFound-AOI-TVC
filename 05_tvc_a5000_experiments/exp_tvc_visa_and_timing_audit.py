@@ -315,7 +315,13 @@ def visa_eval_full(amaps_24, mask_paths, y_img, sigma=4.0, n_steps=200, fpr_limi
         inner_b2 = amaps_24[i, 2:-2, 2:-2].reshape(-1)
         img_top3_b2[i] = float(np.sort(inner_b2)[-3:].mean())
         if mask_paths[i]:
-            mk = cv2.resize(cv2.imread(mask_paths[i], cv2.IMREAD_GRAYSCALE), (EVAL_SIZE, EVAL_SIZE), interpolation=cv2.INTER_NEAREST)
+            mk_raw = cv2.imread(mask_paths[i], cv2.IMREAD_GRAYSCALE)
+            if mk_raw is None:
+                raise FileNotFoundError(
+                    f"Missing or unreadable VisA ground-truth mask: {mask_paths[i]}. "
+                    f"Run python 06_sota_baselines_and_visa/download_visa_pcb.py to download all 4,416 images and 400 anomaly masks."
+                )
+            mk = cv2.resize(mk_raw, (EVAL_SIZE, EVAL_SIZE), interpolation=cv2.INTER_NEAREST)
             gt_masks[i] = (mk > 0).astype(np.uint8)
     # Metrics under BOTH aggregation protocols for 100% transparency
     res = {
