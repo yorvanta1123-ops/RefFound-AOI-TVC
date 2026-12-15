@@ -741,30 +741,33 @@ def run_part2_fair_fewshot():
 
 # ==============================================================================
 # PART 3: Matched-FPR Retrospective Recall (VisA->VisA & Lot-II->VisA)
-#         + Exact Nested Inner-OOF 1.00% Threshold Verification for Lot-II Fused
+#         + Exact Unified Inner-OOF 1.00% Threshold Verification for Lot-II Fused
 # ==============================================================================
-def fit_nn_l2_lr(X, y, C=1.0):
-    X = np.asarray(X, dtype=np.float64); y = np.asarray(y, dtype=np.float64)
-    mu = X.mean(axis=0); sd = np.maximum(X.std(axis=0), 1e-6)
-    Xs = (X - mu) / sd
+# Note: The archived p1_final_reviewer_controls_a5000.json preserves an earlier
+# diagnostic uncentered C=1.0 check under key "true_nested_*". Authoritative
+# Table 10 thresholds use the exact equal-weight-centered L2 combiner from
+# exp_tvc_zero_leak_5x4_e2e.py (archived in p0_p1_exact_unification_a5000.json).
+def fit_nn_l2_lr_centered(X_tr, y_tr, reg_l2=0.5):
+    """Exact equal-weight-centered L2 non-negative combiner matching exp_tvc_zero_leak_5x4_e2e.py."""
+    X_tr = np.asarray(X_tr, dtype=np.float64); y_tr = np.asarray(y_tr, dtype=np.float64)
+    mu = X_tr.mean(axis=0, keepdims=True)
+    sd = np.maximum(X_tr.std(axis=0, keepdims=True), 1e-4)
+    Xs = (X_tr - mu) / sd
     d = Xs.shape[1]
-    def obj(params):
+    w0 = np.full(d, 1.0 / d)
+    def loss_fn(params):
         w, b = params[:d], params[d]
-        z = np.clip(Xs @ w + b, -30.0, 30.0)
-        p = 1.0 / (1.0 + np.exp(-z))
-        loss = -np.mean(y * np.log(p + 1e-12) + (1.0 - y) * np.log(1.0 - p + 1e-12)) + 0.5 * (1.0 / C) * np.sum(w ** 2) / len(y)
-        err = (p - y) / len(y)
-        gw = Xs.T @ err + (1.0 / C) * w / len(y)
-        gb = np.sum(err)
-        return loss, np.concatenate([gw, [gb]])
-    bounds = [(0.0, None)] * d + [(None, None)]
-    res = minimize(obj, np.zeros(d + 1), jac=True, method="L-BFGS-B", bounds=bounds)
+        z = Xs @ w + b
+        bce = np.mean(np.logaddexp(0.0, z) - y_tr * z)
+        return float(bce + reg_l2 * np.sum((w - w0) ** 2))
+    bounds = [(0.0, 4.0)] * d + [(-10.0, 10.0)]
+    res = minimize(loss_fn, np.concatenate([w0, [-1.5]]), method="L-BFGS-B", bounds=bounds)
     return mu, sd, res.x[:d], float(res.x[d])
 
 
 def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
     t0 = time.time()
-    print("\n=== PART 3: Matched-FPR Retrospective Recall + Exact Nested Inner-OOF 1.00% Threshold Audit ===", flush=True)
+    print("\n=== PART 3: Matched-FPR Retrospective Recall + Exact Unified Inner-OOF 1.00% Threshold Audit ===", flush=True)
     lot2_pkgs = {f: json.load(open(os.path.join(LOT2_WT_DIR, f"outer_fold{f}_fusion_and_thresholds.json"))) for f in range(5)}
     mode_to_l2 = {
         "Branch1": "4x_Branch1_Nested",
@@ -775,11 +778,12 @@ def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
 
     nested_inner_thr = {f: {} for f in range(5)}
     if not visa_only:
-        # 3A: Exact Nested 4-Fold Inner-OOF thresholds (1.65% & 1.00%) for Lot-II fused models
+        # 3A: Exact inner-4-fold OOF thresholds (1.65% & 1.00%) matching exp_p0_p1_exact_unification_a5000.py
         oofs_l2 = np.load(os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz"))
         Y_any = oofs_l2["Y_any"].reshape(-1)
         valid_bnums = oofs_l2["valid_bnums"]
         F_flat = np.repeat(valid_bnums, 10) % 5
+        reg_grid = (0.05, 0.2, 0.5, 1.0, 2.5, 5.0)
         for f_out in range(5):
             inner_folds = [fi for fi in range(5) if fi != f_out]
             recs = {}
@@ -789,21 +793,26 @@ def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
                 d = np.load(os.path.join(LOT2_ROOT, "zero_leak_5x4_cache", f"split_excl_{tag}.npz"))
                 recs[fi] = {k: d[f"f{fi}_{k}"] for k in ("s128_4x", "s192_4x", "hr22_4x", "fdss_4x", "d_t1", "d_t3", "w_t1", "w_t3", "res_d", "res_w")}
                 ys[fi] = Y_any[F_flat == fi]
+            y_in = np.concatenate([ys[fi] for fi in inner_folds])
+            f_in_arr = np.concatenate([np.full(len(ys[fi]), fi, dtype=np.int32) for fi in inner_folds])
+            nrm_m = (y_in < 0.5)
             for mode, l2k in mode_to_l2.items():
-                oof_scores_nrm = []
-                for fi in inner_folds:
-                    tr_fs = [fj for fj in inner_folds if fj != fi]
-                    X_tr = np.vstack([l2mod.make_lot2_features(recs[fj], mode) for fj in tr_fs])
-                    y_tr = np.concatenate([ys[fj] for fj in tr_fs])
-                    mu, sd, w, b = fit_nn_l2_lr(X_tr, y_tr, C=1.0)
-                    X_va = (l2mod.make_lot2_features(recs[fi], mode) - mu) / sd
-                    sc_va = base.sig(X_va @ w + b)
-                    oof_scores_nrm.append(sc_va[ys[fi] < 0.5])
-                arr_nrm = np.concatenate(oof_scores_nrm)
+                X_in = np.vstack([l2mod.make_lot2_features(recs[fi], mode) for fi in inner_folds])
+                best_ap, best_in_p = -1.0, None
+                for reg in reg_grid:
+                    in_p = np.zeros(len(y_in), dtype=np.float64)
+                    for fi in inner_folds:
+                        m_tr = (f_in_arr != fi); m_va = (f_in_arr == fi)
+                        mu, sd, w, b = fit_nn_l2_lr_centered(X_in[m_tr], y_in[m_tr], reg_l2=reg)
+                        in_p[m_va] = base.sig(((X_in[m_va] - mu) / sd) @ w + b)
+                    ap_v = float(average_precision_score(y_in, in_p))
+                    if ap_v > best_ap:
+                        best_ap, best_in_p = ap_v, in_p
+                arr_nrm = best_in_p[nrm_m]
                 nested_inner_thr[f_out][mode] = {
                     "saved_thr_165": round(float(lot2_pkgs[f_out][l2k]["thr_165"]), 6),
-                    "true_nested_165": round(float(np.quantile(arr_nrm, 1.0 - 0.0165)), 6),
-                    "true_nested_100": round(float(np.quantile(arr_nrm, 0.99)), 6),
+                    "exact_centered_165": round(float(np.quantile(arr_nrm, 1.0 - 0.0165)), 6),
+                    "exact_centered_100": round(float(np.quantile(arr_nrm, 0.99)), 6),
                 }
 
     # 3B: Re-score exact unified VisA->VisA and Lot-II->VisA targets to get R@FPR<=0.5%, 1.0%, 2.0%
@@ -895,7 +904,7 @@ def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
             r20_e.append(recall_at_fpr_cap(yt, ens, 0.020))
             if (not visa_only) and (m in mode_to_l2):
                 for f in range(5):
-                    thr = nested_inner_thr[f][m]["true_nested_100"]
+                    thr = nested_inner_thr[f][m]["exact_centered_100"]
                     a100_recs.append(100.0 * float(((fs[f] >= thr) & yb).sum()) / int(yb.sum()))
                     a100_fprs.append(100.0 * float(((fs[f] >= thr) & (~yb)).sum()) / int((~yb).sum()))
         l2v_matched[m] = {
@@ -903,18 +912,18 @@ def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
             "R05_ens": round(float(np.mean(r05_e)), 2),  "R10_ens": round(float(np.mean(r10_e)), 2),  "R20_ens": round(float(np.mean(r20_e)), 2),
         }
         if (not visa_only) and (m in mode_to_l2):
-            l2v_true_A100[m] = {"A100_true_nested_rec": round(float(np.mean(a100_recs)), 2), "A100_true_nested_fpr": round(float(np.mean(a100_fprs)), 2)}
+            l2v_true_A100[m] = {"A100_exact_centered_rec": round(float(np.mean(a100_recs)), 2), "A100_exact_centered_fpr": round(float(np.mean(a100_fprs)), 2)}
 
     print(f"=== PART 3 DONE in {time.time()-t0:.1f}s ===", flush=True)
     for m in MODES:
         print(f"  [V2V {m:20s}] R@0.5/1/2% Ens = {v2v_matched[m]['R05_ens']:5.2f} / {v2v_matched[m]['R10_ens']:5.2f} / {v2v_matched[m]['R20_ens']:5.2f} | L2V Ens = {l2v_matched[m]['R05_ens']:5.2f} / {l2v_matched[m]['R10_ens']:5.2f} / {l2v_matched[m]['R20_ens']:5.2f}", flush=True)
-    print("  [True Nested Inner-OOF A100 Check]:", l2v_true_A100, flush=True)
+    print("  [Exact Centered Inner-OOF A100 Check]:", l2v_true_A100, flush=True)
     return {
         "elapsed_sec": round(time.time() - t0, 1),
         "visa_to_visa_matched_fpr": v2v_matched,
         "lot2_to_visa_matched_fpr": l2v_matched,
-        "lot2_fused_true_nested_inner_oof_thr": nested_inner_thr,
-        "lot2_fused_true_nested_A100": l2v_true_A100,
+        "lot2_fused_exact_centered_inner_oof_thr": nested_inner_thr,
+        "lot2_fused_exact_centered_A100": l2v_true_A100,
     }
 
 
