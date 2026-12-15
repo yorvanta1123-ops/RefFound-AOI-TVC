@@ -1,0 +1,108 @@
+{
+  "gpu": "NVIDIA RTX A5000",
+  "per_cn_gflops_breakdown": {
+    "SOD128": 1.932,
+    "SOD192": 4.347,
+    "HR_CenterFPN": 6.642,
+    "DINOv2B_224": 91.491,
+    "DINOv2B_336": 228.681,
+    "WRN50_224": 34.982,
+    "CNXB_224": 52.086,
+    "CNXB_Zoom4": 112.084,
+    "DINOv2L_224": 316.632,
+    "DINOv2L_336": 772.345,
+    "DINOv2L_Zoom2": 329.287,
+    "Siam_CNXB": 115.472,
+    "Siam_WRN50": 81.867
+  },
+  "tiers_gflops": {
+    "Row2_SOD_HRCenterFPN": {
+      "per_cn_gflops": 12.92,
+      "per_board_gflops": 129.2
+    },
+    "Row4_RefFound_AOI_Lite": {
+      "per_cn_gflops": 420.16,
+      "per_board_gflops": 4201.6
+    },
+    "Row6_RefFound_AOI_Full": {
+      "per_cn_gflops": 2147.85,
+      "per_board_gflops": 21478.5
+    },
+    "SimpleNet_WRN50": {
+      "per_cn_gflops": 35.83,
+      "per_board_gflops": 358.3
+    },
+    "Dinomaly_DINOv2B": {
+      "per_cn_gflops": 88.64,
+      "per_board_gflops": 886.4
+    },
+    "DFRD_DSP25": {
+      "per_cn_gflops": 64.03,
+      "per_board_gflops": 640.3,
+      "head_params_M": 15.52,
+      "gpu_ms_board": 77.0,
+      "gpu_std_ms": 16.0,
+      "vram_gb": 0.71
+    },
+    "INPFormer_CVPR25": {
+      "per_cn_gflops": 92.24,
+      "per_board_gflops": 922.4,
+      "head_params_M": 34.28,
+      "gpu_ms_board": 125.7,
+      "gpu_std_ms": 3.3,
+      "vram_gb": 1.22
+    }
+  },
+  "LotII_DFRD_DSP2025": {
+    "roc": 81.36,
+    "pr": 48.3,
+    "r10": 14.02,
+    "r30": 21.4,
+    "r60": 30.63,
+    "dmg_r30": 25.99,
+    "deb_r30": 15.74,
+    "def_hit30": 47,
+    "def_hit30_pct": 32.64,
+    "nrm_fa30": 10
+  },
+  "LotII_INPFormer_CVPR2025": {
+    "roc": 84.85,
+    "pr": 55.45,
+    "r10": 18.45,
+    "r30": 30.63,
+    "r60": 37.64,
+    "dmg_r30": 37.29,
+    "deb_r30": 20.37,
+    "def_hit30": 66,
+    "def_hit30_pct": 45.83,
+    "nrm_fa30": 5
+  },
+  "VisA_DFRD_DSP2025": {
+    "pcb1": {
+      "roc": 85.92,
+      "ap": 82.83,
+      "f1": 82.51
+    },
+    "pcb2": {
+      "roc": 75.14,
+      "ap": 76.18,
+      "f1": 73.3
+    },
+    "pcb3": {
+      "roc": 60.62,
+      "ap": 67.57,
+      "f1": 67.34
+    },
+    "pcb4": {
+      "roc": 96.71,
+      "ap": 96.33,
+      "f1": 91.63
+    },
+    "mean": {
+      "roc": 79.6,
+      "ap": 80.73,
+      "f1": 78.69
+    }
+  },
+  "elapsed_sec": 1806.8
+}

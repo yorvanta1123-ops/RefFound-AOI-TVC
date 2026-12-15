@@ -16,7 +16,7 @@ Final Reviewer Controls on RTX A5000
    (12 VisA->VisA pairs + 4 Lot-II->VisA targets) + Exact Nested Inner-OOF 1.00% Threshold Check
    for Lot-II Fused Models.
 """
-import os, sys, gc, re, glob, json, time
+import os, sys, gc, re, glob, json, time, argparse
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
@@ -50,7 +50,6 @@ import exp_visa_cross_layout_transfer as xfer
 import exp_lot2_to_visa_transfer as l2mod
 import exp_unified_cross_transfer_a5000 as uni
 import exp_visa_fewshot_reshead_a5000 as fsmod
-from infer_ro_back_v7 import BoardAligner, imread_unicode, grad_mag_f32
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 PCBS = ["pcb1", "pcb2", "pcb3", "pcb4"]
@@ -225,6 +224,7 @@ def predict_flex_head(pkg, qs, ds, st):
 # PART 1: Cross-Domain Q / D / S / Q+D / Q+D+S Transfer (Lot-II -> VisA)
 # ==============================================================================
 def run_part1_cross_domain_qds():
+    from infer_ro_back_v7 import BoardAligner, imread_unicode, grad_mag_f32
     t0 = time.time()
     print("\n=== PART 1: Cross-Domain Feature Ablation (Lot-II Q/D/S/QD/QDS -> Public VisA pcb1-4) ===", flush=True)
     respacks = np.load(os.path.join(VISA_E2E_OUT, "cache", "visa_p0_respacks.npz"), allow_pickle=True)
@@ -762,14 +762,9 @@ def fit_nn_l2_lr(X, y, C=1.0):
     return mu, sd, res.x[:d], float(res.x[d])
 
 
-def run_part3_matched_fpr_and_inner_oof_thr():
+def run_part3_matched_fpr_and_inner_oof_thr(visa_only=False):
     t0 = time.time()
     print("\n=== PART 3: Matched-FPR Retrospective Recall + Exact Nested Inner-OOF 1.00% Threshold Audit ===", flush=True)
-    # 3A: Exact Nested 4-Fold Inner-OOF thresholds (1.65% & 1.00%) for Lot-II fused models
-    oofs_l2 = np.load(os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz"))
-    Y_any = oofs_l2["Y_any"].reshape(-1)
-    valid_bnums = oofs_l2["valid_bnums"]
-    F_flat = np.repeat(valid_bnums, 10) % 5
     lot2_pkgs = {f: json.load(open(os.path.join(LOT2_WT_DIR, f"outer_fold{f}_fusion_and_thresholds.json"))) for f in range(5)}
     mode_to_l2 = {
         "Branch1": "4x_Branch1_Nested",
@@ -779,33 +774,37 @@ def run_part3_matched_fpr_and_inner_oof_thr():
     }
 
     nested_inner_thr = {f: {} for f in range(5)}
-    for f_out in range(5):
-        inner_folds = [fi for fi in range(5) if fi != f_out]
-        # Load the 4 inner-fold OOF prediction records from split_excl_{min,max}.npz
-        recs = {}
-        ys = {}
-        for fi in inner_folds:
-            tag = f"{min(f_out, fi)}_{max(f_out, fi)}"
-            d = np.load(os.path.join(LOT2_ROOT, "zero_leak_5x4_cache", f"split_excl_{tag}.npz"))
-            recs[fi] = {k: d[f"f{fi}_{k}"] for k in ("s128_4x", "s192_4x", "hr22_4x", "fdss_4x", "d_t1", "d_t3", "w_t1", "w_t3", "res_d", "res_w")}
-            ys[fi] = Y_any[F_flat == fi]
-        for mode, l2k in mode_to_l2.items():
-            # True 4-fold inner-OOF fusion: hold out each fi, fit non-neg L2 LR on the other 3 inner folds, score fi
-            oof_scores_nrm = []
+    if not visa_only:
+        # 3A: Exact Nested 4-Fold Inner-OOF thresholds (1.65% & 1.00%) for Lot-II fused models
+        oofs_l2 = np.load(os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz"))
+        Y_any = oofs_l2["Y_any"].reshape(-1)
+        valid_bnums = oofs_l2["valid_bnums"]
+        F_flat = np.repeat(valid_bnums, 10) % 5
+        for f_out in range(5):
+            inner_folds = [fi for fi in range(5) if fi != f_out]
+            recs = {}
+            ys = {}
             for fi in inner_folds:
-                tr_fs = [fj for fj in inner_folds if fj != fi]
-                X_tr = np.vstack([l2mod.make_lot2_features(recs[fj], mode) for fj in tr_fs])
-                y_tr = np.concatenate([ys[fj] for fj in tr_fs])
-                mu, sd, w, b = fit_nn_l2_lr(X_tr, y_tr, C=1.0)
-                X_va = (l2mod.make_lot2_features(recs[fi], mode) - mu) / sd
-                sc_va = base.sig(X_va @ w + b)
-                oof_scores_nrm.append(sc_va[ys[fi] < 0.5])
-            arr_nrm = np.concatenate(oof_scores_nrm)
-            nested_inner_thr[f_out][mode] = {
-                "saved_thr_165": round(float(lot2_pkgs[f_out][l2k]["thr_165"]), 6),
-                "true_nested_165": round(float(np.quantile(arr_nrm, 1.0 - 0.0165)), 6),
-                "true_nested_100": round(float(np.quantile(arr_nrm, 0.99)), 6),
-            }
+                tag = f"{min(f_out, fi)}_{max(f_out, fi)}"
+                d = np.load(os.path.join(LOT2_ROOT, "zero_leak_5x4_cache", f"split_excl_{tag}.npz"))
+                recs[fi] = {k: d[f"f{fi}_{k}"] for k in ("s128_4x", "s192_4x", "hr22_4x", "fdss_4x", "d_t1", "d_t3", "w_t1", "w_t3", "res_d", "res_w")}
+                ys[fi] = Y_any[F_flat == fi]
+            for mode, l2k in mode_to_l2.items():
+                oof_scores_nrm = []
+                for fi in inner_folds:
+                    tr_fs = [fj for fj in inner_folds if fj != fi]
+                    X_tr = np.vstack([l2mod.make_lot2_features(recs[fj], mode) for fj in tr_fs])
+                    y_tr = np.concatenate([ys[fj] for fj in tr_fs])
+                    mu, sd, w, b = fit_nn_l2_lr(X_tr, y_tr, C=1.0)
+                    X_va = (l2mod.make_lot2_features(recs[fi], mode) - mu) / sd
+                    sc_va = base.sig(X_va @ w + b)
+                    oof_scores_nrm.append(sc_va[ys[fi] < 0.5])
+                arr_nrm = np.concatenate(oof_scores_nrm)
+                nested_inner_thr[f_out][mode] = {
+                    "saved_thr_165": round(float(lot2_pkgs[f_out][l2k]["thr_165"]), 6),
+                    "true_nested_165": round(float(np.quantile(arr_nrm, 1.0 - 0.0165)), 6),
+                    "true_nested_100": round(float(np.quantile(arr_nrm, 0.99)), 6),
+                }
 
     # 3B: Re-score exact unified VisA->VisA and Lot-II->VisA targets to get R@FPR<=0.5%, 1.0%, 2.0%
     #     AND exact Lot-II Regime A 1.00% under true_nested_100!
@@ -894,7 +893,7 @@ def run_part3_matched_fpr_and_inner_oof_thr():
             r05_e.append(recall_at_fpr_cap(yt, ens, 0.005))
             r10_e.append(recall_at_fpr_cap(yt, ens, 0.010))
             r20_e.append(recall_at_fpr_cap(yt, ens, 0.020))
-            if m in mode_to_l2:
+            if (not visa_only) and (m in mode_to_l2):
                 for f in range(5):
                     thr = nested_inner_thr[f][m]["true_nested_100"]
                     a100_recs.append(100.0 * float(((fs[f] >= thr) & yb).sum()) / int(yb.sum()))
@@ -903,7 +902,7 @@ def run_part3_matched_fpr_and_inner_oof_thr():
             "R05_mean": round(float(np.mean(r05_m)), 2), "R10_mean": round(float(np.mean(r10_m)), 2), "R20_mean": round(float(np.mean(r20_m)), 2),
             "R05_ens": round(float(np.mean(r05_e)), 2),  "R10_ens": round(float(np.mean(r10_e)), 2),  "R20_ens": round(float(np.mean(r20_e)), 2),
         }
-        if m in mode_to_l2:
+        if (not visa_only) and (m in mode_to_l2):
             l2v_true_A100[m] = {"A100_true_nested_rec": round(float(np.mean(a100_recs)), 2), "A100_true_nested_fpr": round(float(np.mean(a100_fprs)), 2)}
 
     print(f"=== PART 3 DONE in {time.time()-t0:.1f}s ===", flush=True)
@@ -920,22 +919,27 @@ def run_part3_matched_fpr_and_inner_oof_thr():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="P1 Reviewer Controls (supports --visa-only for public reproduction)")
+    parser.add_argument("--visa-only", action="store_true", help="Skip proprietary Lot-II raw-image/cache parts and run Part 2 (Table 12 fair few-shot) + Part 3B (public VisA matched-FPR controls) using public VisA + Release Lot-II weights.")
+    args = parser.parse_args()
     t_all = time.time()
     base.DINO_MODEL.cpu(); base.WRN_MODEL.cpu(); torch.cuda.empty_cache()
     res = {
         "experiment": "P1 Final Reviewer Controls: Cross-Domain Q/D/S Transfer, Strictly Fair Few-Shot Warm-Start vs Scratch + d_t3, Matched-FPR Retrospective Recall, and Nested Inner-OOF 1% Threshold Audit",
+        "visa_only": bool(args.visa_only),
     }
-    res["part1_cross_domain_qds_lot2_to_visa"] = run_part1_cross_domain_qds()
-    with open(OUT_JSON, "w", encoding="utf-8") as fp:
-        json.dump(res, fp, indent=2)
+    if not args.visa_only:
+        res["part1_cross_domain_qds_lot2_to_visa"] = run_part1_cross_domain_qds()
+        with open(OUT_JSON, "w", encoding="utf-8") as fp:
+            json.dump(res, fp, indent=2)
     res["part2_fair_fewshot_with_dt3"] = run_part2_fair_fewshot()
     with open(OUT_JSON, "w", encoding="utf-8") as fp:
         json.dump(res, fp, indent=2)
-    res["part3_matched_fpr_and_nested_thr"] = run_part3_matched_fpr_and_inner_oof_thr()
+    res["part3_matched_fpr_and_nested_thr"] = run_part3_matched_fpr_and_inner_oof_thr(visa_only=args.visa_only)
     res["total_elapsed_sec"] = round(time.time() - t_all, 1)
     with open(OUT_JSON, "w", encoding="utf-8") as fp:
         json.dump(res, fp, indent=2)
-    print(f"\nALL 3 FINAL REVIEWER CONTROLS SAVED -> {OUT_JSON} ({res['total_elapsed_sec']}s)", flush=True)
+    print(f"\nALL REVIEWER CONTROLS SAVED -> {OUT_JSON} ({res['total_elapsed_sec']}s)", flush=True)
 
 
 if __name__ == "__main__":

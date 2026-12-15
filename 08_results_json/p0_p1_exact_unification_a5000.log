@@ -1,52 +1,18 @@
 [Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
-
-=== PART A: Exact Unified Table 10 Source Thresholds (Original exp_tvc_zero_leak_5x4_e2e Combiner) ===
-  Fold 0 Branch1           : reg=5.00 saved165=0.318387 exact165=0.318387 (diff=0.00e+00) | exact100=0.406799
-  Fold 0 Lite_Scalar       : reg=0.05 saved165=0.457841 exact165=0.457841 (diff=0.00e+00) | exact100=0.564297
-  Fold 0 Lite_Residual     : reg=5.00 saved165=0.278610 exact165=0.278610 (diff=0.00e+00) | exact100=0.322334
-  Fold 0 Lite_Residual_FDSS: reg=5.00 saved165=0.289740 exact165=0.289740 (diff=0.00e+00) | exact100=0.349616
-  Fold 1 Branch1           : reg=5.00 saved165=0.301765 exact165=0.301765 (diff=0.00e+00) | exact100=0.403735
-  Fold 1 Lite_Scalar       : reg=0.05 saved165=0.479701 exact165=0.479701 (diff=0.00e+00) | exact100=0.574554
-  Fold 1 Lite_Residual     : reg=0.05 saved165=0.387155 exact165=0.387155 (diff=0.00e+00) | exact100=0.566890
-  Fold 1 Lite_Residual_FDSS: reg=0.05 saved165=0.435380 exact165=0.435380 (diff=0.00e+00) | exact100=0.514587
-  Fold 2 Branch1           : reg=0.50 saved165=0.334321 exact165=0.334321 (diff=0.00e+00) | exact100=0.440508
-  Fold 2 Lite_Scalar       : reg=0.05 saved165=0.428280 exact165=0.428280 (diff=0.00e+00) | exact100=0.550318
-  Fold 2 Lite_Residual     : reg=5.00 saved165=0.265252 exact165=0.265252 (diff=0.00e+00) | exact100=0.329753
-  Fold 2 Lite_Residual_FDSS: reg=0.05 saved165=0.407860 exact165=0.407860 (diff=0.00e+00) | exact100=0.557664
-  Fold 3 Branch1           : reg=0.50 saved165=0.265483 exact165=0.265483 (diff=0.00e+00) | exact100=0.339515
-  Fold 3 Lite_Scalar       : reg=0.05 saved165=0.438296 exact165=0.438296 (diff=0.00e+00) | exact100=0.556298
-  Fold 3 Lite_Residual     : reg=0.20 saved165=0.290008 exact165=0.290008 (diff=0.00e+00) | exact100=0.397349
-  Fold 3 Lite_Residual_FDSS: reg=0.05 saved165=0.403270 exact165=0.403270 (diff=0.00e+00) | exact100=0.491951
-  Fold 4 Branch1           : reg=5.00 saved165=0.263693 exact165=0.263693 (diff=0.00e+00) | exact100=0.376270
-  Fold 4 Lite_Scalar       : reg=0.05 saved165=0.432492 exact165=0.432492 (diff=0.00e+00) | exact100=0.509488
-  Fold 4 Lite_Residual     : reg=0.05 saved165=0.350692 exact165=0.350692 (diff=0.00e+00) | exact100=0.508333
-  Fold 4 Lite_Residual_FDSS: reg=5.00 saved165=0.252490 exact165=0.252490 (diff=0.00e+00) | exact100=0.306722
-  [PASS] Exact 1.65% parity across all 20 fused thresholds: max_abs_diff = 0.00e+00
-  [Unified Target pcb1] ready in 75.6s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=403 nrm + 100 anom | s2=0.675px
-  [Unified Target pcb2] ready in 75.7s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=400 nrm + 100 anom | s2=0.185px
-  [Unified Target pcb3] ready in 75.5s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=405 nrm + 100 anom | s2=0.264px
-  [Unified Target pcb4] ready in 75.3s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=404 nrm + 100 anom | s2=0.202px
-  [Unified Exact-Combiner Lot-II->VisA Regime A Summary]:
-    DINOv2L_Scalar_t3     : A165=18.85/0.06 | A100(exact)=12.45/0.06
-    DINOv2L_Scalar_t1     : A165=25.45/0.14 | A100(exact)=17.50/0.06
-    ResHead_DINOv2L_Only  : A165=35.45/0.23 | A100(exact)=24.15/0.12
-    Branch1               : A165=10.15/4.03 | A100(exact)= 5.35/2.01
-    Lite_Scalar           : A165=16.25/0.60 | A100(exact)=10.35/0.35
-    Lite_Residual         : A165=16.25/0.90 | A100(exact)= 9.25/0.25
-    Lite_Residual_FDSS    : A165=24.55/1.02 | A100(exact)=14.75/0.49
+[--partB-only] Reused verified Part A thresholds from existing OUT_JSON.
 
 === PART B: Exact-Architecture Cross-Domain Feature Ablation {S, Q, D, QS, QD, QDS} ===
-  [Part B Outer Fold 0] finished 6 matched-arch subsets in 62.9s
-  [Part B Outer Fold 1] finished 6 matched-arch subsets in 62.3s
-  [Part B Outer Fold 2] finished 6 matched-arch subsets in 61.7s
-  [Part B Outer Fold 3] finished 6 matched-arch subsets in 61.6s
-  [Part B Outer Fold 4] finished 6 matched-arch subsets in 61.3s
-=== PART B DONE in 427.3s ===
-  [ExactResHead S  ] pcb1-4=[79.49 / 87.03 / 92.77 / 97.50] | Macro Mean=89.13 Ens=89.20 | B1=52.50(0.56%) | R@0.5/1/2=59.75/63.00/75.25
-  [ExactResHead Q  ] pcb1-4=[85.13 / 83.79 / 82.71 / 80.10] | Macro Mean=82.16 Ens=82.93 | B1=46.25(1.37%) | R@0.5/1/2=37.75/43.00/55.25
-  [ExactResHead D  ] pcb1-4=[68.37 / 72.34 / 65.20 / 60.09] | Macro Mean=64.07 Ens=66.50 | B1=26.75(0.62%) | R@0.5/1/2=25.25/31.75/40.00
-  [ExactResHead QS ] pcb1-4=[90.39 / 91.73 / 94.55 / 97.89] | Macro Mean=93.37 Ens=93.64 | B1=73.25(0.93%) | R@0.5/1/2=71.00/75.75/83.50
-  [ExactResHead QD ] pcb1-4=[85.34 / 82.75 / 83.29 / 75.71] | Macro Mean=80.77 Ens=81.77 | B1=45.75(1.18%) | R@0.5/1/2=39.75/49.00/58.00
-  [ExactResHead QDS] pcb1-4=[89.64 / 89.65 / 93.46 / 95.71] | Macro Mean=91.50 Ens=92.11 | B1=66.75(0.74%) | R@0.5/1/2=59.75/74.25/80.50
+  [Part B Outer Fold 0] finished 6 matched-arch subsets in 59.1s
+  [Part B Outer Fold 1] finished 6 matched-arch subsets in 58.6s
+  [Part B Outer Fold 2] finished 6 matched-arch subsets in 57.5s
+  [Part B Outer Fold 3] finished 6 matched-arch subsets in 58.0s
+  [Part B Outer Fold 4] finished 6 matched-arch subsets in 57.8s
+=== PART B DONE in 407.7s ===
+  [ExactResHead S  ] pcb1-4=[79.46 / 87.10 / 92.73 / 97.47] | Macro Mean=89.15 Ens=89.19 | B1=52.50(0.56%) | R@0.5/1/2=59.75/63.25/76.00
+  [ExactResHead Q  ] pcb1-4=[84.70 / 83.56 / 82.54 / 79.65] | Macro Mean=81.89 Ens=82.61 | B1=45.00(1.24%) | R@0.5/1/2=37.00/43.50/55.50
+  [ExactResHead D  ] pcb1-4=[68.20 / 72.16 / 64.63 / 60.14] | Macro Mean=63.96 Ens=66.28 | B1=27.25(0.87%) | R@0.5/1/2=26.00/31.50/39.50
+  [ExactResHead QS ] pcb1-4=[90.19 / 91.56 / 94.42 / 97.93] | Macro Mean=93.23 Ens=93.53 | B1=72.50(0.93%) | R@0.5/1/2=71.25/76.50/83.25
+  [ExactResHead QD ] pcb1-4=[85.16 / 82.82 / 83.05 / 75.56] | Macro Mean=80.53 Ens=81.65 | B1=45.25(1.18%) | R@0.5/1/2=40.00/48.75/57.00
+  [ExactResHead QDS] pcb1-4=[89.20 / 89.52 / 93.43 / 95.73] | Macro Mean=91.22 Ens=91.97 | B1=67.00(0.74%) | R@0.5/1/2=60.75/74.50/80.75
 
-[ALL DONE in 858.0s] Saved -> /home/gongwl/tvc_exp/visa_v2_exp/p0_p1_exact_unification_a5000.json
+[ALL DONE in 407.7s] Saved -> /home/gongwl/tvc_exp/visa_v2_exp/p0_p1_exact_unification_a5000.json

@@ -1,0 +1,228 @@
+{
+  "fdss_profile": {
+    "params_M": 1.16,
+    "gflops_per_cn": 13.48,
+    "gflops_per_board": 134.8,
+    "gpu_ms_board": 19.1,
+    "vram_gb": 0.24
+  },
+  "fdss_standalone": {
+    "roc": 94.92,
+    "pr": 85.73,
+    "r10": 48.34,
+    "r30": 68.27,
+    "r60": 79.7,
+    "def_hit30": 109,
+    "nrm_fa30": 7,
+    "def_hit10": 93,
+    "nrm_fa10": 3,
+    "glare_fp50": 5,
+    "dmg_roc": 94.95,
+    "dmg_pr": 80.72,
+    "deb_roc": 91.37,
+    "deb_pr": 61.42
+  },
+  "lite_v13": {
+    "roc": 98.03,
+    "pr": 93.66,
+    "r10": 74.17,
+    "r30": 85.61,
+    "r60": 90.41,
+    "def_hit30": 132,
+    "nrm_fa30": 8,
+    "def_hit10": 117,
+    "nrm_fa10": 4,
+    "glare_fp50": 3,
+    "dmg_roc": 97.76,
+    "dmg_pr": 89.07,
+    "deb_roc": 94.43,
+    "deb_pr": 74.47
+  },
+  "lite_plus_fdss": {
+    "roc": 97.97,
+    "pr": 93.62,
+    "r10": 74.17,
+    "r30": 85.98,
+    "r60": 90.41,
+    "def_hit30": 132,
+    "nrm_fa30": 8,
+    "def_hit10": 117,
+    "nrm_fa10": 4,
+    "glare_fp50": 3,
+    "dmg_roc": 97.85,
+    "dmg_pr": 89.53,
+    "deb_roc": 95.03,
+    "deb_pr": 75.27
+  },
+  "lite_weights": {
+    "any": [
+      0.016
+    ],
+    "dmg": [
+      0.14
+    ],
+    "deb": [
+      0.084,
+      0.284
+    ]
+  },
+  "full_v13": {
+    "roc": 98.09,
+    "pr": 93.71,
+    "r10": 76.38,
+    "r30": 85.61,
+    "r60": 90.04,
+    "def_hit30": 130,
+    "nrm_fa30": 8,
+    "def_hit10": 119,
+    "nrm_fa10": 4,
+    "glare_fp50": 3,
+    "dmg_roc": 97.97,
+    "dmg_pr": 90.05,
+    "deb_roc": 94.41,
+    "deb_pr": 74.55
+  },
+  "full_plus_fdss": {
+    "roc": 98.09,
+    "pr": 93.71,
+    "r10": 76.38,
+    "r30": 85.61,
+    "r60": 90.04,
+    "def_hit30": 130,
+    "nrm_fa30": 8,
+    "def_hit10": 119,
+    "nrm_fa10": 4,
+    "glare_fp50": 3,
+    "dmg_roc": 98.13,
+    "dmg_pr": 90.47,
+    "deb_roc": 94.77,
+    "deb_pr": 74.39
+  },
+  "full_weights": {
+    "any": [
+      0.0
+    ],
+    "dmg": [
+      0.016,
+      0.284
+    ],
+    "deb": [
+      0.076,
+      0.116
+    ],
+    "gamma_dmg": [
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.5
+    ],
+    "gamma_deb": [
+      0.75,
+      0.0,
+      0.5,
+      0.0,
+      0.0
+    ]
+  },
+  "sept_bayesian_cond_auc": 93.81,
+  "locked_fpr": {
+    "lite_v13_198": {
+      "target_fpr_pct": 1.98,
+      "tp": 229,
+      "recall_pct": 84.5,
+      "fp": 35,
+      "actual_fpr_pct": 2.3,
+      "def_boards_hit": 129,
+      "nrm_boards_fa": 10
+    },
+    "lite_fdss_198": {
+      "target_fpr_pct": 1.98,
+      "tp": 230,
+      "recall_pct": 84.87,
+      "fp": 35,
+      "actual_fpr_pct": 2.3,
+      "def_boards_hit": 129,
+      "nrm_boards_fa": 10
+    },
+    "lite_fdss_165": {
+      "target_fpr_pct": 1.65,
+      "tp": 228,
+      "recall_pct": 84.13,
+      "fp": 30,
+      "actual_fpr_pct": 1.97,
+      "def_boards_hit": 128,
+      "nrm_boards_fa": 9
+    },
+    "full_v13_198": {
+      "target_fpr_pct": 1.98,
+      "tp": 228,
+      "recall_pct": 84.13,
+      "fp": 33,
+      "actual_fpr_pct": 2.17,
+      "def_boards_hit": 128,
+      "nrm_boards_fa": 9
+    },
+    "full_fdss_198": {
+      "target_fpr_pct": 1.98,
+      "tp": 228,
+      "recall_pct": 84.13,
+      "fp": 33,
+      "actual_fpr_pct": 2.17,
+      "def_boards_hit": 128,
+      "nrm_boards_fa": 9
+    },
+    "full_fdss_165": {
+      "target_fpr_pct": 1.65,
+      "tp": 224,
+      "recall_pct": 82.66,
+      "fp": 31,
+      "actual_fpr_pct": 2.04,
+      "def_boards_hit": 126,
+      "nrm_boards_fa": 8
+    }
+  },
+  "paired_bootstrap_full_vs_v13": {
+    "any_pr": {
+      "delta_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_val": 1.0
+    },
+    "dmg_pr": {
+      "delta_pp": 0.42,
+      "ci95": [
+        0.19,
+        0.69
+      ],
+      "p_val": 0.0
+    },
+    "deb_pr": {
+      "delta_pp": -0.16,
+      "ci95": [
+        -0.71,
+        0.32
+      ],
+      "p_val": 0.548
+    },
+    "r_fp10": {
+      "delta_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_val": 1.0
+    },
+    "r_fp30": {
+      "delta_pp": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_val": 1.0
+    }
+  },
+  "elapsed_sec": 1209.1
+}

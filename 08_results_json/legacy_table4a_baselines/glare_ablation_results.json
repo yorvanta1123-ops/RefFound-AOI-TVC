@@ -1,0 +1,84 @@
+{
+  "gpu": "NVIDIA RTX A5000",
+  "wall_sec": 1189.0,
+  "p_glare_0": {
+    "tag": "Siam-ConvNeXtB (p_glare=0%)",
+    "any_roc": 93.89,
+    "any_pr": 85.72,
+    "fold_roc_mean": 94.82,
+    "fold_roc_std": 2.29,
+    "fold_pr_mean": 86.99,
+    "fold_pr_std": 3.64,
+    "r_fp10": 56.83,
+    "r_fp30": 70.11,
+    "r_fp60": 78.6,
+    "board_loc_fp30": 78.47,
+    "board_loc_fp30_cnt": "113/144",
+    "norm_board_fp30_cnt": "9/35",
+    "hn_fp50": 2,
+    "hn_fp30_thr": 2,
+    "hn_mean_prob": 0.2008,
+    "hn_max_prob": 0.8957,
+    "dmg_roc": 95.63,
+    "dmg_pr": 82.94,
+    "dmg_r_fp15": 63.84,
+    "dmg_r_fp30_clsneg": 67.8,
+    "deb_roc": 87.86,
+    "deb_pr": 53.7,
+    "deb_r_fp15": 37.04,
+    "deb_r_fp30_clsneg": 46.3
+  },
+  "p_glare_35": {
+    "tag": "Siam-ConvNeXtB (p_glare=35%)",
+    "any_roc": 94.93,
+    "any_pr": 87.11,
+    "fold_roc_mean": 95.25,
+    "fold_roc_std": 1.9,
+    "fold_pr_mean": 88.48,
+    "fold_pr_std": 3.3,
+    "r_fp10": 57.93,
+    "r_fp30": 70.85,
+    "r_fp60": 79.7,
+    "board_loc_fp30": 81.94,
+    "board_loc_fp30_cnt": "118/144",
+    "norm_board_fp30_cnt": "8/35",
+    "hn_fp50": 3,
+    "hn_fp30_thr": 2,
+    "hn_mean_prob": 0.2488,
+    "hn_max_prob": 0.9291,
+    "dmg_roc": 95.78,
+    "dmg_pr": 84.46,
+    "dmg_r_fp15": 64.41,
+    "dmg_r_fp30_clsneg": 72.88,
+    "deb_roc": 87.55,
+    "deb_pr": 57.83,
+    "deb_r_fp15": 33.33,
+    "deb_r_fp30_clsneg": 42.59
+  },
+  "paired_bootstrap_35_minus_0": {
+    "any_roc_35_vs_0": {
+      "delta_pct": 1.017,
+      "ci95_low": -0.226,
+      "ci95_high": 2.302,
+      "p_two_sided": 0.114
+    },
+    "any_pr_35_vs_0": {
+      "delta_pct": 1.362,
+      "ci95_low": -0.319,
+      "ci95_high": 3.164,
+      "p_two_sided": 0.113
+    },
+    "dmg_pr_35_vs_0": {
+      "delta_pct": 1.475,
+      "ci95_low": -0.926,
+      "ci95_high": 3.92,
+      "p_two_sided": 0.224
+    },
+    "deb_pr_35_vs_0": {
+      "delta_pct": 3.873,
+      "ci95_low": -2.701,
+      "ci95_high": 10.525,
+      "p_two_sided": 0.251
+    }
+  }
+}

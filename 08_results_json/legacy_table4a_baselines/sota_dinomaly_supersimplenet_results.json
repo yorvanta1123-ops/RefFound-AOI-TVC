@@ -1,0 +1,134 @@
+{
+  "LotII_Dinomaly_Unified": {
+    "top3": {
+      "roc": 76.81,
+      "pr": 40.77,
+      "r10": 4.8,
+      "r30": 20.66,
+      "r60": 26.94,
+      "dmg_r30": 25.99,
+      "deb_r30": 12.96,
+      "def_hit30": 46,
+      "def_hit30_pct": 31.94,
+      "nrm_fa30": 5
+    },
+    "top1pct": {
+      "roc": 76.41,
+      "pr": 39.82,
+      "r10": 5.9,
+      "r30": 18.45,
+      "r60": 26.57,
+      "dmg_r30": 23.73,
+      "deb_r30": 9.26,
+      "def_hit30": 43,
+      "def_hit30_pct": 29.86,
+      "nrm_fa30": 5
+    }
+  },
+  "LotII_Dinomaly_SlotCond": {
+    "top3": {
+      "roc": 69.67,
+      "pr": 24.84,
+      "r10": 1.11,
+      "r30": 4.8,
+      "r60": 10.33,
+      "dmg_r30": 5.65,
+      "deb_r30": 3.7,
+      "def_hit30": 12,
+      "def_hit30_pct": 8.33,
+      "nrm_fa30": 4
+    },
+    "top1pct": {
+      "roc": 70.84,
+      "pr": 26.22,
+      "r10": 0.74,
+      "r30": 3.69,
+      "r60": 10.7,
+      "dmg_r30": 3.95,
+      "deb_r30": 3.7,
+      "def_hit30": 10,
+      "def_hit30_pct": 6.94,
+      "nrm_fa30": 4
+    }
+  },
+  "VisA_Dinomaly_Unified": {
+    "roc_mean": 96.3,
+    "ap_mean": 96.08,
+    "f1_mean": 91.91,
+    "per_pcb": {
+      "pcb1": {
+        "roc": 96.8,
+        "ap": 95.94,
+        "f1_max": 93.72
+      },
+      "pcb2": {
+        "roc": 93.77,
+        "ap": 93.55,
+        "f1_max": 87.16
+      },
+      "pcb3": {
+        "roc": 95.0,
+        "ap": 95.18,
+        "f1_max": 89.76
+      },
+      "pcb4": {
+        "roc": 99.63,
+        "ap": 99.66,
+        "f1_max": 97.0
+      }
+    }
+  },
+  "VisA_Dinomaly_PerPCB": {
+    "roc_mean": 89.9,
+    "ap_mean": 89.99,
+    "f1_mean": 84.28,
+    "per_pcb": {
+      "pcb1": {
+        "roc": 94.0,
+        "ap": 93.16,
+        "f1_max": 88.15
+      },
+      "pcb2": {
+        "roc": 82.2,
+        "ap": 80.19,
+        "f1_max": 77.83
+      },
+      "pcb3": {
+        "roc": 86.19,
+        "ap": 89.25,
+        "f1_max": 78.76
+      },
+      "pcb4": {
+        "roc": 97.22,
+        "ap": 97.34,
+        "f1_max": 92.39
+      }
+    }
+  },
+  "LotII_SimpleNet_Unsup": {
+    "roc": 64.05,
+    "pr": 32.45,
+    "r10": 9.96,
+    "r30": 13.65,
+    "r60": 17.34,
+    "dmg_r30": 19.77,
+    "deb_r30": 4.63,
+    "def_hit30": 31,
+    "def_hit30_pct": 21.53,
+    "nrm_fa30": 5,
+    "gpu_ms_per_board_10cn": 16.6
+  },
+  "LotII_SuperSimpleNet_Sup": {
+    "roc": 87.74,
+    "pr": 69.95,
+    "r10": 34.69,
+    "r30": 44.28,
+    "r60": 54.98,
+    "dmg_r30": 58.19,
+    "deb_r30": 20.37,
+    "def_hit30": 78,
+    "def_hit30_pct": 54.17,
+    "nrm_fa30": 7,
+    "gpu_ms_per_board_10cn": 16.7
+  }
+}

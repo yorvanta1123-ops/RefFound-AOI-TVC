@@ -636,30 +636,35 @@ def run_partB_matched_arch_qds():
             best_top3 = torch.full((HW, V, 3), -2.0, device=device, dtype=torch.float16)
             best_m = torch.zeros((HW, V), device=device, dtype=torch.long)
             best_p = torch.zeros((HW, V), device=device, dtype=torch.long)
+            r_hw = r_gpu.permute(2, 3, 0, 1).reshape(HW, M, C).contiguous()
             for dy, dx in shifts:
                 ny, nx = yy_all + dy, xx_all + dx
                 valid = (ny >= 0) & (ny < H) & (nx >= 0) & (nx < W)
-                vi_idx = torch.where(valid)[0]
-                if len(vi_idx) == 0:
+                vi_all = torch.where(valid)[0]
+                if len(vi_all) == 0:
                     continue
-                tp_idx = ny[vi_idx] * W + nx[vi_idx]
-                rv = r_gpu.permute(2, 3, 0, 1).reshape(HW, M, C)[tp_idx]
-                sim = torch.bmm(qf[vi_idx], rv.transpose(1, 2))
-                if self_mask is not None:
-                    sim = sim.masked_fill(self_mask, -2.0)
-                k_loc = min(3, M)
-                top_loc, idx_loc = torch.topk(sim, k=k_loc, dim=-1)
-                if k_loc < 3:
-                    pad = torch.full((len(vi_idx), V, 3 - k_loc), -2.0, device=device, dtype=sim.dtype)
-                    top_loc = torch.cat([top_loc, pad], dim=-1)
-                comb = torch.cat([best_top3[vi_idx], top_loc], dim=-1)
-                best_top3[vi_idx] = torch.topk(comb, k=3, dim=-1).values
-                loc_max = top_loc[:, :, 0]
-                loc_arg = idx_loc[:, :, 0]
-                better = loc_max > best_sim[vi_idx]
-                best_sim[vi_idx] = torch.where(better, loc_max, best_sim[vi_idx])
-                best_m[vi_idx] = torch.where(better, loc_arg, best_m[vi_idx])
-                best_p[vi_idx] = torch.where(better, tp_idx.unsqueeze(1).expand(-1, V), best_p[vi_idx])
+                for c0 in range(0, len(vi_all), 256):
+                    vi_idx = vi_all[c0:c0 + 256]
+                    tp_idx = ny[vi_idx] * W + nx[vi_idx]
+                    rv = r_hw[tp_idx]
+                    sim = torch.bmm(qf[vi_idx], rv.transpose(1, 2))
+                    if self_mask is not None:
+                        sim = sim.masked_fill(self_mask, -2.0)
+                    k_loc = min(3, M)
+                    top_loc, idx_loc = torch.topk(sim, k=k_loc, dim=-1)
+                    if k_loc < 3:
+                        pad = torch.full((len(vi_idx), V, 3 - k_loc), -2.0, device=device, dtype=sim.dtype)
+                        top_loc = torch.cat([top_loc, pad], dim=-1)
+                    comb = torch.cat([best_top3[vi_idx], top_loc], dim=-1)
+                    best_top3[vi_idx] = torch.topk(comb, k=3, dim=-1).values
+                    loc_max = top_loc[:, :, 0]
+                    loc_arg = idx_loc[:, :, 0]
+                    better = loc_max > best_sim[vi_idx]
+                    best_sim[vi_idx] = torch.where(better, loc_max, best_sim[vi_idx])
+                    best_m[vi_idx] = torch.where(better, loc_arg, best_m[vi_idx])
+                    best_p[vi_idx] = torch.where(better, tp_idx.unsqueeze(1).expand(-1, V), best_p[vi_idx])
+                    del rv, sim, top_loc, idx_loc, comb
+            del r_hw
 
             dist_vhw = (1.0 - best_top3.float().mean(dim=-1)).transpose(0, 1).view(V, H, W)
             flat_idx = best_m.transpose(0, 1) * HW + best_p.transpose(0, 1)
@@ -754,7 +759,8 @@ def run_partB_matched_arch_qds():
         print(f"  [ExactResHead {fm:3s}] pcb1-4=[{p_aps}] | Macro Mean={m['mean_ap']:5.2f} Ens={m['ens_ap']:5.2f} | B1={m['B1_ens_rec']:5.2f}({m['B1_ens_fpr']:4.2f}%) | R@0.5/1/2={m['R_fpr05_ens']:5.2f}/{m['R_fpr10_ens']:5.2f}/{m['R_fpr20_ens']:5.2f}", flush=True)
     return {
         "elapsed_sec": round(time.time() - t0, 1),
-        "architecture": "Exact exp_tvc_zero_leak_5x4_e2e ResHeadMLP (Dropout(0.50)->192, 32, 64->1) + LR(C=0.6) + 3-seed MLP (101,202,303), 0.45*LR + 0.55*MLP",
+        "architecture": "Exact exp_tvc_zero_leak_5x4_e2e ResHeadMLP (Dropout(0.50)->192, 32, 64->1) + LR(C=0.6) + 3-seed MLP (101,202,303), 0.45*LR + 0.55*MLP, 5.0x HARD_NEG weighting (2.5x defect)",
+        "hard_neg_count": int((HN > 0.5).sum()),
         "macro": macro,
         "per_target": per_target,
         "pairwise_ens": pairwise,
@@ -763,7 +769,13 @@ def run_partB_matched_arch_qds():
 
 def main():
     t_all = time.time()
-    partA = run_partA_exact_table10_thresholds()
+    partb_only = ("--partB-only" in sys.argv)
+    if partb_only and os.path.exists(OUT_JSON):
+        prev = json.load(open(OUT_JSON, "r", encoding="utf-8"))
+        partA = prev["partA_exact_table10_thresholds"]
+        print("[--partB-only] Reused verified Part A thresholds from existing OUT_JSON.", flush=True)
+    else:
+        partA = run_partA_exact_table10_thresholds()
     partB = run_partB_matched_arch_qds()
     out = {
         "experiment": "P0/P1 Exact Unification: Unified Original-Combiner Table 10 Thresholds + Matched-Architecture Cross-Domain Q/S/D/Q+S/Q+D/Q+D+S Ablation",

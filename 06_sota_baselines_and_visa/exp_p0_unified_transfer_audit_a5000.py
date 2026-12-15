@@ -104,8 +104,40 @@ def compute_visa_extra_source_thresholds():
 
 def compute_lot2_all_source_thresholds(lot2_pkgs):
     """Recompute exact Lot-II inner-OOF normal thresholds at BOTH 1.65% FPR (98.35th pct)
-    and budget-matched 1.00% FPR (99.00th pct) for ALL modes including ResHead_DINOv2L_Only."""
-    oofs_l2 = np.load(os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz"))
+    and budget-matched 1.00% FPR (99.00th pct) for ALL modes including ResHead_DINOv2L_Only.
+    If proprietary Lot-II inner caches are absent (public --visa-only reproduction), falls back
+    to the archived exact inner-OOF thresholds in 08_results_json/p0_p1_exact_unification_a5000.json."""
+    l2_oof_path = os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz")
+    if not os.path.exists(l2_oof_path):
+        repo_arch = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "08_results_json", "p0_p1_exact_unification_a5000.json")
+        arch = json.load(open(repo_arch, "r", encoding="utf-8"))["partA_exact_table10_thresholds"]["exact_thresholds"]
+        out = {f: {} for f in range(5)}
+        for f_out in range(5):
+            af = arch[str(f_out)]
+            for key_name in ("DINOv2L_Scalar_t3", "DINOv2L_Scalar_t1", "ResHead_DINOv2L_Only"):
+                out[f_out][key_name] = {
+                    "thr_165pct": float(af[key_name]["thr_165"]),
+                    "thr_100pct": float(af[key_name]["thr_100"]),
+                    "n_nrm": int(af[key_name]["n_nrm"]),
+                }
+            for mode, l2_k in MODE_TO_LOT2_KEY.items():
+                if mode in af:
+                    out[f_out][mode] = {
+                        "thr_165pct": float(af[mode]["saved_thr_165"]),
+                        "thr_165pct_recomp": float(af[mode]["exact_thr_165"]),
+                        "thr_100pct": float(af[mode]["exact_thr_100"]),
+                        "n_nrm": int(af[mode]["n_nrm"]),
+                    }
+                else:
+                    out[f_out][mode] = {
+                        "thr_165pct": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
+                        "thr_165pct_recomp": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
+                        "thr_100pct": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
+                        "n_nrm": 0,
+                    }
+        print("  [Public VisA mode] Loaded archived Lot-II source thresholds from 08_results_json/p0_p1_exact_unification_a5000.json", flush=True)
+        return out
+    oofs_l2 = np.load(l2_oof_path)
     Y_any = oofs_l2["Y_any"].reshape(-1)
     valid_bnums = oofs_l2["valid_bnums"]
     B_flat = np.repeat(valid_bnums, 10)

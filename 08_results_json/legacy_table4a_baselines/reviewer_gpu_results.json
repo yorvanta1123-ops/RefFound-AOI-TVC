@@ -1,0 +1,340 @@
+{
+  "gpu": "NVIDIA RTX A5000",
+  "single_img_baselines": {
+    "WideResNet50-2": {
+      "any_roc": 92.98,
+      "any_pr": 82.71,
+      "fold_roc_mean": 93.2,
+      "fold_roc_std": 2.5,
+      "fold_pr_mean": 83.32,
+      "fold_pr_std": 2.64,
+      "r_fp10": 56.09,
+      "r_fp30": 65.68,
+      "r_fp60": 70.85,
+      "dmg_r_fp30": 76.27,
+      "deb_r_fp30": 48.15,
+      "board_loc_fp30": 74.31,
+      "hn_fp50": 4,
+      "dmg_roc": 95.03,
+      "dmg_pr": 84.52,
+      "deb_roc": 82.49,
+      "deb_pr": 41.78,
+      "dmg_r_fp15": 69.49,
+      "train_sec": 344.2
+    },
+    "ConvNeXt-Base": {
+      "any_roc": 93.39,
+      "any_pr": 85.43,
+      "fold_roc_mean": 94.02,
+      "fold_roc_std": 2.07,
+      "fold_pr_mean": 85.79,
+      "fold_pr_std": 3.27,
+      "r_fp10": 66.05,
+      "r_fp30": 72.69,
+      "r_fp60": 77.12,
+      "dmg_r_fp30": 81.36,
+      "deb_r_fp30": 61.11,
+      "board_loc_fp30": 78.47,
+      "hn_fp50": 5,
+      "dmg_roc": 95.76,
+      "dmg_pr": 85.34,
+      "deb_roc": 85.97,
+      "deb_pr": 55.01,
+      "dmg_r_fp15": 69.49,
+      "train_sec": 610.4
+    }
+  },
+  "hyperparameter_sensitivity": {
+    "lambda_mahal_dl": {
+      "0.01": {
+        "roc": 77.07,
+        "pr": 39.09
+      },
+      "0.05": {
+        "roc": 74.05,
+        "pr": 34.67
+      },
+      "0.1": {
+        "roc": 72.99,
+        "pr": 33.17
+      },
+      "0.25": {
+        "roc": 71.9,
+        "pr": 31.71
+      },
+      "0.5": {
+        "roc": 71.26,
+        "pr": 30.85
+      }
+    },
+    "lambda_fused_dl": {
+      "0.01": {
+        "roc": 83.73,
+        "pr": 56.31
+      },
+      "0.05": {
+        "roc": 83.82,
+        "pr": 56.52
+      },
+      "0.1": {
+        "roc": 83.9,
+        "pr": 56.6
+      },
+      "0.25": {
+        "roc": 83.98,
+        "pr": 56.61
+      },
+      "0.5": {
+        "roc": 84.02,
+        "pr": 56.61
+      }
+    },
+    "topk_dl": {
+      "1": {
+        "roc": 84.88,
+        "pr": 59.48
+      },
+      "3": {
+        "roc": 84.7,
+        "pr": 58.42
+      },
+      "5": {
+        "roc": 84.33,
+        "pr": 57.66
+      },
+      "10": {
+        "roc": 83.21,
+        "pr": 55.09
+      }
+    },
+    "topk_wrn": {
+      "1": {
+        "roc": 87.36,
+        "pr": 64.62
+      },
+      "3": {
+        "roc": 87.02,
+        "pr": 64.3
+      },
+      "5": {
+        "roc": 86.8,
+        "pr": 64.06
+      },
+      "10": {
+        "roc": 86.01,
+        "pr": 62.73
+      }
+    },
+    "K_dl": {
+      "1": {
+        "roc": 80.88,
+        "pr": 46.26
+      },
+      "3": {
+        "roc": 80.56,
+        "pr": 48.3
+      },
+      "5": {
+        "roc": 80.85,
+        "pr": 50.2
+      },
+      "10": {
+        "roc": 81.46,
+        "pr": 53.13
+      },
+      "20": {
+        "roc": 81.82,
+        "pr": 54.73
+      },
+      "All": {
+        "roc": 84.88,
+        "pr": 59.48
+      }
+    },
+    "K_wrn": {
+      "1": {
+        "roc": 83.69,
+        "pr": 59.36
+      },
+      "3": {
+        "roc": 84.43,
+        "pr": 61.43
+      },
+      "5": {
+        "roc": 84.34,
+        "pr": 60.85
+      },
+      "10": {
+        "roc": 85.88,
+        "pr": 62.21
+      },
+      "20": {
+        "roc": 86.45,
+        "pr": 63.22
+      },
+      "All": {
+        "roc": 87.36,
+        "pr": 64.62
+      }
+    }
+  },
+  "glare_ablation_siam_cnxt": {
+    "gpu": "NVIDIA RTX A5000",
+    "wall_sec": 1189.0,
+    "p_glare_0": {
+      "tag": "Siam-ConvNeXtB (p_glare=0%)",
+      "any_roc": 93.89,
+      "any_pr": 85.72,
+      "fold_roc_mean": 94.82,
+      "fold_roc_std": 2.29,
+      "fold_pr_mean": 86.99,
+      "fold_pr_std": 3.64,
+      "r_fp10": 56.83,
+      "r_fp30": 70.11,
+      "r_fp60": 78.6,
+      "board_loc_fp30": 78.47,
+      "board_loc_fp30_cnt": "113/144",
+      "norm_board_fp30_cnt": "9/35",
+      "hn_fp50": 2,
+      "hn_fp30_thr": 2,
+      "hn_mean_prob": 0.2008,
+      "hn_max_prob": 0.8957,
+      "dmg_roc": 95.63,
+      "dmg_pr": 82.94,
+      "dmg_r_fp15": 63.84,
+      "dmg_r_fp30_clsneg": 67.8,
+      "deb_roc": 87.86,
+      "deb_pr": 53.7,
+      "deb_r_fp15": 37.04,
+      "deb_r_fp30_clsneg": 46.3
+    },
+    "p_glare_35": {
+      "tag": "Siam-ConvNeXtB (p_glare=35%)",
+      "any_roc": 94.93,
+      "any_pr": 87.11,
+      "fold_roc_mean": 95.25,
+      "fold_roc_std": 1.9,
+      "fold_pr_mean": 88.48,
+      "fold_pr_std": 3.3,
+      "r_fp10": 57.93,
+      "r_fp30": 70.85,
+      "r_fp60": 79.7,
+      "board_loc_fp30": 81.94,
+      "board_loc_fp30_cnt": "118/144",
+      "norm_board_fp30_cnt": "8/35",
+      "hn_fp50": 3,
+      "hn_fp30_thr": 2,
+      "hn_mean_prob": 0.2488,
+      "hn_max_prob": 0.9291,
+      "dmg_roc": 95.78,
+      "dmg_pr": 84.46,
+      "dmg_r_fp15": 64.41,
+      "dmg_r_fp30_clsneg": 72.88,
+      "deb_roc": 87.55,
+      "deb_pr": 57.83,
+      "deb_r_fp15": 33.33,
+      "deb_r_fp30_clsneg": 42.59
+    },
+    "paired_bootstrap_35_minus_0": {
+      "any_roc_35_vs_0": {
+        "delta_pct": 1.017,
+        "ci95_low": -0.226,
+        "ci95_high": 2.302,
+        "p_two_sided": 0.114
+      },
+      "any_pr_35_vs_0": {
+        "delta_pct": 1.362,
+        "ci95_low": -0.319,
+        "ci95_high": 3.164,
+        "p_two_sided": 0.113
+      },
+      "dmg_pr_35_vs_0": {
+        "delta_pct": 1.475,
+        "ci95_low": -0.926,
+        "ci95_high": 3.92,
+        "p_two_sided": 0.224
+      },
+      "deb_pr_35_vs_0": {
+        "delta_pct": 3.873,
+        "ci95_low": -2.701,
+        "ci95_high": 10.525,
+        "p_two_sided": 0.251
+      }
+    }
+  },
+  "rtx2060_timing": {
+    "Siamese-ConvNeXtB-FPN": {
+      "ms_per_cn": 5.59,
+      "ms_per_board": 55.9,
+      "peak_vram_gb": 0.73
+    },
+    "Siamese-WRN50-2-FPN": {
+      "ms_per_cn": 3.96,
+      "ms_per_board": 39.6,
+      "peak_vram_gb": 0.65
+    },
+    "DINOv2-B (224x420)": {
+      "ms_per_cn": 2.02,
+      "ms_per_board": 20.2,
+      "peak_vram_gb": 0.32
+    },
+    "DINOv2-B (336x630)": {
+      "ms_per_cn": 4.88,
+      "ms_per_board": 48.8,
+      "peak_vram_gb": 0.44
+    },
+    "DINOv2-L (224x420)": {
+      "ms_per_cn": 6.28,
+      "ms_per_board": 62.8,
+      "peak_vram_gb": 0.75
+    },
+    "DINOv2-L (336x630)": {
+      "ms_per_cn": 14.79,
+      "ms_per_board": 147.9,
+      "peak_vram_gb": 0.91
+    },
+    "LocalZoom-96 (DINOv2-L, 2p/CN)": {
+      "ms_per_cn": 6.78,
+      "ms_per_board": 67.8,
+      "peak_vram_gb": 0.75
+    },
+    "WRN50-2 (224x420)": {
+      "ms_per_cn": 1.14,
+      "ms_per_board": 11.4,
+      "peak_vram_gb": 0.2
+    },
+    "ConvNeXt-B (224x420)": {
+      "ms_per_cn": 1.95,
+      "ms_per_board": 19.5,
+      "peak_vram_gb": 0.36
+    },
+    "QuadZoom-CNX (4p/CN)": {
+      "ms_per_cn": 3.82,
+      "ms_per_board": 38.2,
+      "peak_vram_gb": 0.59
+    },
+    "AllNormal PC+Woodbury (16x30)": {
+      "ms_per_cn": 2.0,
+      "ms_per_board": 20.0,
+      "peak_vram_gb": 0.29
+    }
+  },
+  "paired_bootstrap_new_baselines": {
+    "v13_vs_cnxt_pr": {
+      "delta": 8.28,
+      "p_two": 0.0
+    },
+    "v13_vs_cnxt_rfp30": {
+      "delta": 12.92,
+      "p_two": 0.0
+    },
+    "v13_vs_cnxt_deb_pr": {
+      "delta": 19.54,
+      "p_two": 0.0
+    },
+    "br2_vs_cnxt_pr": {
+      "delta": 3.73,
+      "p_two": 0.002
+    }
+  }
+}

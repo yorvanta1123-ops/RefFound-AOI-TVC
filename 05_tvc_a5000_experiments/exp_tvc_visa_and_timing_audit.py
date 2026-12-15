@@ -4,11 +4,14 @@ TVC Unified VisA Audit, RTX A5000 Timing/VRAM Benchmark (Table 6),
 Same-Shift Fig. 1 Verification, and Raw PNG Metadata Audit.
 Runs on an NVIDIA RTX A5000 GPU workstation.
 """
-import os, sys, csv, gc, json, time, platform, subprocess
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["HF_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = "/home/gongwl/.cache/torch"
+import os, sys, csv, gc, json, time, platform, subprocess, argparse
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+_parser = argparse.ArgumentParser(description="TVC Unified VisA Audit (and optional Lot-II Fig.1 / Timing Audit)")
+_parser.add_argument("--visa-only", action="store_true", help="Run only the public VisA official 1-class audit (Table 7) with zero proprietary Lot-II inputs.")
+_args, _ = _parser.parse_known_args()
+VISA_ONLY = bool(_args.visa_only)
 
 import cv2
 import numpy as np
@@ -25,16 +28,20 @@ from sklearn.metrics import (
     auc,
 )
 
-BASE_DSP = "/home/gongwl/dsp_a5000_exp"
-VISA_DIR = "/home/gongwl/caee_exp/VisA_pcb"
-RAW_DIR  = "/home/gongwl/photo/RO"
-OUT_DIR  = "/home/gongwl/tvc_exp"
+BASE_DSP = os.environ.get("BASE_DSP", "./lot2_data")
+VISA_DIR = os.environ.get("VISA_DIR", "./data/VisA_pcb")
+RAW_DIR  = os.environ.get("LOT2_RAW_DIR", "./lot2_raw_png")
+OUT_DIR  = os.environ.get("OUT_DIR", "./visa_outputs")
+os.makedirs(OUT_DIR, exist_ok=True)
 OUT_JSON = os.path.join(OUT_DIR, "tvc_visa_timing_fig1_audit.json")
 OUT_VISA_NPZ = os.path.join(OUT_DIR, "tvc_visa_audit_vis.npz")
 OUT_FIG1_NPZ = os.path.join(OUT_DIR, "tvc_fig1_same_shift_audit.npz")
 
-sys.path.insert(0, os.path.join(BASE_DSP, "v7_tool"))
-from infer_ro_back_v7 import RefDiffNetV6DualClass, FullResCenterNetFPNV7
+if not VISA_ONLY:
+    _v7_dir = os.environ.get("V7_TOOL_DIR", os.path.join(BASE_DSP, "v7_tool"))
+    if _v7_dir not in sys.path:
+        sys.path.insert(0, _v7_dir)
+    from infer_ro_back_v7 import RefDiffNetV6DualClass, FullResCenterNetFPNV7
 
 device = torch.device("cuda")
 torch.backends.cudnn.benchmark = True
@@ -171,7 +178,7 @@ try:
 except Exception:
     pass
 
-sample_pngs = sorted([f for f in os.listdir(RAW_DIR) if f.endswith(".png")])
+sample_pngs = sorted([f for f in os.listdir(RAW_DIR) if f.endswith(".png")]) if (not VISA_ONLY and os.path.isdir(RAW_DIR)) else []
 png_meta = {}
 for tag, prefix in [("lot1_b2", "GPPD-RO-26B2"), ("lot1_b3", "GPPD-RO-26B3"), ("lot2_b4", "GPPD-RO-26B4")]:
     matches = [f for f in sample_pngs if f.startswith(prefix)]
@@ -454,6 +461,18 @@ add_macro(visa_audit["sub200_seed42_k1"])
 np.savez_compressed(OUT_VISA_NPZ, **vis_dict)
 print(f"VisA audit finished in {time.time() - t1:.1f}s -> {OUT_VISA_NPZ}", flush=True)
 print("  Full K=3 macro:", json.dumps({k: v["macro_avg_4pcb"] for k, v in visa_audit["full_bank_k3"].items()}, indent=2), flush=True)
+
+if VISA_ONLY:
+    out_visa = {
+        "mode": "visa_only",
+        "environment_and_hardware": env_info,
+        "visa_unified_audit": visa_audit,
+        "total_seconds": round(time.time() - t_global, 1),
+    }
+    with open(OUT_JSON, "w", encoding="utf-8") as fp:
+        json.dump(out_visa, fp, indent=2)
+    print(f"\n=== PUBLIC VisA-ONLY AUDIT DONE in {out_visa['total_seconds']}s -> {OUT_JSON} ===", flush=True)
+    sys.exit(0)
 
 # ==============================================================================
 # 2. SAME-IMAGE, SAME-SHIFT, SAME-MASK FIG. 1 VERIFICATION
