@@ -45,7 +45,8 @@ from sklearn.metrics import roc_auc_score, average_precision_score, precision_re
 import timm
 
 import exp_visa_pcb_e2e_supervised as base
-from infer_ro_back_v7 import imread_unicode, grad_mag_f32, BoardAligner
+# Note: industrial Lot-II alignment helper (infer_ro_back_v7) is imported lazily inside
+# Part A2 only when running industrial Lot-II baselines (skipped under --visa-only).
 
 OUT_JSON = os.path.join(VISA_E2E_OUT, "p1_visa_baselines_and_ablations_a5000.json")
 PCBS = ["pcb1", "pcb2", "pcb3", "pcb4"]
@@ -561,7 +562,14 @@ def run_visa_pcb3_pcb4_radius_and_qds():
             pw_m = {mr: compute_visa_res(feats_w, tr_idx, labels, ev_map, mr) for mr in ("r0", "r2", "rinf")}
             del feats_d, feats_w; torch.cuda.empty_cache()
 
-            sr = {ef: {"s128_4x": z[f"f{ef}_s128_4x"], "s192_4x": z[f"f{ef}_s192_4x"], "hr256_4x": z[f"f{ef}_hr256_4x"]} for ef in excl}
+            sr = {
+                ef: {
+                    "s128_4x": z[f"f{ef}_s128_4x"],
+                    "s192_4x": z[f"f{ef}_s192_4x"],
+                    "hr25_4x": z[f"f{ef}_hr25_4x"] if f"f{ef}_hr25_4x" in z else z[f"f{ef}_hr256_4x"],
+                }
+                for ef in excl
+            }
             for cn, mr, fm in CFGS:
                 po_d = fit_vhead(pd_m[mr][0], labels[tr_idx], pd_m[mr][1], fm)
                 po_w = fit_vhead(pw_m[mr][0], labels[tr_idx], pw_m[mr][1], fm)
@@ -608,9 +616,9 @@ def run_visa_pcb3_pcb4_radius_and_qds():
             }
 
         res_p = {"fused": {}, "solo_dinov2l": {}}
-        res_p["fused"]["Branch1"] = eval_v(lambda r: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr256_4x"])], axis=1))
+        res_p["fused"]["Branch1"] = eval_v(lambda r: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr25_4x"])], axis=1))
         for cn, _, _ in CFGS:
-            res_p["fused"][cn] = eval_v(lambda r, c=cn: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr256_4x"]), lg(r[f"{c}_d"]), lg(r[f"{c}_w"])], axis=1))
+            res_p["fused"][cn] = eval_v(lambda r, c=cn: np.stack([lg(r["s128_4x"]), lg(r["s192_4x"]), lg(r["hr25_4x"]), lg(r[f"{c}_d"]), lg(r[f"{c}_w"])], axis=1))
             res_p["solo_dinov2l"][cn] = eval_v(lambda r, c=cn: lg(r[f"{c}_d"])[:, None])
         results[pcb] = res_p
         print(f"  [{pcb} done in {time.time()-tp:.1f}s] Fused AP: B1={res_p['fused']['Branch1']['ap']} | r0={res_p['fused']['r0_QDS']['ap']} | r2={res_p['fused']['r2_QDS']['ap']} | rinf={res_p['fused']['rinf_QDS']['ap']} | Q={res_p['solo_dinov2l']['r2_Q']['ap']} D={res_p['solo_dinov2l']['r2_D']['ap']} S={res_p['solo_dinov2l']['r2_S']['ap']} QD={res_p['solo_dinov2l']['r2_QD']['ap']} QDS={res_p['solo_dinov2l']['r2_QDS']['ap']}", flush=True)
@@ -655,91 +663,101 @@ def main():
             "pooled_lock1_fpr": round(100.0 * float(sum(visa_ext[m_nm][p]["lock_fp"] for p in PCBS) / float((~yy).sum())), 2),
         }
 
-    # 2. Lot-II Raw-Image Outer-Fold Isolated 5-Fold External Baselines (ConvNeXt-Base & SuperSimpleNet-adapted)
-    print("\n[Part A2] Lot-II Raw-Image Outer-Fold Isolated 5-Fold ConvNeXt-Base & SuperSimpleNet-adapted...", flush=True)
-    tl = time.time()
-    kr = np.load(os.path.join(DSP_BASE, "v9_local_kref_224x420.npz"))
-    valid_bnums = kr["valid_bnums"].astype(np.int32)
-    Y_any = kr["Y_any"].astype(np.float32); del kr
-    N_b, R = Y_any.shape
-    F_flat = np.repeat(valid_bnums, R) % 5
-    Ya_f = Y_any.reshape(-1)
-
-    png_map = {}
-    for p in sorted(glob.glob(os.path.join(LOT2_RAW_DIR, "*26B4*BACK*.png"))):
-        m = re.search(r"-(\d+)-BACK", os.path.basename(p))
-        if m: png_map[int(m.group(1))] = p
-    raw_paths = [png_map[int(b)] for b in valid_bnums]
-    wdir = os.path.join(V7_TOOL, "weights")
-    rnz = np.load(os.path.join(wdir, "v7_reference_pack.npz"), allow_pickle=True)
-    sites = {s["refdes"]: s for s in json.loads(str(rnz["sites_json"]))}
-    refs = list(rnz["refs"]); anchor_path = os.path.join(wdir, "anchor_back_q.png")
-    hann = cv2.createHanningWindow((430, 230), cv2.CV_32F)
-    rpd = {k: rnz[k] for k in rnz.files}; del rnz
-
-    PAD180 = 28; H_C, W_C = 230, 430; H_F, W_F = 224, 420
-    padded_all = np.zeros((N_b, R, H_C + 2 * PAD180, W_C + 2 * PAD180, 3), dtype=np.uint8)
-    rot180_all = np.zeros(N_b, dtype=bool)
-    def s1_one(idx):
-        al = BoardAligner(anchor_path, rpd); im = imread_unicode(raw_paths[idx])
-        M, isr, _ = al.register_board(im)
-        pp = np.zeros((R, H_C + 2 * PAD180, W_C + 2 * PAD180, 3), dtype=np.uint8)
-        for ri, ref in enumerate(refs):
-            sb = sites[ref]["box"]
-            Mp = M.copy(); Mp[0, 2] -= (sb[0] - PAD180); Mp[1, 2] -= (sb[1] - PAD180)
-            pp[ri] = cv2.warpAffine(im, Mp, (W_C + 2 * PAD180, H_C + 2 * PAD180), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        return idx, pp, isr
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for idx, pp, isr in ex.map(s1_one, range(N_b)):
-            padded_all[idx] = pp; rot180_all[idx] = isr
-
-    def build_lot2_fold_Q(f_out):
-        tpz = np.load(os.path.join(LOT2_WT_DIR, f"outer_fold{f_out}_preproc_templates.npz"))
-        tpl0, rot180, M_phot = tpz["tpl_grad_0"], tpz["rot_gray_180"], tpz["M_phot"]
-        Q = np.zeros((N_b, R, 3, H_F, W_F), dtype=np.float32)
-        for bi in range(N_b):
-            isr = bool(rot180_all[bi])
-            for s in range(R):
-                pr = padded_all[bi, s]
-                if not isr:
-                    g_cur = grad_mag_f32(pr[PAD180:PAD180 + H_C, PAD180:PAD180 + W_C]) * hann
-                    (dx, dy), _ = cv2.phaseCorrelate(tpl0[s], g_cur)
-                    M_sub = np.array([[1.0, 0.0, -PAD180 + float(np.clip(-dx, -10.0, 10.0))],
-                                      [0.0, 1.0, -PAD180 + float(np.clip(-dy, -10.0, 10.0))]], dtype=np.float64)
-                else:
-                    res = cv2.matchTemplate(cv2.cvtColor(pr, cv2.COLOR_BGR2GRAY), rot180[s], cv2.TM_CCOEFF_NORMED)
-                    _, _, _, (mx, my) = cv2.minMaxLoc(res)
-                    M_sub = np.array([[1.0, 0.0, -float(mx)], [0.0, 1.0, -float(my)]], dtype=np.float64)
-                f230 = cv2.warpAffine(pr, M_sub, (W_C, H_C), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-                q = f230[3:227, 5:425, ::-1].transpose(2, 0, 1).astype(np.float32) / 255.0
-                ml = M_phot[s].mean(axis=0); ql = q.mean(axis=0)
-                vm = (ml > 0.031) & (ml < 0.667) & (ql > 0.031) & (ql < 0.667)
-                g = float(np.clip(float((ml * vm).sum()) / max(float((ql * vm).sum()), 1e-3), 0.65, 1.55)) if int(vm.sum()) > 200 else 1.0
-                Q[bi, s] = np.clip(q * g, 0.0, 1.0)
-        return Q.reshape(N_b * R, 3, H_F, W_F)
-
-    Q_l2_folds = [build_lot2_fold_Q(f) for f in range(5)]
-    l2_cx_oof, l2_cx = eval_convnext_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=12, bs=6, is_lot2=True)
-    l2_ss_oof, l2_ss = eval_supersimplenet_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=16, bs=16, is_lot2=True)
-    print(f"  [Lot-II Raw 5-Fold in {time.time()-tl:.1f}s] ConvNeXt-Base: AP={l2_cx['ap']} R@30={l2_cx['r30']} Lock={l2_cx['lock_rec']}% (FP={l2_cx['lock_fp']}) | SuperSimpleNet: AP={l2_ss['ap']} R@30={l2_ss['r30']} Lock={l2_ss['lock_rec']}% (FP={l2_ss['lock_fp']})", flush=True)
-    del Q_l2_folds, padded_all; gc.collect()
-
-    # Save standalone external-baseline JSON + per-image OOF predictions immediately
+    # Save public VisA external-baseline JSON + per-image OOF predictions immediately
+    # (enabling full public-data reproduction with --visa-only without private industrial data)
+    visa_only = "--visa-only" in sys.argv
     base_json = os.path.join(VISA_E2E_OUT, "p1_external_supervised_baselines_a5000.json")
     base_npz  = os.path.join(VISA_E2E_OUT, "p1_external_supervised_baselines_oofs.npz")
     ext_out = {
-        "experiment": "P1 External Supervised Baselines (ConvNeXt-Base & SuperSimpleNet-adapted) on Identical Outer-Fold Test Splits (VisA pcb1-4 & Lot-II Raw 5-Fold)",
+        "experiment": "P1 External Supervised Baselines (ConvNeXt-Base & SuperSimpleNet-adapted) on Identical Outer-Fold Test Splits (VisA pcb1-4" + (")" if visa_only else " & Lot-II Raw 5-Fold)"),
         "elapsed_sec": round(time.time() - t0_all, 1),
         "visa_external_supervised": visa_ext,
-        "lot2_raw_external_supervised": {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss},
     }
-    with open(base_json, "w", encoding="utf-8") as fp:
-        json.dump(ext_out, fp, indent=2)
-    npz_dict = {"lot2_y": Ya_f, "lot2_convnext_oof": l2_cx_oof, "lot2_supersimplenet_oof": l2_ss_oof}
+    npz_dict = {}
     for pi, pcb in enumerate(PCBS):
         npz_dict[f"{pcb}_y"] = all_y[pi]
         npz_dict[f"{pcb}_convnext_oof"] = all_cx[pi]
         npz_dict[f"{pcb}_supersimplenet_oof"] = all_ss[pi]
+
+    l2_cx, l2_ss = None, None
+    if not visa_only:
+        # 2. Lot-II Raw-Image Outer-Fold Isolated 5-Fold External Baselines (requires private industrial Lot-II data)
+        from infer_ro_back_v7 import imread_unicode, grad_mag_f32, BoardAligner
+        print("\n[Part A2] Lot-II Raw-Image Outer-Fold Isolated 5-Fold ConvNeXt-Base & SuperSimpleNet-adapted...", flush=True)
+        tl = time.time()
+        kr = np.load(os.path.join(DSP_BASE, "v9_local_kref_224x420.npz"))
+        valid_bnums = kr["valid_bnums"].astype(np.int32)
+        Y_any = kr["Y_any"].astype(np.float32); del kr
+        N_b, R = Y_any.shape
+        F_flat = np.repeat(valid_bnums, R) % 5
+        Ya_f = Y_any.reshape(-1)
+
+        png_map = {}
+        for p in sorted(glob.glob(os.path.join(LOT2_RAW_DIR, "*26B4*BACK*.png"))):
+            m = re.search(r"-(\d+)-BACK", os.path.basename(p))
+            if m: png_map[int(m.group(1))] = p
+        raw_paths = [png_map[int(b)] for b in valid_bnums]
+        wdir = os.path.join(V7_TOOL, "weights")
+        rnz = np.load(os.path.join(wdir, "v7_reference_pack.npz"), allow_pickle=True)
+        sites = {s["refdes"]: s for s in json.loads(str(rnz["sites_json"]))}
+        refs = list(rnz["refs"]); anchor_path = os.path.join(wdir, "anchor_back_q.png")
+        hann = cv2.createHanningWindow((430, 230), cv2.CV_32F)
+        rpd = {k: rnz[k] for k in rnz.files}; del rnz
+
+        PAD180 = 28; H_C, W_C = 230, 430; H_F, W_F = 224, 420
+        padded_all = np.zeros((N_b, R, H_C + 2 * PAD180, W_C + 2 * PAD180, 3), dtype=np.uint8)
+        rot180_all = np.zeros(N_b, dtype=bool)
+        def s1_one(idx):
+            al = BoardAligner(anchor_path, rpd); im = imread_unicode(raw_paths[idx])
+            M, isr, _ = al.register_board(im)
+            pp = np.zeros((R, H_C + 2 * PAD180, W_C + 2 * PAD180, 3), dtype=np.uint8)
+            for ri, ref in enumerate(refs):
+                sb = sites[ref]["box"]
+                Mp = M.copy(); Mp[0, 2] -= (sb[0] - PAD180); Mp[1, 2] -= (sb[1] - PAD180)
+                pp[ri] = cv2.warpAffine(im, Mp, (W_C + 2 * PAD180, H_C + 2 * PAD180), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            return idx, pp, isr
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for idx, pp, isr in ex.map(s1_one, range(N_b)):
+                padded_all[idx] = pp; rot180_all[idx] = isr
+
+        def build_lot2_fold_Q(f_out):
+            tpz = np.load(os.path.join(LOT2_WT_DIR, f"outer_fold{f_out}_preproc_templates.npz"))
+            tpl0, rot180, M_phot = tpz["tpl_grad_0"], tpz["rot_gray_180"], tpz["M_phot"]
+            Q = np.zeros((N_b, R, 3, H_F, W_F), dtype=np.float32)
+            for bi in range(N_b):
+                isr = bool(rot180_all[bi])
+                for s in range(R):
+                    pr = padded_all[bi, s]
+                    if not isr:
+                        g_cur = grad_mag_f32(pr[PAD180:PAD180 + H_C, PAD180:PAD180 + W_C]) * hann
+                        (dx, dy), _ = cv2.phaseCorrelate(tpl0[s], g_cur)
+                        M_sub = np.array([[1.0, 0.0, -PAD180 + float(np.clip(-dx, -10.0, 10.0))],
+                                          [0.0, 1.0, -PAD180 + float(np.clip(-dy, -10.0, 10.0))]], dtype=np.float64)
+                    else:
+                        res = cv2.matchTemplate(cv2.cvtColor(pr, cv2.COLOR_BGR2GRAY), rot180[s], cv2.TM_CCOEFF_NORMED)
+                        _, _, _, (mx, my) = cv2.minMaxLoc(res)
+                        M_sub = np.array([[1.0, 0.0, -float(mx)], [0.0, 1.0, -float(my)]], dtype=np.float64)
+                    f230 = cv2.warpAffine(pr, M_sub, (W_C, H_C), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                    q = f230[3:227, 5:425, ::-1].transpose(2, 0, 1).astype(np.float32) / 255.0
+                    ml = M_phot[s].mean(axis=0); ql = q.mean(axis=0)
+                    vm = (ml > 0.031) & (ml < 0.667) & (ql > 0.031) & (ql < 0.667)
+                    g = float(np.clip(float((ml * vm).sum()) / max(float((ql * vm).sum()), 1e-3), 0.65, 1.55)) if int(vm.sum()) > 200 else 1.0
+                    Q[bi, s] = np.clip(q * g, 0.0, 1.0)
+            return Q.reshape(N_b * R, 3, H_F, W_F)
+
+        Q_l2_folds = [build_lot2_fold_Q(f) for f in range(5)]
+        l2_cx_oof, l2_cx = eval_convnext_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=12, bs=6, is_lot2=True)
+        l2_ss_oof, l2_ss = eval_supersimplenet_5fold(Q_l2_folds, Ya_f, F_flat, fpr_budget=0.0165, epochs=16, bs=16, is_lot2=True)
+        print(f"  [Lot-II Raw 5-Fold in {time.time()-tl:.1f}s] ConvNeXt-Base: AP={l2_cx['ap']} R@30={l2_cx['r30']} Lock={l2_cx['lock_rec']}% (FP={l2_cx['lock_fp']}) | SuperSimpleNet: AP={l2_ss['ap']} R@30={l2_ss['r30']} Lock={l2_ss['lock_rec']}% (FP={l2_ss['lock_fp']})", flush=True)
+        del Q_l2_folds, padded_all; gc.collect()
+        ext_out["lot2_raw_external_supervised"] = {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss}
+        npz_dict["lot2_y"] = Ya_f
+        npz_dict["lot2_convnext_oof"] = l2_cx_oof
+        npz_dict["lot2_supersimplenet_oof"] = l2_ss_oof
+
+    ext_out["elapsed_sec"] = round(time.time() - t0_all, 1)
+    with open(base_json, "w", encoding="utf-8") as fp:
+        json.dump(ext_out, fp, indent=2)
     np.savez_compressed(base_npz, **npz_dict)
     print(f"  Saved external baselines JSON -> {base_json} and OOFs -> {base_npz}", flush=True)
 
@@ -750,12 +768,13 @@ def main():
     visa_ab = run_visa_pcb3_pcb4_radius_and_qds()
 
     out = {
-        "experiment": "P1 External Supervised Baselines (VisA & Lot-II) + VisA pcb3/4 Radius & Q/D/S Ablation",
+        "experiment": "P1 External Supervised Baselines (" + ("VisA-only" if visa_only else "VisA & Lot-II") + ") + VisA pcb3/4 Radius & Q/D/S Ablation",
         "elapsed_sec": round(time.time() - t0_all, 1),
         "visa_external_supervised": visa_ext,
-        "lot2_raw_external_supervised": {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss},
         "visa_pcb3_pcb4_radius_and_qds": visa_ab,
     }
+    if not visa_only:
+        out["lot2_raw_external_supervised"] = {"ConvNeXt_Base": l2_cx, "SuperSimpleNet_Sup": l2_ss}
     with open(OUT_JSON, "w", encoding="utf-8") as fp:
         json.dump(out, fp, indent=2)
     print(f"\n=== ALL P1 VISA BASELINES & ABLATIONS DONE in {out['elapsed_sec']}s -> {OUT_JSON} ===", flush=True)
