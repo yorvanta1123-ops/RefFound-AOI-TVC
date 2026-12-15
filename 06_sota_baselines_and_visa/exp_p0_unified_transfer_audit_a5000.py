@@ -20,7 +20,7 @@ Directly resolves all cross-layout protocol & scoring audits:
        100 disjoint random draws from ~603 unseen non-bank normals per target PCB)
   4. Caches compact target DINOv2-L residual feature packs for downstream Q/D/S ablation.
 """
-import os, sys, gc, json, time
+import os, sys, gc, json, time, argparse
 import numpy as np
 import torch
 from scipy.optimize import minimize
@@ -282,16 +282,27 @@ def eval_cal_size_sensitivity(sc_nrm_pool, sc_anom, n_cal_list=(50, 100, 200, 30
 
 
 def main():
+    parser = argparse.ArgumentParser(description="P0 Unified Cross-Layout & Cross-Domain Transfer Audit")
+    parser.add_argument(
+        "--lot2-only",
+        action="store_true",
+        help="Run standalone Lot-II -> VisA cross-domain transfer (Table 10, Table 11(a) Lot-II columns, Table S8a) "
+             "using only Release v1.0-tvc-submission Lot-II checkpoints and public VisA data, without VisA training caches.",
+    )
+    args = parser.parse_args()
     t0 = time.time()
-    print("=== P0 UNIFIED CROSS-LAYOUT & CROSS-DOMAIN TRANSFER AUDIT (d_t3 + Lot-II Regime A + CIs + Cal Sensitivity) ===", flush=True)
+    mode_tag = "LOT-II -> VISA ONLY (STANDALONE TABLE 10)" if args.lot2_only else "FULL (VISA->VISA + LOT-II->VISA)"
+    print(f"=== P0 UNIFIED CROSS-LAYOUT & CROSS-DOMAIN TRANSFER AUDIT [{mode_tag}] ===", flush=True)
 
     visa_pkgs = {}
-    for pcb in PCBS:
-        visa_pkgs[pcb] = {}
-        for f in range(5):
-            with open(os.path.join(VISA_E2E_OUT, "weights", pcb, f"outer_fold{f}_fusion_pkg.json")) as fp:
-                visa_pkgs[pcb][f] = json.load(fp)["tta_4x"]
-    visa_extra = compute_visa_extra_source_thresholds()
+    visa_extra = {}
+    if not args.lot2_only:
+        for pcb in PCBS:
+            visa_pkgs[pcb] = {}
+            for f in range(5):
+                with open(os.path.join(VISA_E2E_OUT, "weights", pcb, f"outer_fold{f}_fusion_pkg.json")) as fp:
+                    visa_pkgs[pcb][f] = json.load(fp)["tta_4x"]
+        visa_extra = compute_visa_extra_source_thresholds()
 
     lot2_pkgs = {}
     for f in range(5):
@@ -325,29 +336,30 @@ def main():
             respack_save[f"{tgt}_{split_k}_t1"] = tb["d_ev"][split_k]["t1"]
         respack_save[f"{tgt}_y_test"] = y_test
 
-        # Target-supervised 5-fold OOF reference on matched evaluation images (explicitly labeled as OOF reference)
-        oofs_t = np.load(os.path.join(VISA_E2E_OUT, f"visa_e2e_{tgt}_oofs.npz"))
-        regime_C_ref[tgt] = {}
-        for mode in MODES:
-            oof_k = MODE_TO_VISA_OOF.get(mode)
-            if oof_k and oof_k in oofs_t:
-                sc_test_c = oofs_t[oof_k][tb["test_idx"]]
-                sc_cal_c = oofs_t[oof_k][tb["cal_nrm"]]
-                ev_c = uni.eval_scores(y_test, sc_cal_c, sc_test_c)
-                lk1 = f"{oof_k}_lock1"
-                if lk1 in oofs_t:
-                    pred_lk = oofs_t[lk1][tb["test_idx"]] > 0.5
-                    y_b = y_test > 0.5
-                    ev_c["locked_1pct_exact"] = {
-                        "tp": int((pred_lk & y_b).sum()),
-                        "fp": int((pred_lk & (~y_b)).sum()),
-                        "recall": round(100.0 * float((pred_lk & y_b).sum()) / int(y_b.sum()), 2),
-                        "fpr": round(100.0 * float((pred_lk & (~y_b)).sum()) / int((~y_b).sum()), 2),
-                    }
-                regime_C_ref[tgt][mode] = ev_c
+        if not args.lot2_only:
+            # Target-supervised 5-fold OOF reference on matched evaluation images (explicitly labeled as OOF reference)
+            oofs_t = np.load(os.path.join(VISA_E2E_OUT, f"visa_e2e_{tgt}_oofs.npz"))
+            regime_C_ref[tgt] = {}
+            for mode in MODES:
+                oof_k = MODE_TO_VISA_OOF.get(mode)
+                if oof_k and oof_k in oofs_t:
+                    sc_test_c = oofs_t[oof_k][tb["test_idx"]]
+                    sc_cal_c = oofs_t[oof_k][tb["cal_nrm"]]
+                    ev_c = uni.eval_scores(y_test, sc_cal_c, sc_test_c)
+                    lk1 = f"{oof_k}_lock1"
+                    if lk1 in oofs_t:
+                        pred_lk = oofs_t[lk1][tb["test_idx"]] > 0.5
+                        y_b = y_test > 0.5
+                        ev_c["locked_1pct_exact"] = {
+                            "tp": int((pred_lk & y_b).sum()),
+                            "fp": int((pred_lk & (~y_b)).sum()),
+                            "recall": round(100.0 * float((pred_lk & y_b).sum()) / int(y_b.sum()), 2),
+                            "fpr": round(100.0 * float((pred_lk & (~y_b)).sum()) / int((~y_b).sum()), 2),
+                        }
+                    regime_C_ref[tgt][mode] = ev_c
 
         # ---- PART A: VisA -> VisA (3 unseen VisA sources x 5 folds) ----
-        for src in PCBS:
+        for src in ([] if args.lot2_only else PCBS):
             if src == tgt:
                 continue
             pkey = f"{src}_to_{tgt}"
@@ -522,31 +534,33 @@ def main():
         del tb
         torch.cuda.empty_cache(); gc.collect()
 
+    os.makedirs(os.path.dirname(RESPACK_CACHE), exist_ok=True)
     np.savez_compressed(RESPACK_CACHE, **respack_save)
 
     # Aggregate 12-direction VisA->VisA & 4-target Lot-II->VisA summaries
     visa_agg = {}
     lot2_agg = {}
     for m in MODES:
-        vs = [visa_pairs[k][m] for k in visa_pairs]
-        visa_agg[m] = {
-            "mean_ap": round(float(np.mean([x["mean_ap"] for x in vs])), 2),
-            "std_ap_across_folds": round(float(np.mean([x["std_ap"] for x in vs])), 2),
-            "ens_ap": round(float(np.mean([x["ens"]["ap"] for x in vs])), 2),
-            "ens_roc": round(float(np.mean([x["ens"]["roc"] for x in vs])), 2),
-            "A1_rec": round(float(np.mean([x["regime_A1_mean_recall"] for x in vs])), 2),
-            "A1_fpr": round(float(np.mean([x["regime_A1_mean_fpr"] for x in vs])), 2),
-            "A1_ens_rec": round(float(np.mean([x["ens"]["regime_A_1pct"]["recall"] for x in vs])), 2),
-            "A1_ens_fpr": round(float(np.mean([x["ens"]["regime_A_1pct"]["fpr"] for x in vs])), 2),
-            "B1_rec": round(float(np.mean([x["regime_B1_mean_recall"] for x in vs])), 2),
-            "B1_fpr": round(float(np.mean([x["regime_B1_mean_fpr"] for x in vs])), 2),
-            "B1_ens_rec": round(float(np.mean([x["ens"]["regime_B_1pct"]["recall"] for x in vs])), 2),
-            "B1_ens_fpr": round(float(np.mean([x["ens"]["regime_B_1pct"]["fpr"] for x in vs])), 2),
-            "B2_rec": round(float(np.mean([x["regime_B2_mean_recall"] for x in vs])), 2),
-            "B2_fpr": round(float(np.mean([x["regime_B2_mean_fpr"] for x in vs])), 2),
-            "B2_ens_rec": round(float(np.mean([x["ens"]["regime_B_2pct"]["recall"] for x in vs])), 2),
-            "B2_ens_fpr": round(float(np.mean([x["ens"]["regime_B_2pct"]["fpr"] for x in vs])), 2),
-        }
+        if not args.lot2_only:
+            vs = [visa_pairs[k][m] for k in visa_pairs]
+            visa_agg[m] = {
+                "mean_ap": round(float(np.mean([x["mean_ap"] for x in vs])), 2),
+                "std_ap_across_folds": round(float(np.mean([x["std_ap"] for x in vs])), 2),
+                "ens_ap": round(float(np.mean([x["ens"]["ap"] for x in vs])), 2),
+                "ens_roc": round(float(np.mean([x["ens"]["roc"] for x in vs])), 2),
+                "A1_rec": round(float(np.mean([x["regime_A1_mean_recall"] for x in vs])), 2),
+                "A1_fpr": round(float(np.mean([x["regime_A1_mean_fpr"] for x in vs])), 2),
+                "A1_ens_rec": round(float(np.mean([x["ens"]["regime_A_1pct"]["recall"] for x in vs])), 2),
+                "A1_ens_fpr": round(float(np.mean([x["ens"]["regime_A_1pct"]["fpr"] for x in vs])), 2),
+                "B1_rec": round(float(np.mean([x["regime_B1_mean_recall"] for x in vs])), 2),
+                "B1_fpr": round(float(np.mean([x["regime_B1_mean_fpr"] for x in vs])), 2),
+                "B1_ens_rec": round(float(np.mean([x["ens"]["regime_B_1pct"]["recall"] for x in vs])), 2),
+                "B1_ens_fpr": round(float(np.mean([x["ens"]["regime_B_1pct"]["fpr"] for x in vs])), 2),
+                "B2_rec": round(float(np.mean([x["regime_B2_mean_recall"] for x in vs])), 2),
+                "B2_fpr": round(float(np.mean([x["regime_B2_mean_fpr"] for x in vs])), 2),
+                "B2_ens_rec": round(float(np.mean([x["ens"]["regime_B_2pct"]["recall"] for x in vs])), 2),
+                "B2_ens_fpr": round(float(np.mean([x["ens"]["regime_B_2pct"]["fpr"] for x in vs])), 2),
+            }
         ls = [lot2_targets[p][m] for p in PCBS]
         has_a100 = all(x["regime_A_100_mean_recall"] is not None for x in ls)
         lot2_agg[m] = {
@@ -574,13 +588,16 @@ def main():
 
     # Win counts
     win_counts = {
-        "visa_12dir_resd_gt_t3": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["DINOv2L_Scalar_t3"]["ens"]["ap"] for k in visa_pairs)),
-        "visa_12dir_resd_gt_t1": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["DINOv2L_Scalar_t1"]["ens"]["ap"] for k in visa_pairs)),
-        "visa_12dir_resd_gt_lr": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["Lite_Residual"]["ens"]["ap"] for k in visa_pairs)),
         "lot2_4tgt_resd_gt_t3": int(sum(lot2_targets[p]["ResHead_DINOv2L_Only"]["ens"]["ap"] > lot2_targets[p]["DINOv2L_Scalar_t3"]["ens"]["ap"] for p in PCBS)),
         "lot2_4tgt_resd_gt_t1": int(sum(lot2_targets[p]["ResHead_DINOv2L_Only"]["ens"]["ap"] > lot2_targets[p]["DINOv2L_Scalar_t1"]["ens"]["ap"] for p in PCBS)),
         "lot2_4tgt_resd_gt_lr": int(sum(lot2_targets[p]["ResHead_DINOv2L_Only"]["ens"]["ap"] > lot2_targets[p]["Lite_Residual"]["ens"]["ap"] for p in PCBS)),
     }
+    if not args.lot2_only:
+        win_counts.update({
+            "visa_12dir_resd_gt_t3": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["DINOv2L_Scalar_t3"]["ens"]["ap"] for k in visa_pairs)),
+            "visa_12dir_resd_gt_t1": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["DINOv2L_Scalar_t1"]["ens"]["ap"] for k in visa_pairs)),
+            "visa_12dir_resd_gt_lr": int(sum(visa_pairs[k]["ResHead_DINOv2L_Only"]["ens"]["ap"] > visa_pairs[k]["Lite_Residual"]["ens"]["ap"] for k in visa_pairs)),
+        })
 
     # Aggregate calibration sensitivity across 4 targets (Lot-II->VisA)
     cal_sens_macro = {}
@@ -608,15 +625,18 @@ def main():
         "cal_size_sensitivity_macro_lot2": cal_sens_macro,
         "cal_size_sensitivity_detail": cal_sens_store,
     }
-    with open(OUT_JSON, "w", encoding="utf-8") as fp:
+    out_path = os.path.join(VISA_E2E_OUT, "p0_lot2_only_transfer_audit_a5000.json") if args.lot2_only else OUT_JSON
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fp:
         json.dump(out, fp, indent=2)
 
     print("\n" + "=" * 96, flush=True)
-    print(f"=== P0 AUDIT DONE in {out['elapsed_sec']}s -> {OUT_JSON} ===", flush=True)
+    print(f"=== P0 AUDIT DONE in {out['elapsed_sec']}s -> {out_path} ===", flush=True)
     print("WIN COUNTS:", win_counts, flush=True)
-    print("\n--- VisA 12-Dir Summary ---")
-    for m, v in visa_agg.items():
-        print(f"  {m:22s}: AP={v['mean_ap']:5.2f} (ens {v['ens_ap']:5.2f}) | A1%={v['A1_rec']:5.2f}/{v['A1_fpr']:5.2f} | B1%={v['B1_rec']:5.2f} (ens {v['B1_ens_rec']:5.2f})/{v['B1_fpr']:4.2f} | B2%={v['B2_ens_rec']:5.2f}/{v['B2_ens_fpr']:4.2f}")
+    if visa_agg:
+        print("\n--- VisA 12-Dir Summary ---")
+        for m, v in visa_agg.items():
+            print(f"  {m:22s}: AP={v['mean_ap']:5.2f} (ens {v['ens_ap']:5.2f}) | A1%={v['A1_rec']:5.2f}/{v['A1_fpr']:5.2f} | B1%={v['B1_rec']:5.2f} (ens {v['B1_ens_rec']:5.2f})/{v['B1_fpr']:4.2f} | B2%={v['B2_ens_rec']:5.2f}/{v['B2_ens_fpr']:4.2f}")
     print("\n--- Lot-II -> VisA Summary ---")
     for m, v in lot2_agg.items():
         a100_s = f"{v['A100_rec']:5.2f}/{v['A100_fpr']:5.2f}" if v["A100_rec"] is not None else "  N/A/  N/A"
