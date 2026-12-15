@@ -110,7 +110,7 @@ def compute_lot2_all_source_thresholds(lot2_pkgs):
     l2_oof_path = os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz")
     if not os.path.exists(l2_oof_path):
         repo_arch = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "08_results_json", "p0_p1_exact_unification_a5000.json")
-        arch = json.load(open(repo_arch, "r", encoding="utf-8"))["partA_exact_table10_thresholds"]["exact_thresholds"]
+        arch = json.load(open(repo_arch, "r", encoding="utf-8"))["partA_exact_table10_thresholds"]["thresholds_by_fold"]
         out = {f: {} for f in range(5)}
         for f_out in range(5):
             af = arch[str(f_out)]
