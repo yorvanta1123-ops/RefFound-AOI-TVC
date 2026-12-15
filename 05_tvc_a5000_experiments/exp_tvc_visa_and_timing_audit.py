@@ -6,7 +6,7 @@ Runs on an NVIDIA RTX A5000 GPU workstation.
 """
 import os, sys, csv, gc, json, time, platform, subprocess, argparse
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
 
 _parser = argparse.ArgumentParser(description="TVC Unified VisA Audit (and optional Lot-II Fig.1 / Timing Audit)")
 _parser.add_argument("--visa-only", action="store_true", help="Run only the public VisA official 1-class audit (Table 7) with zero proprietary Lot-II inputs.")

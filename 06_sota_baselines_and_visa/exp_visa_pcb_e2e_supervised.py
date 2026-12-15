@@ -25,10 +25,8 @@ different PCB assembly layouts WITHOUT any original factory line calibration or 
 import os, sys, csv, gc, json, time, math, random, argparse, itertools
 from concurrent.futures import ThreadPoolExecutor
 
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["HF_HOME"] = os.environ.get("HF_HOME", r"D:\pcba_b4_inference_20261123\.hf_cache")
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = os.environ.get("TORCH_HOME", r"D:\pcba_b4_inference_20261123\.torch_cache")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
 
 import cv2
 cv2.setNumThreads(0)
@@ -43,8 +41,8 @@ from sklearn.preprocessing import StandardScaler, normalize
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_curve
 import timm
 
-VISA_DIR = os.environ.get("VISA_DIR", r"D:\pcba_b4_inference_20261123\datasets\VisA_pcb")
-OUT_DIR  = os.environ.get("VISA_E2E_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "visa_e2e_outputs"))
+VISA_DIR = os.environ.get("VISA_DIR", "./data/VisA_pcb")
+OUT_DIR  = os.environ.get("VISA_E2E_OUT", "./visa_outputs")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 H_F, W_F = 256, 256

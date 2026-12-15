@@ -30,7 +30,7 @@ from sklearn.preprocessing import StandardScaler, normalize
 from sklearn.linear_model import LogisticRegression
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
 
 VISA_DIR     = os.environ.get("VISA_DIR", "./data/VisA_pcb")
 VISA_E2E_OUT = os.environ.get("VISA_E2E_OUT", "./visa_outputs")

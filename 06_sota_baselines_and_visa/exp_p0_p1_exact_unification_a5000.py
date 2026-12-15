@@ -20,7 +20,7 @@ Part B (Strictly Matched-Architecture Cross-Domain Feature Ablation: S, Q, D, Q+
 """
 import os, sys, gc, re, glob, json, time
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
 from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np

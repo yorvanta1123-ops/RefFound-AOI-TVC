@@ -23,6 +23,7 @@ Directly resolves all cross-layout protocol & scoring audits:
 import os, sys, gc, json, time
 import numpy as np
 import torch
+from scipy.optimize import minimize
 from sklearn.metrics import roc_auc_score, average_precision_score
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -102,15 +103,41 @@ def compute_visa_extra_source_thresholds():
     return out
 
 
+def _fit_nonneg_logreg_exact(X_tr, y_tr, reg_l2=0.5):
+    """Exact inner-fold equal-weight-centered L2 non-negative combiner matching exp_tvc_zero_leak_5x4_e2e.py."""
+    mu = X_tr.mean(axis=0, keepdims=True)
+    sd = np.maximum(X_tr.std(axis=0, keepdims=True), 1e-4)
+    Xn = (X_tr - mu) / sd
+    d = Xn.shape[1]
+    w0 = np.full(d, 1.0 / d)
+
+    def loss_fn(params):
+        w, b = params[:d], params[d]
+        z = Xn @ w + b
+        bce = np.mean(np.logaddexp(0.0, z) - y_tr * z)
+        return float(bce + reg_l2 * np.sum((w - w0) ** 2))
+
+    bounds = [(0.0, 4.0)] * d + [(-10.0, 10.0)]
+    res = minimize(loss_fn, np.concatenate([w0, [-1.5]]), method="L-BFGS-B", bounds=bounds)
+    return res.x[:d], res.x[d], mu, sd
+
+
 def compute_lot2_all_source_thresholds(lot2_pkgs):
-    """Recompute exact Lot-II inner-OOF normal thresholds at BOTH 1.65% FPR (98.35th pct)
-    and budget-matched 1.00% FPR (99.00th pct) for ALL modes including ResHead_DINOv2L_Only.
-    If proprietary Lot-II inner caches are absent (public --visa-only reproduction), falls back
-    to the archived exact inner-OOF thresholds in 08_results_json/p0_p1_exact_unification_a5000.json."""
+    """Compute unified exact Lot-II inner-OOF normal thresholds at BOTH 1.65% FPR (98.35th pct)
+    and budget-matched 1.00% FPR (99.00th pct) for all modes using the EXACT inner-4-fold
+    equal-weight-centered L2 combiner from exp_tvc_zero_leak_5x4_e2e.py (identical to
+    exp_p0_p1_exact_unification_a5000.py). If proprietary Lot-II inner caches are absent
+    (public --visa-only reproduction), loads the archived exact thresholds from
+    08_results_json/p0_p1_exact_unification_a5000.json. Never substitutes 1.65% thresholds
+    into 1.00% fields (marks unavailable modes explicitly as None)."""
+    repo_arch = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "08_results_json", "p0_p1_exact_unification_a5000.json")
+    arch = None
+    if os.path.exists(repo_arch):
+        arch = json.load(open(repo_arch, "r", encoding="utf-8"))["partA_exact_table10_thresholds"]["thresholds_by_fold"]
+
     l2_oof_path = os.path.join(LOT2_ROOT, "tvc_zero_leak_5x4_oofs.npz")
     if not os.path.exists(l2_oof_path):
-        repo_arch = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "08_results_json", "p0_p1_exact_unification_a5000.json")
-        arch = json.load(open(repo_arch, "r", encoding="utf-8"))["partA_exact_table10_thresholds"]["thresholds_by_fold"]
+        assert arch is not None, f"Missing both proprietary Lot-II OOF cache ({l2_oof_path}) and archived thresholds ({repo_arch})"
         out = {f: {} for f in range(5)}
         for f_out in range(5):
             af = arch[str(f_out)]
@@ -129,45 +156,48 @@ def compute_lot2_all_source_thresholds(lot2_pkgs):
                         "n_nrm": int(af[mode]["n_nrm"]),
                     }
                 else:
+                    # Do NOT substitute a 1.65% threshold into a nominal 1.00% field
                     out[f_out][mode] = {
                         "thr_165pct": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
-                        "thr_165pct_recomp": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
-                        "thr_100pct": float(lot2_pkgs[f_out][l2_k]["thr_165"]),
+                        "thr_165pct_recomp": None,
+                        "thr_100pct": None,
                         "n_nrm": 0,
                     }
-        print("  [Public VisA mode] Loaded archived Lot-II source thresholds from 08_results_json/p0_p1_exact_unification_a5000.json", flush=True)
+        print("  [Public VisA mode] Loaded exact unified Lot-II source thresholds from 08_results_json/p0_p1_exact_unification_a5000.json", flush=True)
         return out
+
     oofs_l2 = np.load(l2_oof_path)
     Y_any = oofs_l2["Y_any"].reshape(-1)
     valid_bnums = oofs_l2["valid_bnums"]
     B_flat = np.repeat(valid_bnums, 10)
     F_flat = B_flat % 5  # Exact Lot-II board-grouped 5-fold assignment
+    reg_grid = (0.05, 0.2, 0.5, 1.0, 2.5, 5.0)
 
     out = {f: {} for f in range(5)}
+    max_diff_165 = 0.0
+    max_diff_arch = 0.0
     for f_out in range(5):
-        inner_recs = []
-        inner_y = []
-        for f_in in range(5):
-            if f_in == f_out:
-                continue
+        inner_folds = [k for k in range(5) if k != f_out]
+        recs_in = {}
+        for f_in in inner_folds:
             tag = f"{min(f_out, f_in)}_{max(f_out, f_in)}"
             cp = os.path.join(LOT2_ROOT, "zero_leak_5x4_cache", f"split_excl_{tag}.npz")
             d = np.load(cp)
-            rec = {}
-            for k in ("s128_4x", "s192_4x", "hr22_4x", "fdss_4x", "d_t1", "d_t3", "w_t1", "w_t3", "res_d", "res_w"):
-                rec[k] = d[f"f{f_in}_{k}"]
-            inner_recs.append(rec)
-            inner_y.append(Y_any[F_flat == f_in])
+            recs_in[f_in] = {
+                k: d[f"f{f_in}_{k}"]
+                for k in ("s128_4x", "s192_4x", "hr22_4x", "fdss_4x", "d_t1", "d_t3", "w_t1", "w_t3", "res_d", "res_w")
+            }
 
-        cat_rec = {k: np.concatenate([r[k] for r in inner_recs]) for k in inner_recs[0]}
-        cat_y = np.concatenate(inner_y)
+        cat_y = np.concatenate([Y_any[F_flat == fi] for fi in inner_folds])
+        f_in_arr = np.concatenate([np.full(int((F_flat == fi).sum()), fi, dtype=np.int32) for fi in inner_folds])
         nrm_m = (cat_y < 0.5)
 
-        for key_name, arr in [
-            ("DINOv2L_Scalar_t3", cat_rec["d_t3"][nrm_m]),
-            ("DINOv2L_Scalar_t1", cat_rec["d_t1"][nrm_m]),
-            ("ResHead_DINOv2L_Only", cat_rec["res_d"][nrm_m]),
+        for key_name, fk in [
+            ("DINOv2L_Scalar_t3", "d_t3"),
+            ("DINOv2L_Scalar_t1", "d_t1"),
+            ("ResHead_DINOv2L_Only", "res_d"),
         ]:
+            arr = np.concatenate([recs_in[fi][fk] for fi in inner_folds])[nrm_m]
             out[f_out][key_name] = {
                 "thr_165pct": float(np.quantile(arr, 1.0 - 0.0165)),
                 "thr_100pct": float(np.quantile(arr, 0.99)),
@@ -175,20 +205,34 @@ def compute_lot2_all_source_thresholds(lot2_pkgs):
             }
 
         for mode, l2_k in MODE_TO_LOT2_KEY.items():
-            p = lot2_pkgs[f_out][l2_k]
-            mu = np.array(p["mu"], dtype=np.float64)
-            sd = np.array(p["sd"], dtype=np.float64)
-            w = np.array(p["w"], dtype=np.float64)
-            b = float(p["b"])
-            X_in = (l2mod.make_lot2_features(cat_rec, mode) - mu) / sd
-            sc_in = base.sig(X_in @ w + b)
-            arr = sc_in[nrm_m]
+            X_in = np.concatenate([l2mod.make_lot2_features(recs_in[fi], mode) for fi in inner_folds], axis=0)
+            best_ap, best_in_p = -1.0, None
+            for reg in reg_grid:
+                in_p = np.zeros(len(cat_y), dtype=np.float64)
+                for fi in inner_folds:
+                    m_tr = (f_in_arr != fi)
+                    m_va = (f_in_arr == fi)
+                    w_i, b_i, mu_i, sd_i = _fit_nonneg_logreg_exact(X_in[m_tr], cat_y[m_tr], reg_l2=reg)
+                    in_p[m_va] = base.sig(((X_in[m_va] - mu_i) / sd_i) @ w_i + b_i)
+                ap_v = float(average_precision_score(cat_y, in_p))
+                if ap_v > best_ap:
+                    best_ap, best_in_p = ap_v, in_p
+            t165 = float(np.quantile(best_in_p[nrm_m], 1.0 - 0.0165))
+            t100 = float(np.quantile(best_in_p[nrm_m], 0.99))
+            saved_165 = float(lot2_pkgs[f_out][l2_k]["thr_165"])
+            max_diff_165 = max(max_diff_165, abs(t165 - saved_165))
+            if arch is not None and mode in arch[str(f_out)]:
+                max_diff_arch = max(max_diff_arch, abs(t100 - float(arch[str(f_out)][mode]["exact_thr_100"])))
             out[f_out][mode] = {
-                "thr_165pct": float(p["thr_165"]),  # exact saved Lot-II locked threshold
-                "thr_165pct_recomp": float(np.quantile(arr, 1.0 - 0.0165)),
-                "thr_100pct": float(np.quantile(arr, 0.99)),
-                "n_nrm": int(len(arr)),
+                "thr_165pct": saved_165,
+                "thr_165pct_recomp": t165,
+                "thr_100pct": t100,
+                "n_nrm": int(nrm_m.sum()),
             }
+    assert max_diff_165 < 1e-6, f"Inner-OOF 1.65% threshold parity failed: max_diff={max_diff_165:.3e}"
+    if arch is not None:
+        assert max_diff_arch < 1e-5, f"Archived 1.00% threshold parity failed: max_diff={max_diff_arch:.3e}"
+    print(f"  [Cache mode] Verified exact inner-OOF threshold parity (max_diff_165={max_diff_165:.2e}, max_diff_arch100={max_diff_arch:.2e})", flush=True)
     return out
 
 
@@ -424,7 +468,7 @@ def main():
                 t_165 = lot2_thrs[f_src][mode]["thr_165pct"]
                 t_100 = lot2_thrs[f_src][mode]["thr_100pct"]
                 l2_folds[mode].append(uni.eval_scores(y_test, sc_cal, sc_test, t_165, None))
-                l2_folds_m1[mode].append(uni.eval_threshold(y_test, sc_test, t_100))
+                l2_folds_m1[mode].append(uni.eval_threshold(y_test, sc_test, t_100) if t_100 is not None else None)
                 l2_ens_cal[mode] += sc_cal / 5.0
                 l2_ens_test[mode] += sc_test / 5.0
 
@@ -432,18 +476,22 @@ def main():
         for mode in MODES:
             fms = l2_folds[mode]
             fm1 = l2_folds_m1[mode]
+            has_100 = all(x is not None for x in fm1)
             t_165_ens = float(np.mean([lot2_thrs[f][mode]["thr_165pct"] for f in range(5)]))
-            t_100_ens = float(np.mean([lot2_thrs[f][mode]["thr_100pct"] for f in range(5)]))
             ev_ens = uni.eval_scores(y_test, l2_ens_cal[mode], l2_ens_test[mode], t_165_ens, None)
-            ev_ens["regime_A_matched1pct"] = uni.eval_threshold(y_test, l2_ens_test[mode], t_100_ens)
+            if has_100:
+                t_100_ens = float(np.mean([lot2_thrs[f][mode]["thr_100pct"] for f in range(5)]))
+                ev_ens["regime_A_matched1pct"] = uni.eval_threshold(y_test, l2_ens_test[mode], t_100_ens)
+            else:
+                ev_ens["regime_A_matched1pct"] = {"recall": None, "fpr": None, "status": "Not available"}
             tgt_l2[mode] = {
                 "mean_ap": round(float(np.mean([x["ap"] for x in fms])), 2),
                 "std_ap": round(float(np.std([x["ap"] for x in fms])), 2),
                 "mean_roc": round(float(np.mean([x["roc"] for x in fms])), 2),
                 "regime_A_165_mean_recall": round(float(np.mean([x["regime_A_1pct"]["recall"] for x in fms])), 2),
                 "regime_A_165_mean_fpr": round(float(np.mean([x["regime_A_1pct"]["fpr"] for x in fms])), 2),
-                "regime_A_100_mean_recall": round(float(np.mean([x["recall"] for x in fm1])), 2),
-                "regime_A_100_mean_fpr": round(float(np.mean([x["fpr"] for x in fm1])), 2),
+                "regime_A_100_mean_recall": round(float(np.mean([x["recall"] for x in fm1])), 2) if has_100 else None,
+                "regime_A_100_mean_fpr": round(float(np.mean([x["fpr"] for x in fm1])), 2) if has_100 else None,
                 "regime_B1_mean_recall": round(float(np.mean([x["regime_B_1pct"]["recall"] for x in fms])), 2),
                 "regime_B1_mean_fpr": round(float(np.mean([x["regime_B_1pct"]["fpr"] for x in fms])), 2),
                 "regime_B2_mean_recall": round(float(np.mean([x["regime_B_2pct"]["recall"] for x in fms])), 2),
@@ -500,6 +548,7 @@ def main():
             "B2_ens_fpr": round(float(np.mean([x["ens"]["regime_B_2pct"]["fpr"] for x in vs])), 2),
         }
         ls = [lot2_targets[p][m] for p in PCBS]
+        has_a100 = all(x["regime_A_100_mean_recall"] is not None for x in ls)
         lot2_agg[m] = {
             "mean_ap": round(float(np.mean([x["mean_ap"] for x in ls])), 2),
             "std_ap_across_folds": round(float(np.mean([x["std_ap"] for x in ls])), 2),
@@ -509,10 +558,10 @@ def main():
             "A165_fpr": round(float(np.mean([x["regime_A_165_mean_fpr"] for x in ls])), 2),
             "A165_ens_rec": round(float(np.mean([x["ens"]["regime_A_1pct"]["recall"] for x in ls])), 2),
             "A165_ens_fpr": round(float(np.mean([x["ens"]["regime_A_1pct"]["fpr"] for x in ls])), 2),
-            "A100_rec": round(float(np.mean([x["regime_A_100_mean_recall"] for x in ls])), 2),
-            "A100_fpr": round(float(np.mean([x["regime_A_100_mean_fpr"] for x in ls])), 2),
-            "A100_ens_rec": round(float(np.mean([x["ens"]["regime_A_matched1pct"]["recall"] for x in ls])), 2),
-            "A100_ens_fpr": round(float(np.mean([x["ens"]["regime_A_matched1pct"]["fpr"] for x in ls])), 2),
+            "A100_rec": round(float(np.mean([x["regime_A_100_mean_recall"] for x in ls])), 2) if has_a100 else None,
+            "A100_fpr": round(float(np.mean([x["regime_A_100_mean_fpr"] for x in ls])), 2) if has_a100 else None,
+            "A100_ens_rec": round(float(np.mean([x["ens"]["regime_A_matched1pct"]["recall"] for x in ls])), 2) if has_a100 else None,
+            "A100_ens_fpr": round(float(np.mean([x["ens"]["regime_A_matched1pct"]["fpr"] for x in ls])), 2) if has_a100 else None,
             "B1_rec": round(float(np.mean([x["regime_B1_mean_recall"] for x in ls])), 2),
             "B1_fpr": round(float(np.mean([x["regime_B1_mean_fpr"] for x in ls])), 2),
             "B1_ens_rec": round(float(np.mean([x["ens"]["regime_B_1pct"]["recall"] for x in ls])), 2),
@@ -570,7 +619,8 @@ def main():
         print(f"  {m:22s}: AP={v['mean_ap']:5.2f} (ens {v['ens_ap']:5.2f}) | A1%={v['A1_rec']:5.2f}/{v['A1_fpr']:5.2f} | B1%={v['B1_rec']:5.2f} (ens {v['B1_ens_rec']:5.2f})/{v['B1_fpr']:4.2f} | B2%={v['B2_ens_rec']:5.2f}/{v['B2_ens_fpr']:4.2f}")
     print("\n--- Lot-II -> VisA Summary ---")
     for m, v in lot2_agg.items():
-        print(f"  {m:22s}: AP={v['mean_ap']:5.2f} (ens {v['ens_ap']:5.2f}) | A1.65%={v['A165_rec']:5.2f}/{v['A165_fpr']:5.2f} | A1.00%={v['A100_rec']:5.2f}/{v['A100_fpr']:5.2f} | B1%={v['B1_rec']:5.2f} (ens {v['B1_ens_rec']:5.2f})/{v['B1_fpr']:4.2f}")
+        a100_s = f"{v['A100_rec']:5.2f}/{v['A100_fpr']:5.2f}" if v["A100_rec"] is not None else "  N/A/  N/A"
+        print(f"  {m:22s}: AP={v['mean_ap']:5.2f} (ens {v['ens_ap']:5.2f}) | A1.65%={v['A165_rec']:5.2f}/{v['A165_fpr']:5.2f} | A1.00%={a100_s} | B1%={v['B1_rec']:5.2f} (ens {v['B1_ens_rec']:5.2f})/{v['B1_fpr']:4.2f}")
     print("\n--- Cal Sample-Size Sensitivity (Lot-II ResHead_DINOv2L vs DINOv2-L t3, 100 trials) ---")
     print(json.dumps(cal_sens_macro, indent=2))
 

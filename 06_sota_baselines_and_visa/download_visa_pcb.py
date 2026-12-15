@@ -6,7 +6,7 @@ from hf-mirror.com (mirror of imaadd05/visa-anomaly-detection) for public PCBA g
 import os, csv, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-OUT_DIR = r"D:\pcba_b4_inference_20261123\datasets\VisA_pcb"
+OUT_DIR = os.environ.get("VISA_DIR", "./data/VisA_pcb")
 BASE_URL = "https://hf-mirror.com/datasets/imaadd05/visa-anomaly-detection/resolve/main"
 os.makedirs(OUT_DIR, exist_ok=True)
 

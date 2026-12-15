@@ -22,7 +22,7 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 VISA_DIR     = os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
 VISA_E2E_OUT = os.environ.setdefault("VISA_E2E_OUT", "./visa_outputs")
 LOT2_ROOT    = os.environ.get("LOT2_ROOT", "./lot2_outputs")
-LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", os.path.join(LOT2_ROOT, "zero_leak_5x4_outer_weights"))
+LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", "./lot2_outer_weights")
 V7_TOOL_DIR  = os.environ.get("V7_TOOL_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "01_lot1_and_registration"))
 
 for _p in (os.path.dirname(os.path.abspath(__file__)), V7_TOOL_DIR):

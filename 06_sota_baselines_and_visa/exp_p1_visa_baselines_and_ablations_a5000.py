@@ -26,7 +26,7 @@ DSP_BASE     = os.environ.get("DSP_BASE", "./data/lot2_meta")
 V7_TOOL      = os.environ.get("V7_TOOL_DIR", os.path.join(DSP_BASE, "v7_tool"))
 LOT2_RAW_DIR = os.environ.get("LOT2_RAW_DIR", "./data/lot2_raw_png")
 LOT2_OUT_DIR = os.environ.get("LOT2_OUT_DIR", "./lot2_outputs")
-LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", os.path.join(LOT2_OUT_DIR, "zero_leak_5x4_outer_weights"))
+LOT2_WT_DIR  = os.environ.get("LOT2_WT_DIR", "./lot2_outer_weights")
 
 for p in (VISA_E2E_OUT, V7_TOOL):
     if p and p not in sys.path and os.path.isdir(p):

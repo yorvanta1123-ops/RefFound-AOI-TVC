@@ -7,19 +7,23 @@ Official code, board-grouped 5-fold and outer-isolated 5×4 nested-CV splits, ev
 > Wenwen Lu, Xiaoyong He, Peiyun Li, and Yadong Wei*
 
 ## Environment Variables & Public-Data-Only Execution
-All cross-layout, cross-domain, ablation, and few-shot scripts read configurable paths with relative defaults:
-- `VISA_DIR`: path to public VisA PCB dataset (`pcb1–pcb4`, default `./data/VisA_pcb`)
-- `VISA_E2E_OUT`: output/cache directory for VisA runs (default `./visa_outputs`)
-- `LOT2_ROOT` / `LOT2_WT_DIR`: directory containing Lot-II outer-fold weights extracted from Release `v1.0-tvc-submission` (default `./lot2_outputs` / `./lot2_outer_weights`)
-- `HF_HOME` / `TORCH_HOME`: optional pretrained backbone cache directories (`timm` / HuggingFace Hub)
-- **Public VisA-only reproduction (zero private industrial data required)**: Requires a CUDA GPU and local `timm`/HuggingFace pretrained weights cache (`HF_HOME`/`TORCH_HOME`; scripts set offline HuggingFace mode when cached weights are present—unset `HF_HUB_OFFLINE` for initial download). Public-data-only execution order:
-  1. `exp_tvc_visa_and_timing_audit.py --visa-only` (Table 7 official VisA 1-class audit).
-  2. `exp_visa_pcb_e2e_supervised.py` (Table 8 & Table S7b; generates per-layout `visa_e2e_pcb*_oofs.npz`, outer-fold neural checkpoints, and split caches in `VISA_E2E_OUT`).
-  3. `python -c "import exp_visa_cross_layout_transfer as x; x.export_verified_fusion_packages()"` (exports and verifies the 20 per-fold `outer_fold{0..4}_fusion_pkg.json` packages matched to the newly trained weights; never mix freshly trained weights with historical archived fusion JSONs).
-  4. `exp_p1_visa_baselines_and_ablations_a5000.py --visa-only` (Table 8 external supervised baselines + Table S7a; pass `--baselines-only` for Table 8 only).
-  5. `exp_p0_unified_transfer_audit_a5000.py` (Tables 9, 10 Regime B & AP, 11(a), and S8a using public VisA + Release `v1.0-tvc-submission` Lot-II weights; when proprietary Lot-II inner caches are absent, automatically loads archived exact Lot-II source thresholds from `08_results_json/p0_p1_exact_unification_a5000.json` [`thresholds_by_fold`]). Note on Table 10 Regime A (1.00% $\tau$): the manuscript reports the exact original equal-weight-centered combiner thresholds from `exp_p0_p1_exact_unification_a5000.py` (`10.35 / 9.25 / 14.75%`), superseding the earlier uncentered-combiner P0 audit (`10.65 / 9.90 / 15.55%` in `p0_unified_transfer_audit_a5000.json`); the fallback ensures public runs read the exact unified Table 10 thresholds.
-  6. `exp_p1_final_reviewer_controls_a5000.py --visa-only` (Table 12 fair few-shot + Table S8c common-FPR-cap recall).
-  All scripts run under fixed random seeds without claiming bit-exact reproducibility across distinct GPU hardware.
+All public VisA training, cross-layout, cross-domain, ablation, and few-shot scripts share one unified set of relative defaults (no hardcoded workstation drive paths, online pretrained weight download enabled by default via `HF_HUB_OFFLINE=0`):
+```bash
+export VISA_DIR=./data/VisA_pcb          # Public VisA pcb1-pcb4 dataset
+export VISA_E2E_OUT=./visa_outputs       # Shared output & checkpoint directory
+export LOT2_WT_DIR=./lot2_outer_weights  # Extracted Release v1.0-tvc-submission Lot-II weights
+export LOT2_ROOT=./lot2_outputs          # Optional: proprietary Lot-II cache directory (omit for public-only mode)
+# Optional offline cache override (after initial timm/HuggingFace download):
+# export HF_HOME=/path/to/hf_cache TORCH_HOME=/path/to/torch_cache HF_HUB_OFFLINE=1
+```
+- **Public VisA-only reproduction (zero private industrial data required)**: Requires a CUDA GPU and public VisA PCB imagery (`python 06_sota_baselines_and_visa/download_visa_pcb.py`). Run from the repository root in this exact order:
+  1. `python 05_tvc_a5000_experiments/exp_tvc_visa_and_timing_audit.py --visa-only` (Table 7 official VisA 1-class audit).
+  2. `python 06_sota_baselines_and_visa/exp_visa_pcb_e2e_supervised.py` (Table 8 & Table S7b; writes `visa_e2e_pcb*_oofs.npz`, outer-fold checkpoints, and split caches into `VISA_E2E_OUT`).
+  3. `python -c "import sys; sys.path.insert(0, '06_sota_baselines_and_visa'); import exp_visa_cross_layout_transfer as x; x.export_verified_fusion_packages()"` (exports and verifies the 20 per-fold `outer_fold{0..4}_fusion_pkg.json` packages matched to the newly trained weights; never mix freshly trained weights with historical archived fusion JSONs).
+  4. `python 06_sota_baselines_and_visa/exp_p1_visa_baselines_and_ablations_a5000.py --visa-only` (Table 8 external supervised baselines + Table S7a; pass `--baselines-only` for Table 8 only).
+  5. `python 06_sota_baselines_and_visa/exp_p0_unified_transfer_audit_a5000.py` (Tables 9, 10, 11(a), and S8a using public VisA + Release `v1.0-tvc-submission` Lot-II weights). Both cache-present and cache-absent execution paths now use the exact same inner-4-fold equal-weight-centered L2 combiner thresholds verified to `< 1e-6` parity in `08_results_json/p0_p1_exact_unification_a5000.json` (`thresholds_by_fold`; modes without a 1.00% threshold are explicitly marked `None` / `Not available` instead of falling back to 1.65%). Note: the archived `08_results_json/p0_unified_transfer_audit_a5000.json` preserves the earlier historical run (`10.65 / 9.90 / 15.55%`) for audit traceability; Table 10 reports the exact unified thresholds (`10.35 / 9.25 / 14.75%`) from `p0_p1_exact_unification_a5000.json`.
+  6. `python 06_sota_baselines_and_visa/exp_p1_final_reviewer_controls_a5000.py --visa-only` (Table 12 fair few-shot + Table S8c common-FPR-cap recall).
+- **Reproduction boundary**: The public VisA experiments and frozen-transfer evaluations can be reproduced using the released model weights and public VisA images. Retraining the industrial Lot-II models and the industrial Table 11(b) feature-subset ablations requires access to the restricted Lot-II imagery; corresponding evaluation logs (`08_results_json/`) are provided for independent verification. All scripts run under fixed random seeds without claiming bit-exact reproducibility across distinct GPU hardware.
 
 ## Repository Structure
 
