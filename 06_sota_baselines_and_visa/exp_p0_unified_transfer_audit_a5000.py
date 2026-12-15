@@ -64,7 +64,7 @@ MODE_TO_LOT2_KEY = {
     "Lite_Residual_FDSS": "4x_Lite_Residual_FDSS_Nested",
 }
 MODE_TO_VISA_OOF = {
-    "DINOv2L_Scalar_t3": "4x_DINOv2L_Scalar_Nested",
+    "DINOv2L_Scalar_t3": "4x_DINOv2L_Scalar_Unlabeled",
     "Branch1": "4x_Branch1_Nested",
     "Lite_Scalar": "4x_Lite_Scalar_Nested",
     "Lite_Residual": "4x_Lite_Residual_Nested",
