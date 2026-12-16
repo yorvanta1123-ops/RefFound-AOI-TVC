@@ -441,8 +441,8 @@ def run_partB_matched_arch_qds():
     respacks = np.load(os.path.join(VISA_E2E_OUT, "cache", "visa_p0_respacks.npz"), allow_pickle=True)
     meta = np.load(NPZ_META, allow_pickle=True)
     Y_any = meta["Y_any"].astype(np.float32)
-    # Note: archived Table 11(b) JSON (p0_p1_exact_unification_a5000.json) was run with uniform 1.0x normal weight
-    # due to a key-name fallback ("hard_normal" vs "HARD_NEG"). Fixed here to require "HARD_NEG" explicitly.
+    # Current archived Table 11(b) JSON (p0_p1_exact_unification_a5000.json) was produced by this fixed script
+    # using the explicit "HARD_NEG" key (5.0x hard-negative weight; earlier uniform-weight fallback removed).
     if "HARD_NEG" in meta:
         HN = meta["HARD_NEG"].astype(np.float32)
     elif "hard_normal" in meta:

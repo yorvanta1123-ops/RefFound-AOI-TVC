@@ -161,7 +161,7 @@ def eval_convnext_5fold(Q_folds_list, labels, fold_ids, fpr_budget=0.01, epochs=
         Q_f = Q_folds_list[f]  # (N, 3, H, W) float32 [0,1] isolated for fold f
         tr_idx = np.where(fold_ids != f)[0]
         va_idx = np.where(fold_ids == f)[0]
-        # Internal 15% normal holdout inside tr_idx for strictly leak-free threshold locking
+        # Internal 20% normal holdout (min 50) inside tr_idx for strictly leak-free threshold locking
         tr_nrm = tr_idx[labels[tr_idx] < 0.5]
         tr_pos = tr_idx[labels[tr_idx] > 0.5]
         rng = np.random.default_rng(100 + f)
