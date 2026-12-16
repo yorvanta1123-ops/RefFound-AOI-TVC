@@ -272,11 +272,13 @@ def eval_cal_size_sensitivity(sc_nrm_pool, sc_anom, n_cal_list=(50, 100, 200, 30
             thr = float(np.quantile(cal_sc, 0.99))
             recs.append(100.0 * float((sc_anom >= thr).mean()))
             fprs.append(100.0 * float((tst_nrm_sc >= thr).mean()))
+        exceed_1pct = 100.0 * float(np.mean([f > 1.0 for f in fprs]))
         out[str(nc)] = {
             "rec1_mean": round(float(np.mean(recs)), 2),
             "rec1_std": round(float(np.std(recs)), 2),
             "fpr1_mean": round(float(np.mean(fprs)), 2),
             "fpr1_std": round(float(np.std(fprs)), 2),
+            "exceed_1pct_rate": round(exceed_1pct, 2),
         }
     return out
 
@@ -521,7 +523,7 @@ def main():
                 np.concatenate([l2_ens_cal[m], l2_ens_test[m][y_test < 0.5]]),
                 l2_ens_test[m][y_test > 0.5],
             )
-            for m in ("DINOv2L_Scalar_t3", "ResHead_DINOv2L_Only")
+            for m in ("DINOv2L_Scalar_t3", "ResHead_DINOv2L_Only", "Lite_Residual", "Lite_Residual_FDSS")
         }
         print(
             f"  [Lot-II -> {tgt}] DINO(t3)={tgt_l2['DINOv2L_Scalar_t3']['mean_ap']:5.2f} (B1%={tgt_l2['DINOv2L_Scalar_t3']['regime_B1_mean_recall']:4.1f}%) | "
@@ -601,7 +603,7 @@ def main():
 
     # Aggregate calibration sensitivity across 4 targets (Lot-II->VisA)
     cal_sens_macro = {}
-    for m in ("DINOv2L_Scalar_t3", "ResHead_DINOv2L_Only"):
+    for m in ("DINOv2L_Scalar_t3", "ResHead_DINOv2L_Only", "Lite_Residual", "Lite_Residual_FDSS"):
         cal_sens_macro[m] = {}
         for nc in ("50", "100", "200", "300"):
             cal_sens_macro[m][nc] = {
@@ -609,6 +611,7 @@ def main():
                 "rec1_std": round(float(np.mean([cal_sens_store["lot2_to_visa"][p][m][nc]["rec1_std"] for p in PCBS])), 2),
                 "fpr1_mean": round(float(np.mean([cal_sens_store["lot2_to_visa"][p][m][nc]["fpr1_mean"] for p in PCBS])), 2),
                 "fpr1_std": round(float(np.mean([cal_sens_store["lot2_to_visa"][p][m][nc]["fpr1_std"] for p in PCBS])), 2),
+                "exceed_1pct_rate": round(float(np.mean([cal_sens_store["lot2_to_visa"][p][m][nc]["exceed_1pct_rate"] for p in PCBS])), 2),
             }
 
     out = {

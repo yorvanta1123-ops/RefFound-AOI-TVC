@@ -1,0 +1,131 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+=== P2 FULL-FUSION CALIBRATION SENSITIVITY (LOT-II -> VISA, 100 SPLITS) ===
+  [pcb1] done in 91.0s | parity OK (max diff 0.00 pp) | LR N=200: Rec=78.77+/-8.41%, FPR=1.64+/-1.20%, P(FPR>1%)=58.0%
+  [pcb2] done in 88.8s | parity OK (max diff 0.00 pp) | LR N=200: Rec=53.98+/-12.32%, FPR=1.54+/-1.12%, P(FPR>1%)=54.0%
+  [pcb3] done in 89.2s | parity OK (max diff 0.01 pp) | LR N=200: Rec=39.30+/-4.22%, FPR=1.29+/-0.77%, P(FPR>1%)=55.0%
+  [pcb4] done in 89.4s | parity OK (max diff 0.00 pp) | LR N=200: Rec=88.65+/-2.17%, FPR=1.49+/-1.03%, P(FPR>1%)=58.0%
+
+=== MACRO SUMMARY (4-PCB mean +/- mean within-layout SD, P(FPR>1%) %) ===
+{
+  "DINOv2L_Scalar_t3": {
+    "50": {
+      "rec1_mean": 73.03,
+      "rec1_std": 11.81,
+      "fpr1_mean": 2.54,
+      "fpr1_std": 2.04,
+      "exceed_1pct_rate": 79.0
+    },
+    "100": {
+      "rec1_mean": 70.01,
+      "rec1_std": 10.91,
+      "fpr1_mean": 2.02,
+      "fpr1_std": 1.53,
+      "exceed_1pct_rate": 70.25
+    },
+    "200": {
+      "rec1_mean": 68.28,
+      "rec1_std": 7.45,
+      "fpr1_mean": 1.49,
+      "fpr1_std": 1.04,
+      "exceed_1pct_rate": 57.5
+    },
+    "300": {
+      "rec1_mean": 67.13,
+      "rec1_std": 5.67,
+      "fpr1_mean": 1.4,
+      "fpr1_std": 0.94,
+      "exceed_1pct_rate": 54.5
+    }
+  },
+  "ResHead_DINOv2L_Only": {
+    "50": {
+      "rec1_mean": 72.46,
+      "rec1_std": 13.93,
+      "fpr1_mean": 2.4,
+      "fpr1_std": 2.21,
+      "exceed_1pct_rate": 63.75
+    },
+    "100": {
+      "rec1_mean": 71.31,
+      "rec1_std": 11.94,
+      "fpr1_mean": 1.92,
+      "fpr1_std": 1.45,
+      "exceed_1pct_rate": 67.5
+    },
+    "200": {
+      "rec1_mean": 70.81,
+      "rec1_std": 7.59,
+      "fpr1_mean": 1.49,
+      "fpr1_std": 1.09,
+      "exceed_1pct_rate": 56.25
+    },
+    "300": {
+      "rec1_mean": 70.72,
+      "rec1_std": 5.67,
+      "fpr1_mean": 1.37,
+      "fpr1_std": 0.94,
+      "exceed_1pct_rate": 56.25
+    }
+  },
+  "Lite_Residual": {
+    "50": {
+      "rec1_mean": 67.91,
+      "rec1_std": 16.25,
+      "fpr1_mean": 2.46,
+      "fpr1_std": 2.05,
+      "exceed_1pct_rate": 74.75
+    },
+    "100": {
+      "rec1_mean": 66.69,
+      "rec1_std": 10.6,
+      "fpr1_mean": 1.85,
+      "fpr1_std": 1.4,
+      "exceed_1pct_rate": 65.25
+    },
+    "200": {
+      "rec1_mean": 65.18,
+      "rec1_std": 6.78,
+      "fpr1_mean": 1.49,
+      "fpr1_std": 1.03,
+      "exceed_1pct_rate": 56.25
+    },
+    "300": {
+      "rec1_mean": 64.35,
+      "rec1_std": 5.55,
+      "fpr1_mean": 1.34,
+      "fpr1_std": 0.93,
+      "exceed_1pct_rate": 52.0
+    }
+  },
+  "Lite_Residual_FDSS": {
+    "50": {
+      "rec1_mean": 69.72,
+      "rec1_std": 16.55,
+      "fpr1_mean": 2.51,
+      "fpr1_std": 2.13,
+      "exceed_1pct_rate": 72.0
+    },
+    "100": {
+      "rec1_mean": 68.79,
+      "rec1_std": 10.49,
+      "fpr1_mean": 1.84,
+      "fpr1_std": 1.42,
+      "exceed_1pct_rate": 63.5
+    },
+    "200": {
+      "rec1_mean": 67.94,
+      "rec1_std": 6.87,
+      "fpr1_mean": 1.52,
+      "fpr1_std": 1.07,
+      "exceed_1pct_rate": 56.5
+    },
+    "300": {
+      "rec1_mean": 66.98,
+      "rec1_std": 5.12,
+      "fpr1_mean": 1.35,
+      "fpr1_std": 0.91,
+      "exceed_1pct_rate": 52.25
+    }
+  }
+}
+SAVED /home/gongwl/tvc_exp/visa_v2_exp/p2_cal_sensitivity_full_fusion_a5000.json in 359.0s
