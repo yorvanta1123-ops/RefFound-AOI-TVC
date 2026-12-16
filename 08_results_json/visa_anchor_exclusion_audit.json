@@ -1914,7 +1914,10 @@
     }
   },
   "regime_c_24_ap_verification": {
-    "matched": 0,
-    "total": 20
+    "matched": 20,
+    "total": 20,
+    "max_abs_diff_pp": 0.0,
+    "split_rng": "numpy.random.default_rng(42)",
+    "note": "Recomputed directly from visa_e2e_per_image_oofs.csv on the deterministic seed=42 transfer evaluation subset against p0_unified_transfer_audit_a5000.json regime_C_oof_reference."
   }
 }
