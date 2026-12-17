@@ -1,0 +1,43 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+
+=== PART 1 (P2-B): Rank-Corrected vs. Empirical Linear Calibration ===
+  [P2-B Parity pcb1] Ens AP: d_t3=84.43 | ResHead_D=89.27 | Lite_Res=92.18
+  [P2-B Parity pcb2] Ens AP: d_t3=86.91 | ResHead_D=89.46 | Lite_Res=88.86
+  [P2-B Parity pcb3] Ens AP: d_t3=93.14 | ResHead_D=93.36 | Lite_Res=80.81
+  [P2-B Parity pcb4] Ens AP: d_t3=98.93 | ResHead_D=95.60 | Lite_Res=96.75
+  [P2-B DINOv2L_Scalar_t3] N=200: emp={'k_order_stat': None, 'rec_mean': 68.28, 'rec_sd': 7.45, 'fpr_mean': 1.49, 'fpr_sd': 1.04, 'exceed_1pct_rate': 57.5} | conf={'k_order_stat': 199, 'rec_mean': 60.99, 'rec_sd': 9.29, 'fpr_mean': 0.97, 'fpr_sd': 0.86, 'exceed_1pct_rate': 32.5} | cons={'k_order_stat': 200, 'rec_mean': 49.59, 'rec_sd': 12.18, 'fpr_mean': 0.52, 'fpr_sd': 0.6, 'exceed_1pct_rate': 13.25}
+  [P2-B DINOv2L_Scalar_t3] N=300: emp={'k_order_stat': None, 'rec_mean': 67.13, 'rec_sd': 5.67, 'fpr_mean': 1.4, 'fpr_sd': 0.94, 'exceed_1pct_rate': 54.5} | conf={'k_order_stat': 298, 'rec_mean': 63.62, 'rec_sd': 6.36, 'fpr_mean': 1.08, 'fpr_sd': 0.84, 'exceed_1pct_rate': 41.5} | cons={'k_order_stat': 300, 'rec_mean': 46.38, 'rec_sd': 10.53, 'fpr_mean': 0.39, 'fpr_sd': 0.5, 'exceed_1pct_rate': 8.5}
+  [P2-B ResHead_DINOv2L_Only] N=200: emp={'k_order_stat': None, 'rec_mean': 70.81, 'rec_sd': 7.59, 'fpr_mean': 1.49, 'fpr_sd': 1.09, 'exceed_1pct_rate': 56.25} | conf={'k_order_stat': 199, 'rec_mean': 61.58, 'rec_sd': 13.62, 'fpr_mean': 0.99, 'fpr_sd': 0.87, 'exceed_1pct_rate': 36.75} | cons={'k_order_stat': 200, 'rec_mean': 42.27, 'rec_sd': 18.43, 'fpr_mean': 0.52, 'fpr_sd': 0.62, 'exceed_1pct_rate': 14.0}
+  [P2-B ResHead_DINOv2L_Only] N=300: emp={'k_order_stat': None, 'rec_mean': 70.72, 'rec_sd': 5.67, 'fpr_mean': 1.37, 'fpr_sd': 0.94, 'exceed_1pct_rate': 56.25} | conf={'k_order_stat': 298, 'rec_mean': 65.95, 'rec_sd': 7.39, 'fpr_mean': 1.05, 'fpr_sd': 0.79, 'exceed_1pct_rate': 41.5} | cons={'k_order_stat': 300, 'rec_mean': 35.69, 'rec_sd': 15.46, 'fpr_mean': 0.35, 'fpr_sd': 0.44, 'exceed_1pct_rate': 6.75}
+  [P2-B Lite_Residual] N=200: emp={'k_order_stat': None, 'rec_mean': 65.18, 'rec_sd': 6.78, 'fpr_mean': 1.49, 'fpr_sd': 1.03, 'exceed_1pct_rate': 56.25} | conf={'k_order_stat': 199, 'rec_mean': 58.33, 'rec_sd': 9.88, 'fpr_mean': 1.03, 'fpr_sd': 0.86, 'exceed_1pct_rate': 35.75} | cons={'k_order_stat': 200, 'rec_mean': 40.81, 'rec_sd': 19.87, 'fpr_mean': 0.54, 'fpr_sd': 0.63, 'exceed_1pct_rate': 15.25}
+  [P2-B Lite_Residual] N=300: emp={'k_order_stat': None, 'rec_mean': 64.35, 'rec_sd': 5.55, 'fpr_mean': 1.34, 'fpr_sd': 0.93, 'exceed_1pct_rate': 52.0} | conf={'k_order_stat': 298, 'rec_mean': 59.88, 'rec_sd': 5.9, 'fpr_mean': 1.02, 'fpr_sd': 0.8, 'exceed_1pct_rate': 33.5} | cons={'k_order_stat': 300, 'rec_mean': 32.08, 'rec_sd': 18.86, 'fpr_mean': 0.36, 'fpr_sd': 0.47, 'exceed_1pct_rate': 7.5}
+
+=== PART 2 (P2-A): Capacity-Matched & Zero-Padded Q+S vs Q+D+S Ablation ===
+  [P2-A] Lot-II Stage-1 aligned 179 boards in 20.9s
+  [P2-A Outer Fold 0] finished 5 capacity-matched configs in 56.6s
+  [P2-A Outer Fold 1] finished 5 capacity-matched configs in 56.1s
+  [P2-A Outer Fold 2] finished 5 capacity-matched configs in 56.3s
+  [P2-A Outer Fold 3] finished 5 capacity-matched configs in 56.0s
+  [P2-A Outer Fold 4] finished 5 capacity-matched configs in 56.0s
+  [P2-A QS_base               ] params= 212129 | pcb1-4=[90.19 / 91.56 / 94.42 / 97.93] | Macro Ens=93.53 | B1=72.50(0.93%) | R@1%=76.50
+  [P2-A QS_wide_matched       ] params= 404145 | pcb1-4=[90.00 / 91.54 / 93.90 / 97.65] | Macro Ens=93.27 | B1=71.00(1.11%) | R@1%=75.00
+  [P2-A QS_zeropad_2048       ] params= 408737 | pcb1-4=[90.12 / 91.20 / 94.55 / 97.75] | Macro Ens=93.41 | B1=71.25(0.74%) | R@1%=75.25
+  [P2-A QDS_base              ] params= 408737 | pcb1-4=[89.20 / 89.52 / 93.43 / 95.73] | Macro Ens=91.97 | B1=67.00(0.74%) | R@1%=74.50
+  [P2-A QDS_bottleneck_matched] params= 212042 | pcb1-4=[90.06 / 89.61 / 93.53 / 95.83] | Macro Ens=92.26 | B1=71.50(0.80%) | R@1%=75.50
+
+=== PART 3 (P2-C): Multi-Anchor Stage-1 Geometric Sensitivity on VisA pcb1-pcb4 ===
+  [P2-C pcb1 anc#  0] S1=100.00% S2=0.67px | d_t3 AP=85.64 | L2-RD AP=88.93 B1=70.0(1.75%) cap1=64.0 (143.7s)
+  [P2-C pcb1 anc#100] S1=100.00% S2=0.70px | d_t3 AP=88.23 | L2-RD AP=91.63 B1=65.0(1.00%) cap1=65.0 (65.2s)
+  [P2-C pcb1 anc#250] S1=100.00% S2=0.61px | d_t3 AP=86.05 | L2-RD AP=92.93 B1=70.0(1.25%) cap1=70.0 (65.2s)
+  [P2-C pcb2 anc#  0] S1=100.00% S2=0.18px | d_t3 AP=86.06 | L2-RD AP=89.38 B1=66.0(1.51%) cap1=59.0 (67.7s)
+  [P2-C pcb2 anc#100] S1=100.00% S2=0.18px | d_t3 AP=85.04 | L2-RD AP=86.89 B1=58.0(0.75%) cap1=67.0 (67.6s)
+  [P2-C pcb2 anc#250] S1=100.00% S2=0.18px | d_t3 AP=86.39 | L2-RD AP=89.44 B1=72.0(1.26%) cap1=70.0 (67.3s)
+  [P2-C pcb3 anc#  0] S1=100.00% S2=0.26px | d_t3 AP=94.21 | L2-RD AP=95.34 B1=75.0(0.50%) cap1=83.0 (67.4s)
+  [P2-C pcb3 anc#100] S1=100.00% S2=0.25px | d_t3 AP=94.65 | L2-RD AP=94.93 B1=87.0(1.74%) cap1=81.0 (67.4s)
+  [P2-C pcb3 anc#250] S1=100.00% S2=0.24px | d_t3 AP=94.19 | L2-RD AP=93.75 B1=80.0(0.99%) cap1=82.0 (66.8s)
+  [P2-C pcb4 anc#  0] S1=100.00% S2=0.20px | d_t3 AP=98.07 | L2-RD AP=93.53 B1=59.0(1.24%) cap1=54.0 (67.0s)
+  [P2-C pcb4 anc#100] S1=100.00% S2=0.21px | d_t3 AP=98.39 | L2-RD AP=95.51 B1=76.0(1.00%) cap1=82.0 (67.0s)
+  [P2-C pcb4 anc#250] S1=100.00% S2=0.21px | d_t3 AP=97.67 | L2-RD AP=95.01 B1=86.0(2.24%) cap1=77.0 (67.5s)
+  [P2-C MACRO SUMMARY] {'d_t3_ap_by_anchor_pos': {'0': 90.99, '100': 91.58, '250': 91.08}, 'resd_ap_by_anchor_pos': {'0': 91.79, '100': 92.24, '250': 92.78}, 'max_per_pcb_d_t3_ap_range': 2.59, 'max_per_pcb_resd_ap_range': 4.0}
+
+[ALL P2 CONTROLS DONE in 1596.6s] Saved -> /home/gongwl/tvc_exp/visa_v2_exp/p2_final_controls_a5000.json
