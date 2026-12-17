@@ -826,6 +826,13 @@ def main():
     )
     args = ap.parse_args()
 
+    if args.public_only:
+        out_path = os.path.join(VISA_E2E_OUT, "p2_final_controls_a5000_public.json")
+    elif args.part != "all":
+        out_path = os.path.join(VISA_E2E_OUT, f"p2_final_controls_a5000_{args.part}.json")
+    else:
+        out_path = OUT_JSON
+
     t_all = time.time()
     out = {
         "experiment": "P2 Final Reviewer Controls: Rank-Corrected Calibration + Capacity-Matched Q/S/D + Multi-Anchor VisA Sensitivity",
@@ -837,18 +844,18 @@ def main():
 
     if run_rank:
         out["part1_rank_calibration"] = run_part1_rank_calibration()
-        with open(OUT_JSON, "w", encoding="utf-8") as fp:
+        with open(out_path, "w", encoding="utf-8") as fp:
             json.dump(out, fp, indent=2)
     if run_cap:
         out["part2_capacity_matched_qds"] = run_part2_capacity_matched_qds()
-        with open(OUT_JSON, "w", encoding="utf-8") as fp:
+        with open(out_path, "w", encoding="utf-8") as fp:
             json.dump(out, fp, indent=2)
     if run_anc:
         out["part3_multi_anchor_visa"] = run_part3_multi_anchor_sensitivity()
     out["total_elapsed_sec"] = round(time.time() - t_all, 1)
-    with open(OUT_JSON, "w", encoding="utf-8") as fp:
+    with open(out_path, "w", encoding="utf-8") as fp:
         json.dump(out, fp, indent=2)
-    print(f"\n[P2 CONTROLS ({out['mode']}) DONE in {out['total_elapsed_sec']:.1f}s] Saved -> {OUT_JSON}", flush=True)
+    print(f"\n[P2 CONTROLS ({out['mode']}) DONE in {out['total_elapsed_sec']:.1f}s] Saved -> {out_path}", flush=True)
 
 
 if __name__ == "__main__":
