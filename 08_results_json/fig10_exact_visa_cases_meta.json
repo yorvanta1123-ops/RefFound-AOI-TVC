@@ -1,0 +1,143 @@
+{
+  "description": "Exact per-image scores, thresholds, and locked decisions for all six VisA diagnostic panels in Fig. 10 (in-domain outer-fold B1 and L-Res from visa_e2e_per_image_oofs.csv + visa_frozen_fusion_packages; cross-domain Lot-II->VisA 5-fold ensemble ResHead_DINOv2L under Regime B 1%).",
+  "cases": [
+    {
+      "panel": "(a) pcb1-074 (GT+)",
+      "case_key": "pcb1__opt_miss_recovered",
+      "layout": "pcb1",
+      "image_rel": "pcb1/Data/Images/Anomaly/074.JPG",
+      "ground_truth_anomaly": 1,
+      "in_domain_outer_fold": 4,
+      "Branch1": {
+        "score": 0.116755,
+        "thr_1pct": 0.152878,
+        "decision": "FN"
+      },
+      "Lite_Residual": {
+        "score": 0.285225,
+        "thr_1pct": 0.122835,
+        "decision": "TP"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.833423,
+        "thr_1pct": 0.432656,
+        "decision": "TP"
+      }
+    },
+    {
+      "panel": "(b) pcb2-082 (GT+)",
+      "case_key": "pcb2__opt_miss_recovered",
+      "layout": "pcb2",
+      "image_rel": "pcb2/Data/Images/Anomaly/082.JPG",
+      "ground_truth_anomaly": 1,
+      "in_domain_outer_fold": 3,
+      "Branch1": {
+        "score": 0.034752,
+        "thr_1pct": 0.071392,
+        "decision": "FN"
+      },
+      "Lite_Residual": {
+        "score": 0.099183,
+        "thr_1pct": 0.091265,
+        "decision": "TP"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.494761,
+        "thr_1pct": 0.305419,
+        "decision": "TP"
+      }
+    },
+    {
+      "panel": "(c) pcb3-025 (GT+)",
+      "case_key": "pcb3__opt_miss_recovered",
+      "layout": "pcb3",
+      "image_rel": "pcb3/Data/Images/Anomaly/025.JPG",
+      "ground_truth_anomaly": 1,
+      "in_domain_outer_fold": 2,
+      "Branch1": {
+        "score": 0.121354,
+        "thr_1pct": 0.165713,
+        "decision": "FN"
+      },
+      "Lite_Residual": {
+        "score": 0.660372,
+        "thr_1pct": 0.131887,
+        "decision": "TP"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.296809,
+        "thr_1pct": 0.116094,
+        "decision": "TP"
+      }
+    },
+    {
+      "panel": "(d) pcb4-018 (GT+)",
+      "case_key": "pcb4__opt_miss_recovered",
+      "layout": "pcb4",
+      "image_rel": "pcb4/Data/Images/Anomaly/018.JPG",
+      "ground_truth_anomaly": 1,
+      "in_domain_outer_fold": 4,
+      "Branch1": {
+        "score": 0.02541,
+        "thr_1pct": 0.166923,
+        "decision": "FN"
+      },
+      "Lite_Residual": {
+        "score": 0.158075,
+        "thr_1pct": 0.122553,
+        "decision": "TP"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.947987,
+        "thr_1pct": 0.212351,
+        "decision": "TP"
+      }
+    },
+    {
+      "panel": "(e) pcb2-0987 (GT-)",
+      "case_key": "pcb2__opt_fp_eliminated",
+      "layout": "pcb2",
+      "image_rel": "pcb2/Data/Images/Normal/0987.JPG",
+      "ground_truth_anomaly": 0,
+      "in_domain_outer_fold": 1,
+      "Branch1": {
+        "score": 0.110638,
+        "thr_1pct": 0.078269,
+        "decision": "FP"
+      },
+      "Lite_Residual": {
+        "score": 0.069062,
+        "thr_1pct": 0.086546,
+        "decision": "TN"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.010406,
+        "thr_1pct": 0.305419,
+        "decision": "TN"
+      }
+    },
+    {
+      "panel": "(f) pcb3-056 (GT+)",
+      "case_key": "pcb3__shared_fn",
+      "layout": "pcb3",
+      "image_rel": "pcb3/Data/Images/Anomaly/056.JPG",
+      "ground_truth_anomaly": 1,
+      "in_domain_outer_fold": 1,
+      "Branch1": {
+        "score": 0.047171,
+        "thr_1pct": 0.231633,
+        "decision": "FN"
+      },
+      "Lite_Residual": {
+        "score": 0.048944,
+        "thr_1pct": 0.171677,
+        "decision": "FN"
+      },
+      "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
+        "score": 0.022457,
+        "thr_1pct": 0.116094,
+        "decision": "FN"
+      }
+    }
+  ]
+}

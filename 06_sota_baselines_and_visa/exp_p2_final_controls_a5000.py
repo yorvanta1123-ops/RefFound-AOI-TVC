@@ -8,7 +8,7 @@ P2 Reviewer Controls Suite on RTX A5000 (<1.5 GiB peak VRAM):
   Part 3 (P2-C): Multi-Anchor Stage-1 Geometric Sensitivity Audit on VisA pcb1-pcb4
                  (3 disjoint normal Stage-1 anchors per layout, full Stage-1 ORB+RANSAC + Stage-2 + DINOv2-L + frozen Lot-II ResHead_DINOv2L).
 """
-import os, sys, gc, re, csv, glob, math, json, time
+import os, sys, gc, re, csv, glob, math, json, time, argparse
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("HF_HUB_OFFLINE", "0")
 os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
@@ -812,21 +812,43 @@ def run_part3_multi_anchor_sensitivity():
 
 
 def main():
+    ap = argparse.ArgumentParser(description="P2 Reviewer Controls Suite (public-only or full)")
+    ap.add_argument(
+        "--part",
+        choices=("all", "rank", "capacity", "anchor"),
+        default="all",
+        help="Run a specific control part or all three parts (default: all).",
+    )
+    ap.add_argument(
+        "--public-only",
+        action="store_true",
+        help="Run ONLY the public-data parts (rank calibration + multi-anchor VisA sensitivity), skipping private Lot-II capacity retraining.",
+    )
+    args = ap.parse_args()
+
     t_all = time.time()
     out = {
         "experiment": "P2 Final Reviewer Controls: Rank-Corrected Calibration + Capacity-Matched Q/S/D + Multi-Anchor VisA Sensitivity",
+        "mode": "public-only" if args.public_only else args.part,
     }
-    out["part1_rank_calibration"] = run_part1_rank_calibration()
-    with open(OUT_JSON, "w", encoding="utf-8") as fp:
-        json.dump(out, fp, indent=2)
-    out["part2_capacity_matched_qds"] = run_part2_capacity_matched_qds()
-    with open(OUT_JSON, "w", encoding="utf-8") as fp:
-        json.dump(out, fp, indent=2)
-    out["part3_multi_anchor_visa"] = run_part3_multi_anchor_sensitivity()
+    run_rank = args.public_only or args.part in ("all", "rank")
+    run_cap  = (not args.public_only) and args.part in ("all", "capacity")
+    run_anc  = args.public_only or args.part in ("all", "anchor")
+
+    if run_rank:
+        out["part1_rank_calibration"] = run_part1_rank_calibration()
+        with open(OUT_JSON, "w", encoding="utf-8") as fp:
+            json.dump(out, fp, indent=2)
+    if run_cap:
+        out["part2_capacity_matched_qds"] = run_part2_capacity_matched_qds()
+        with open(OUT_JSON, "w", encoding="utf-8") as fp:
+            json.dump(out, fp, indent=2)
+    if run_anc:
+        out["part3_multi_anchor_visa"] = run_part3_multi_anchor_sensitivity()
     out["total_elapsed_sec"] = round(time.time() - t_all, 1)
     with open(OUT_JSON, "w", encoding="utf-8") as fp:
         json.dump(out, fp, indent=2)
-    print(f"\n[ALL P2 CONTROLS DONE in {out['total_elapsed_sec']:.1f}s] Saved -> {OUT_JSON}", flush=True)
+    print(f"\n[P2 CONTROLS ({out['mode']}) DONE in {out['total_elapsed_sec']:.1f}s] Saved -> {OUT_JSON}", flush=True)
 
 
 if __name__ == "__main__":
