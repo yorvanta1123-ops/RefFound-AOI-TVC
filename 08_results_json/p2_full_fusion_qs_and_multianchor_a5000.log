@@ -1,0 +1,24 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+[Resume] Loaded Part 1 Lot-II Q+S heads & pkgs from cache!
+
+=== PART 4 (P2-2): Multi-Anchor Stage-1 Sensitivity for FULL Multi-Branch Fusion ===
+  [P2-2 pcb1 anc#  0] L-Res(QDS)=91.32(B1=87.0) | L-Res+FDSS=90.65 | L-Res(QS)=91.73 | B1=35.95 (109.5s)
+  [P2-2 pcb1 anc#100] L-Res(QDS)=93.64(B1=81.0) | L-Res+FDSS=92.25 | L-Res(QS)=92.90 | B1=36.01 (104.7s)
+  [P2-2 pcb1 anc#250] L-Res(QDS)=93.25(B1=82.0) | L-Res+FDSS=92.31 | L-Res(QS)=93.15 | B1=33.22 (103.3s)
+  [P2-2 pcb2 anc#  0] L-Res(QDS)=87.88(B1=44.0) | L-Res+FDSS=86.47 | L-Res(QS)=88.78 | B1=54.83 (106.2s)
+  [P2-2 pcb2 anc#100] L-Res(QDS)=88.56(B1=37.0) | L-Res+FDSS=87.46 | L-Res(QS)=88.56 | B1=53.54 (105.3s)
+  [P2-2 pcb2 anc#250] L-Res(QDS)=89.27(B1=59.0) | L-Res+FDSS=88.54 | L-Res(QS)=89.40 | B1=63.42 (105.4s)
+  [P2-2 pcb3 anc#  0] L-Res(QDS)=80.94(B1=43.0) | L-Res+FDSS=84.95 | L-Res(QS)=83.16 | B1=38.86 (106.8s)
+  [P2-2 pcb3 anc#100] L-Res(QDS)=84.00(B1=48.0) | L-Res+FDSS=86.07 | L-Res(QS)=85.68 | B1=40.24 (105.2s)
+  [P2-2 pcb3 anc#250] L-Res(QDS)=80.72(B1=41.0) | L-Res+FDSS=85.14 | L-Res(QS)=83.49 | B1=38.04 (105.3s)
+  [P2-2 pcb4 anc#  0] L-Res(QDS)=96.07(B1=86.0) | L-Res+FDSS=96.76 | L-Res(QS)=96.93 | B1=61.66 (106.9s)
+  [P2-2 pcb4 anc#100] L-Res(QDS)=95.97(B1=87.0) | L-Res+FDSS=96.24 | L-Res(QS)=96.57 | B1=57.61 (105.7s)
+  [P2-2 pcb4 anc#250] L-Res(QDS)=96.87(B1=85.0) | L-Res+FDSS=97.33 | L-Res(QS)=97.66 | B1=61.94 (105.6s)
+  [P2-2 MACRO d_t3                ] by_anchor={'0': 90.99, '100': 91.58, '250': 91.08} | macro_rng=0.59pp | max_pcb_rng=2.59pp
+  [P2-2 MACRO Branch1             ] by_anchor={'0': 47.82, '100': 46.85, '250': 49.16} | macro_rng=2.31pp | max_pcb_rng=9.88pp
+  [P2-2 MACRO ResHead_DINOv2L_QDS ] by_anchor={'0': 91.79, '100': 92.24, '250': 92.78} | macro_rng=0.99pp | max_pcb_rng=4.00pp
+  [P2-2 MACRO Lite_Residual_QDS   ] by_anchor={'0': 89.05, '100': 90.54, '250': 90.03} | macro_rng=1.49pp | max_pcb_rng=3.28pp
+  [P2-2 MACRO Lite_Res_FDSS_QDS   ] by_anchor={'0': 89.71, '100': 90.5, '250': 90.83} | macro_rng=1.12pp | max_pcb_rng=2.07pp
+  [P2-2 MACRO Lite_Residual_QS    ] by_anchor={'0': 90.15, '100': 90.93, '250': 90.93} | macro_rng=0.78pp | max_pcb_rng=2.52pp
+
+[ALL P2 FULL-FUSION Q+S & MULTI-ANCHOR DONE in 1270.1s] -> /home/gongwl/tvc_exp/visa_v2_exp/p2_full_fusion_qs_and_multianchor_a5000.json
