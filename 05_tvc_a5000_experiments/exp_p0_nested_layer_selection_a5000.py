@@ -5,9 +5,11 @@ P0-1 Reviewer Control: Strictly Fold-Internal Nested DINOv2-L Layer Selection on
 
 Evaluates 6 candidate DINOv2-L depth configurations spanning early, mid, mid+deep, and final blocks:
   - b7, b11, b15, b17, b11+17 (primary fixed architecture), b23
-Inside each outer fold f in {0..4}, selects the layer configuration strictly from inner-4-fold OOF
-predictions (zero touch of outer test fold f) under three selection criteria:
-  (1) Unlabeled inner-OOF top-3 interior-cell AP (d_t3, matching Table S3(a) criterion)
+Inside each outer fold f in {0..4}, selects the layer configuration using inner-4-fold OOF
+predictions (without outer-fold test labels or scores, while retaining the pre-fixed Stage-1
+geometric anchor B001-BACK) under three inner-fold AP criteria (using training-fold defect labels):
+  (1) Inner-fold AP of the training-free d_t3 score (top-3 interior-cell pooling excluding a 1-cell
+      border, distinct from Table S3(a)'s top-1% full-grid pooling)
   (2) Supervised inner-OOF standalone ResHead_DINOv2L AP
   (3) Supervised inner-OOF fused Lite-Residual AP
 Compares all three nested-selection protocols against fixed b11+17 and Branch 1 on pooled outer-fold
