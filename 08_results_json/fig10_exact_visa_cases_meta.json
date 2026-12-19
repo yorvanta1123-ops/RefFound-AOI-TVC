@@ -1,5 +1,5 @@
 {
-  "description": "Exact per-image scores, thresholds, and locked decisions for all six VisA diagnostic panels in Fig. 10 (in-domain outer-fold B1 and L-Res from visa_e2e_per_image_oofs.csv + visa_frozen_fusion_packages; cross-domain Lot-II->VisA 5-fold ensemble ResHead_DINOv2L under Regime B 1%).",
+  "description": "Exact per-image scores, nominal 1% FPR thresholds, and decisions for all six VisA diagnostic panels in Main Fig. 8 (formerly Fig. 10): in-domain outer-fold B1 and L-Res from visa_e2e_per_image_oofs.csv + visa_frozen_fusion_packages; cross-domain Lot-II->VisA 5-fold ensemble Frozen Lite-Residual (F-LRes) and standalone ResHead_DINOv2L (ResD) under Regime B nominal 1% normal calibration.",
   "cases": [
     {
       "panel": "(a) pcb1-074 (GT+)",
@@ -21,6 +21,11 @@
       "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
         "score": 0.833423,
         "thr_1pct": 0.432656,
+        "decision": "TP"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.178617,
+        "thr_1pct": 0.117921,
         "decision": "TP"
       }
     },
@@ -45,6 +50,11 @@
         "score": 0.494761,
         "thr_1pct": 0.305419,
         "decision": "TP"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.124186,
+        "thr_1pct": 0.146415,
+        "decision": "FN"
       }
     },
     {
@@ -67,6 +77,11 @@
       "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
         "score": 0.296809,
         "thr_1pct": 0.116094,
+        "decision": "TP"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.365307,
+        "thr_1pct": 0.358447,
         "decision": "TP"
       }
     },
@@ -91,6 +106,11 @@
         "score": 0.947987,
         "thr_1pct": 0.212351,
         "decision": "TP"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.283367,
+        "thr_1pct": 0.083954,
+        "decision": "TP"
       }
     },
     {
@@ -113,6 +133,11 @@
       "Lot2_ResHead_DINOv2L_RegimeB1_Ens": {
         "score": 0.010406,
         "thr_1pct": 0.305419,
+        "decision": "TN"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.050918,
+        "thr_1pct": 0.146415,
         "decision": "TN"
       }
     },
@@ -137,7 +162,46 @@
         "score": 0.022457,
         "thr_1pct": 0.116094,
         "decision": "FN"
+      },
+      "Lot2_Frozen_Lite_Residual_RegimeB1_Ens": {
+        "score": 0.105144,
+        "thr_1pct": 0.358447,
+        "decision": "FN"
       }
     }
-  ]
+  ],
+  "frozen_lres_parity": {
+    "pcb1": {
+      "lr_ap": 92.18,
+      "ref_lr_ap": 92.18,
+      "lr_tp": 72,
+      "lr_fp": 3,
+      "rd_ap": 89.27,
+      "ref_rd_ap": 89.27
+    },
+    "pcb2": {
+      "lr_ap": 88.86,
+      "ref_lr_ap": 88.86,
+      "lr_tp": 47,
+      "lr_fp": 3,
+      "rd_ap": 89.46,
+      "ref_rd_ap": 89.46
+    },
+    "pcb3": {
+      "lr_ap": 80.82,
+      "ref_lr_ap": 80.81,
+      "lr_tp": 36,
+      "lr_fp": 4,
+      "rd_ap": 93.36,
+      "ref_rd_ap": 93.36
+    },
+    "pcb4": {
+      "lr_ap": 96.75,
+      "ref_lr_ap": 96.75,
+      "lr_tp": 87,
+      "lr_fp": 3,
+      "rd_ap": 95.6,
+      "ref_rd_ap": 95.6
+    }
+  }
 }
