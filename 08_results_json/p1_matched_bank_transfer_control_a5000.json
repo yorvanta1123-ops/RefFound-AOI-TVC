@@ -1,0 +1,1299 @@
+{
+  "protocol": "Matched-400-Bank Target-Supervised vs. Frozen-Transfer Controlled Decomposition (VisA pcb1-pcb4)",
+  "elapsed_sec": 453.2,
+  "per_target": {
+    "pcb1": {
+      "RefC_orig_800bank": {
+        "Branch1": {
+          "ap": 99.07,
+          "roc": 99.75,
+          "regime_B_1pct": {
+            "tp": 95,
+            "fp": 4,
+            "recall": 95.0,
+            "fpr": 0.99
+          },
+          "regime_B_2pct": {
+            "tp": 96,
+            "fp": 9,
+            "recall": 96.0,
+            "fpr": 2.23
+          },
+          "locked_1pct_exact": {
+            "tp": 94,
+            "fp": 3,
+            "recall": 94.0,
+            "fpr": 0.74
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 99.04,
+          "roc": 99.76,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 5,
+            "recall": 99.0,
+            "fpr": 1.24
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 9,
+            "recall": 99.0,
+            "fpr": 2.23
+          },
+          "locked_1pct_exact": {
+            "tp": 91,
+            "fp": 4,
+            "recall": 91.0,
+            "fpr": 0.99
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.61,
+          "roc": 99.89,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 11,
+            "recall": 99.0,
+            "fpr": 2.73
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 11,
+            "recall": 99.0,
+            "fpr": 2.73
+          },
+          "locked_1pct_exact": {
+            "tp": 99,
+            "fp": 6,
+            "recall": 99.0,
+            "fpr": 1.49
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.49,
+          "roc": 99.85,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 7,
+            "recall": 99.0,
+            "fpr": 1.74
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 8,
+            "recall": 99.0,
+            "fpr": 1.99
+          },
+          "locked_1pct_exact": {
+            "tp": 98,
+            "fp": 5,
+            "recall": 98.0,
+            "fpr": 1.24
+          }
+        }
+      },
+      "RefC_matched_400bank": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 84.43,
+          "roc": 93.98,
+          "regime_B_1pct": {
+            "tp": 25,
+            "fp": 1,
+            "recall": 25.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 36,
+            "fp": 4,
+            "recall": 36.0,
+            "fpr": 0.99
+          }
+        },
+        "Branch1": {
+          "ap": 98.99,
+          "roc": 99.72,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 4,
+            "recall": 93.0,
+            "fpr": 0.99
+          },
+          "regime_B_2pct": {
+            "tp": 97,
+            "fp": 13,
+            "recall": 97.0,
+            "fpr": 3.23
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 99.04,
+          "roc": 99.75,
+          "regime_B_1pct": {
+            "tp": 96,
+            "fp": 4,
+            "recall": 96.0,
+            "fpr": 0.99
+          },
+          "regime_B_2pct": {
+            "tp": 98,
+            "fp": 11,
+            "recall": 98.0,
+            "fpr": 2.73
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.71,
+          "roc": 99.92,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 12,
+            "recall": 99.0,
+            "fpr": 2.98
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 14,
+            "recall": 99.0,
+            "fpr": 3.47
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.61,
+          "roc": 99.89,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 8,
+            "recall": 99.0,
+            "fpr": 1.99
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 11,
+            "recall": 99.0,
+            "fpr": 2.73
+          }
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 96.4,
+          "roc": 97.77,
+          "regime_B_1pct": {
+            "tp": 92,
+            "fp": 6,
+            "recall": 92.0,
+            "fpr": 1.49
+          },
+          "regime_B_2pct": {
+            "tp": 94,
+            "fp": 11,
+            "recall": 94.0,
+            "fpr": 2.73
+          }
+        }
+      },
+      "bank_shift_boot": {
+        "Branch1": {
+          "delta_ap": -0.08,
+          "ci95": [
+            -0.47,
+            0.29
+          ],
+          "p_val": 0.6612
+        },
+        "Lite_Scalar": {
+          "delta_ap": 0.01,
+          "ci95": [
+            -0.3,
+            0.35
+          ],
+          "p_val": 0.95
+        },
+        "Lite_Residual": {
+          "delta_ap": 0.09,
+          "ci95": [
+            -0.04,
+            0.29
+          ],
+          "p_val": 0.2064
+        },
+        "Lite_Residual_FDSS": {
+          "delta_ap": 0.12,
+          "ci95": [
+            -0.1,
+            0.39
+          ],
+          "p_val": 0.3083
+        }
+      },
+      "v2v_frozen_ens_mean": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 84.43,
+          "regB_1pct_rec": 25.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 61.58,
+          "regB_1pct_rec": 30.33,
+          "regB_1pct_fpr": 2.98
+        },
+        "Lite_Scalar": {
+          "ap": 90.35,
+          "regB_1pct_rec": 56.67,
+          "regB_1pct_fpr": 1.16
+        },
+        "Lite_Residual": {
+          "ap": 94.29,
+          "regB_1pct_rec": 85.33,
+          "regB_1pct_fpr": 2.32
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 93.29,
+          "regB_1pct_rec": 83.67,
+          "regB_1pct_fpr": 2.57
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 92.71,
+          "regB_1pct_rec": 72.67,
+          "regB_1pct_fpr": 1.08
+        }
+      },
+      "l2v_frozen_ens": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 84.43,
+          "regB_1pct_rec": 25.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 40.89,
+          "regB_1pct_rec": 6.0,
+          "regB_1pct_fpr": 0.74
+        },
+        "Lite_Scalar": {
+          "ap": 86.69,
+          "regB_1pct_rec": 19.0,
+          "regB_1pct_fpr": 0.5
+        },
+        "Lite_Residual": {
+          "ap": 92.18,
+          "regB_1pct_rec": 72.0,
+          "regB_1pct_fpr": 0.74
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 91.7,
+          "regB_1pct_rec": 68.0,
+          "regB_1pct_fpr": 0.74
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 89.27,
+          "regB_1pct_rec": 55.0,
+          "regB_1pct_fpr": 0.74
+        }
+      },
+      "RefC_strict_400bank_trained_ResD": {
+        "ap": 96.02,
+        "roc": 97.46,
+        "regime_B_1pct": {
+          "tp": 88,
+          "fp": 4,
+          "recall": 88.0,
+          "fpr": 0.99
+        },
+        "regime_B_2pct": {
+          "tp": 90,
+          "fp": 12,
+          "recall": 90.0,
+          "fpr": 2.98
+        }
+      }
+    },
+    "pcb2": {
+      "RefC_orig_800bank": {
+        "Branch1": {
+          "ap": 98.17,
+          "roc": 99.2,
+          "regime_B_1pct": {
+            "tp": 94,
+            "fp": 9,
+            "recall": 94.0,
+            "fpr": 2.25
+          },
+          "regime_B_2pct": {
+            "tp": 94,
+            "fp": 9,
+            "recall": 94.0,
+            "fpr": 2.25
+          },
+          "locked_1pct_exact": {
+            "tp": 94,
+            "fp": 6,
+            "recall": 94.0,
+            "fpr": 1.5
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 98.19,
+          "roc": 99.26,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 2,
+            "recall": 93.0,
+            "fpr": 0.5
+          },
+          "regime_B_2pct": {
+            "tp": 93,
+            "fp": 3,
+            "recall": 93.0,
+            "fpr": 0.75
+          },
+          "locked_1pct_exact": {
+            "tp": 93,
+            "fp": 1,
+            "recall": 93.0,
+            "fpr": 0.25
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.11,
+          "roc": 99.55,
+          "regime_B_1pct": {
+            "tp": 97,
+            "fp": 3,
+            "recall": 97.0,
+            "fpr": 0.75
+          },
+          "regime_B_2pct": {
+            "tp": 97,
+            "fp": 6,
+            "recall": 97.0,
+            "fpr": 1.5
+          },
+          "locked_1pct_exact": {
+            "tp": 97,
+            "fp": 3,
+            "recall": 97.0,
+            "fpr": 0.75
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.36,
+          "roc": 99.75,
+          "regime_B_1pct": {
+            "tp": 98,
+            "fp": 4,
+            "recall": 98.0,
+            "fpr": 1.0
+          },
+          "regime_B_2pct": {
+            "tp": 98,
+            "fp": 8,
+            "recall": 98.0,
+            "fpr": 2.0
+          },
+          "locked_1pct_exact": {
+            "tp": 98,
+            "fp": 3,
+            "recall": 98.0,
+            "fpr": 0.75
+          }
+        }
+      },
+      "RefC_matched_400bank": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 86.91,
+          "roc": 94.15,
+          "regime_B_1pct": {
+            "tp": 40,
+            "fp": 1,
+            "recall": 40.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 56,
+            "fp": 1,
+            "recall": 56.0,
+            "fpr": 0.25
+          }
+        },
+        "Branch1": {
+          "ap": 98.03,
+          "roc": 99.14,
+          "regime_B_1pct": {
+            "tp": 94,
+            "fp": 8,
+            "recall": 94.0,
+            "fpr": 2.0
+          },
+          "regime_B_2pct": {
+            "tp": 94,
+            "fp": 9,
+            "recall": 94.0,
+            "fpr": 2.25
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 97.63,
+          "roc": 98.89,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 1,
+            "recall": 93.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 93,
+            "fp": 2,
+            "recall": 93.0,
+            "fpr": 0.5
+          }
+        },
+        "Lite_Residual": {
+          "ap": 98.98,
+          "roc": 99.44,
+          "regime_B_1pct": {
+            "tp": 95,
+            "fp": 2,
+            "recall": 95.0,
+            "fpr": 0.5
+          },
+          "regime_B_2pct": {
+            "tp": 97,
+            "fp": 6,
+            "recall": 97.0,
+            "fpr": 1.5
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.26,
+          "roc": 99.66,
+          "regime_B_1pct": {
+            "tp": 96,
+            "fp": 3,
+            "recall": 96.0,
+            "fpr": 0.75
+          },
+          "regime_B_2pct": {
+            "tp": 98,
+            "fp": 8,
+            "recall": 98.0,
+            "fpr": 2.0
+          }
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 96.46,
+          "roc": 97.83,
+          "regime_B_1pct": {
+            "tp": 89,
+            "fp": 2,
+            "recall": 89.0,
+            "fpr": 0.5
+          },
+          "regime_B_2pct": {
+            "tp": 90,
+            "fp": 2,
+            "recall": 90.0,
+            "fpr": 0.5
+          }
+        }
+      },
+      "bank_shift_boot": {
+        "Branch1": {
+          "delta_ap": -0.15,
+          "ci95": [
+            -0.42,
+            0.03
+          ],
+          "p_val": 0.1564
+        },
+        "Lite_Scalar": {
+          "delta_ap": -0.55,
+          "ci95": [
+            -1.19,
+            -0.09
+          ],
+          "p_val": 0.0025
+        },
+        "Lite_Residual": {
+          "delta_ap": -0.13,
+          "ci95": [
+            -0.38,
+            0.01
+          ],
+          "p_val": 0.0945
+        },
+        "Lite_Residual_FDSS": {
+          "delta_ap": -0.1,
+          "ci95": [
+            -0.36,
+            0.05
+          ],
+          "p_val": 0.4153
+        }
+      },
+      "v2v_frozen_ens_mean": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 86.91,
+          "regB_1pct_rec": 40.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 54.07,
+          "regB_1pct_rec": 10.0,
+          "regB_1pct_fpr": 1.08
+        },
+        "Lite_Scalar": {
+          "ap": 88.81,
+          "regB_1pct_rec": 34.67,
+          "regB_1pct_fpr": 0.25
+        },
+        "Lite_Residual": {
+          "ap": 91.59,
+          "regB_1pct_rec": 68.33,
+          "regB_1pct_fpr": 0.67
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 90.59,
+          "regB_1pct_rec": 66.67,
+          "regB_1pct_fpr": 0.75
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 92.86,
+          "regB_1pct_rec": 72.0,
+          "regB_1pct_fpr": 0.67
+        }
+      },
+      "l2v_frozen_ens": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 86.91,
+          "regB_1pct_rec": 40.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 56.55,
+          "regB_1pct_rec": 20.0,
+          "regB_1pct_fpr": 1.0
+        },
+        "Lite_Scalar": {
+          "ap": 87.49,
+          "regB_1pct_rec": 33.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Lite_Residual": {
+          "ap": 88.86,
+          "regB_1pct_rec": 47.0,
+          "regB_1pct_fpr": 0.75
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 87.74,
+          "regB_1pct_rec": 46.0,
+          "regB_1pct_fpr": 0.5
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 89.46,
+          "regB_1pct_rec": 68.0,
+          "regB_1pct_fpr": 0.75
+        }
+      },
+      "RefC_strict_400bank_trained_ResD": {
+        "ap": 95.33,
+        "roc": 96.89,
+        "regime_B_1pct": {
+          "tp": 86,
+          "fp": 4,
+          "recall": 86.0,
+          "fpr": 1.0
+        },
+        "regime_B_2pct": {
+          "tp": 87,
+          "fp": 5,
+          "recall": 87.0,
+          "fpr": 1.25
+        }
+      }
+    },
+    "pcb3": {
+      "RefC_orig_800bank": {
+        "Branch1": {
+          "ap": 98.66,
+          "roc": 99.63,
+          "regime_B_1pct": {
+            "tp": 82,
+            "fp": 0,
+            "recall": 82.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 82,
+            "fp": 0,
+            "recall": 82.0,
+            "fpr": 0.0
+          },
+          "locked_1pct_exact": {
+            "tp": 87,
+            "fp": 2,
+            "recall": 87.0,
+            "fpr": 0.49
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 98.55,
+          "roc": 99.54,
+          "regime_B_1pct": {
+            "tp": 88,
+            "fp": 2,
+            "recall": 88.0,
+            "fpr": 0.49
+          },
+          "regime_B_2pct": {
+            "tp": 90,
+            "fp": 4,
+            "recall": 90.0,
+            "fpr": 0.99
+          },
+          "locked_1pct_exact": {
+            "tp": 89,
+            "fp": 4,
+            "recall": 89.0,
+            "fpr": 0.99
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.51,
+          "roc": 99.86,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 0,
+            "recall": 93.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 93,
+            "fp": 1,
+            "recall": 93.0,
+            "fpr": 0.25
+          },
+          "locked_1pct_exact": {
+            "tp": 96,
+            "fp": 0,
+            "recall": 96.0,
+            "fpr": 0.0
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.92,
+          "roc": 99.98,
+          "regime_B_1pct": {
+            "tp": 95,
+            "fp": 0,
+            "recall": 95.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 97,
+            "fp": 1,
+            "recall": 97.0,
+            "fpr": 0.25
+          },
+          "locked_1pct_exact": {
+            "tp": 95,
+            "fp": 0,
+            "recall": 95.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "RefC_matched_400bank": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 93.14,
+          "roc": 96.43,
+          "regime_B_1pct": {
+            "tp": 75,
+            "fp": 1,
+            "recall": 75.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 81,
+            "fp": 7,
+            "recall": 81.0,
+            "fpr": 1.73
+          }
+        },
+        "Branch1": {
+          "ap": 98.33,
+          "roc": 99.5,
+          "regime_B_1pct": {
+            "tp": 81,
+            "fp": 1,
+            "recall": 81.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 86,
+            "fp": 2,
+            "recall": 86.0,
+            "fpr": 0.49
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 98.27,
+          "roc": 99.42,
+          "regime_B_1pct": {
+            "tp": 84,
+            "fp": 0,
+            "recall": 84.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 89,
+            "fp": 2,
+            "recall": 89.0,
+            "fpr": 0.49
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.55,
+          "roc": 99.88,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 1,
+            "recall": 93.0,
+            "fpr": 0.25
+          },
+          "regime_B_2pct": {
+            "tp": 95,
+            "fp": 3,
+            "recall": 95.0,
+            "fpr": 0.74
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.96,
+          "roc": 99.99,
+          "regime_B_1pct": {
+            "tp": 97,
+            "fp": 0,
+            "recall": 97.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 2,
+            "recall": 99.0,
+            "fpr": 0.49
+          }
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 98.26,
+          "roc": 99.12,
+          "regime_B_1pct": {
+            "tp": 93,
+            "fp": 0,
+            "recall": 93.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 94,
+            "fp": 1,
+            "recall": 94.0,
+            "fpr": 0.25
+          }
+        }
+      },
+      "bank_shift_boot": {
+        "Branch1": {
+          "delta_ap": -0.33,
+          "ci95": [
+            -0.93,
+            0.14
+          ],
+          "p_val": 0.2334
+        },
+        "Lite_Scalar": {
+          "delta_ap": -0.28,
+          "ci95": [
+            -0.63,
+            -0.01
+          ],
+          "p_val": 0.0395
+        },
+        "Lite_Residual": {
+          "delta_ap": 0.04,
+          "ci95": [
+            -0.14,
+            0.27
+          ],
+          "p_val": 0.7311
+        },
+        "Lite_Residual_FDSS": {
+          "delta_ap": 0.04,
+          "ci95": [
+            -0.0,
+            0.15
+          ],
+          "p_val": 0.2904
+        }
+      },
+      "v2v_frozen_ens_mean": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 93.14,
+          "regB_1pct_rec": 75.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 51.07,
+          "regB_1pct_rec": 10.0,
+          "regB_1pct_fpr": 0.57
+        },
+        "Lite_Scalar": {
+          "ap": 82.39,
+          "regB_1pct_rec": 40.67,
+          "regB_1pct_fpr": 0.49
+        },
+        "Lite_Residual": {
+          "ap": 84.38,
+          "regB_1pct_rec": 49.67,
+          "regB_1pct_fpr": 1.07
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 82.5,
+          "regB_1pct_rec": 48.67,
+          "regB_1pct_fpr": 0.99
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 94.77,
+          "regB_1pct_rec": 79.67,
+          "regB_1pct_fpr": 1.64
+        }
+      },
+      "l2v_frozen_ens": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 93.14,
+          "regB_1pct_rec": 75.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Branch1": {
+          "ap": 40.13,
+          "regB_1pct_rec": 4.0,
+          "regB_1pct_fpr": 1.23
+        },
+        "Lite_Scalar": {
+          "ap": 80.62,
+          "regB_1pct_rec": 29.0,
+          "regB_1pct_fpr": 0.25
+        },
+        "Lite_Residual": {
+          "ap": 80.81,
+          "regB_1pct_rec": 36.0,
+          "regB_1pct_fpr": 0.99
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 85.05,
+          "regB_1pct_rec": 49.0,
+          "regB_1pct_fpr": 1.23
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 93.36,
+          "regB_1pct_rec": 77.0,
+          "regB_1pct_fpr": 0.74
+        }
+      },
+      "RefC_strict_400bank_trained_ResD": {
+        "ap": 98.34,
+        "roc": 99.1,
+        "regime_B_1pct": {
+          "tp": 89,
+          "fp": 0,
+          "recall": 89.0,
+          "fpr": 0.0
+        },
+        "regime_B_2pct": {
+          "tp": 94,
+          "fp": 2,
+          "recall": 94.0,
+          "fpr": 0.49
+        }
+      }
+    },
+    "pcb4": {
+      "RefC_orig_800bank": {
+        "Branch1": {
+          "ap": 99.26,
+          "roc": 99.69,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 6,
+            "recall": 99.0,
+            "fpr": 1.49
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 12,
+            "recall": 99.0,
+            "fpr": 2.97
+          },
+          "locked_1pct_exact": {
+            "tp": 97,
+            "fp": 6,
+            "recall": 97.0,
+            "fpr": 1.49
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 99.99,
+          "roc": 100.0,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 2,
+            "recall": 100.0,
+            "fpr": 0.5
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 14,
+            "recall": 100.0,
+            "fpr": 3.47
+          },
+          "locked_1pct_exact": {
+            "tp": 100,
+            "fp": 1,
+            "recall": 100.0,
+            "fpr": 0.25
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.96,
+          "roc": 99.99,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 8,
+            "recall": 100.0,
+            "fpr": 1.98
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 10,
+            "recall": 100.0,
+            "fpr": 2.48
+          },
+          "locked_1pct_exact": {
+            "tp": 100,
+            "fp": 4,
+            "recall": 100.0,
+            "fpr": 0.99
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.92,
+          "roc": 99.98,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 8,
+            "recall": 100.0,
+            "fpr": 1.98
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 10,
+            "recall": 100.0,
+            "fpr": 2.48
+          },
+          "locked_1pct_exact": {
+            "tp": 99,
+            "fp": 6,
+            "recall": 99.0,
+            "fpr": 1.49
+          }
+        }
+      },
+      "RefC_matched_400bank": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 98.93,
+          "roc": 99.64,
+          "regime_B_1pct": {
+            "tp": 96,
+            "fp": 4,
+            "recall": 96.0,
+            "fpr": 0.99
+          },
+          "regime_B_2pct": {
+            "tp": 96,
+            "fp": 6,
+            "recall": 96.0,
+            "fpr": 1.49
+          }
+        },
+        "Branch1": {
+          "ap": 99.36,
+          "roc": 99.71,
+          "regime_B_1pct": {
+            "tp": 99,
+            "fp": 6,
+            "recall": 99.0,
+            "fpr": 1.49
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 9,
+            "recall": 99.0,
+            "fpr": 2.23
+          }
+        },
+        "Lite_Scalar": {
+          "ap": 100.0,
+          "roc": 100.0,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 0,
+            "recall": 100.0,
+            "fpr": 0.0
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 10,
+            "recall": 100.0,
+            "fpr": 2.48
+          }
+        },
+        "Lite_Residual": {
+          "ap": 99.96,
+          "roc": 99.99,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 7,
+            "recall": 100.0,
+            "fpr": 1.73
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 9,
+            "recall": 100.0,
+            "fpr": 2.23
+          }
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 99.95,
+          "roc": 99.99,
+          "regime_B_1pct": {
+            "tp": 100,
+            "fp": 9,
+            "recall": 100.0,
+            "fpr": 2.23
+          },
+          "regime_B_2pct": {
+            "tp": 100,
+            "fp": 9,
+            "recall": 100.0,
+            "fpr": 2.23
+          }
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 99.45,
+          "roc": 99.85,
+          "regime_B_1pct": {
+            "tp": 95,
+            "fp": 2,
+            "recall": 95.0,
+            "fpr": 0.5
+          },
+          "regime_B_2pct": {
+            "tp": 99,
+            "fp": 8,
+            "recall": 99.0,
+            "fpr": 1.98
+          }
+        }
+      },
+      "bank_shift_boot": {
+        "Branch1": {
+          "delta_ap": 0.11,
+          "ci95": [
+            -0.03,
+            0.37
+          ],
+          "p_val": 0.1914
+        },
+        "Lite_Scalar": {
+          "delta_ap": 0.01,
+          "ci95": [
+            -0.0,
+            0.06
+          ],
+          "p_val": 1.0
+        },
+        "Lite_Residual": {
+          "delta_ap": 0.0,
+          "ci95": [
+            -0.05,
+            0.05
+          ],
+          "p_val": 1.0
+        },
+        "Lite_Residual_FDSS": {
+          "delta_ap": 0.03,
+          "ci95": [
+            -0.0,
+            0.1
+          ],
+          "p_val": 0.4143
+        }
+      },
+      "v2v_frozen_ens_mean": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 98.93,
+          "regB_1pct_rec": 96.0,
+          "regB_1pct_fpr": 0.99
+        },
+        "Branch1": {
+          "ap": 72.52,
+          "regB_1pct_rec": 35.0,
+          "regB_1pct_fpr": 2.64
+        },
+        "Lite_Scalar": {
+          "ap": 98.94,
+          "regB_1pct_rec": 91.67,
+          "regB_1pct_fpr": 0.99
+        },
+        "Lite_Residual": {
+          "ap": 97.05,
+          "regB_1pct_rec": 86.0,
+          "regB_1pct_fpr": 1.57
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 96.15,
+          "regB_1pct_rec": 82.67,
+          "regB_1pct_fpr": 1.4
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 95.01,
+          "regB_1pct_rec": 64.0,
+          "regB_1pct_fpr": 1.41
+        }
+      },
+      "l2v_frozen_ens": {
+        "DINOv2L_Scalar_t3": {
+          "ap": 98.93,
+          "regB_1pct_rec": 96.0,
+          "regB_1pct_fpr": 0.99
+        },
+        "Branch1": {
+          "ap": 60.2,
+          "regB_1pct_rec": 35.0,
+          "regB_1pct_fpr": 1.73
+        },
+        "Lite_Scalar": {
+          "ap": 98.55,
+          "regB_1pct_rec": 96.0,
+          "regB_1pct_fpr": 1.49
+        },
+        "Lite_Residual": {
+          "ap": 96.75,
+          "regB_1pct_rec": 87.0,
+          "regB_1pct_fpr": 0.74
+        },
+        "Lite_Residual_FDSS": {
+          "ap": 97.38,
+          "regB_1pct_rec": 90.0,
+          "regB_1pct_fpr": 0.74
+        },
+        "ResHead_DINOv2L_Only": {
+          "ap": 95.6,
+          "regB_1pct_rec": 67.0,
+          "regB_1pct_fpr": 0.74
+        }
+      },
+      "RefC_strict_400bank_trained_ResD": {
+        "ap": 99.41,
+        "roc": 99.82,
+        "regime_B_1pct": {
+          "tp": 96,
+          "fp": 2,
+          "recall": 96.0,
+          "fpr": 0.5
+        },
+        "regime_B_2pct": {
+          "tp": 99,
+          "fp": 13,
+          "recall": 99.0,
+          "fpr": 3.22
+        }
+      }
+    }
+  },
+  "macro_4pcb": {
+    "DINOv2L_Scalar_t3": {
+      "RefC_matched_400bank_ap": 90.85,
+      "RefC_matched_400bank_rec1": 59.0,
+      "RefC_matched_400bank_fpr1": 0.43,
+      "v2v_frozen_ens_ap": 90.85,
+      "l2v_frozen_ens_ap": 90.85,
+      "pure_weight_gap_v2v_pp": 0.0,
+      "pure_weight_gap_l2v_pp": 0.0
+    },
+    "Branch1": {
+      "RefC_matched_400bank_ap": 98.68,
+      "RefC_matched_400bank_rec1": 91.75,
+      "RefC_matched_400bank_fpr1": 1.18,
+      "v2v_frozen_ens_ap": 59.81,
+      "l2v_frozen_ens_ap": 49.44,
+      "pure_weight_gap_v2v_pp": -38.87,
+      "pure_weight_gap_l2v_pp": -49.23,
+      "RefC_orig_800bank_ap": 98.79,
+      "bank_shift_pp": -0.11,
+      "total_gap_v2v_pp": -38.98,
+      "total_gap_l2v_pp": -49.35
+    },
+    "Lite_Scalar": {
+      "RefC_matched_400bank_ap": 98.73,
+      "RefC_matched_400bank_rec1": 93.25,
+      "RefC_matched_400bank_fpr1": 0.31,
+      "v2v_frozen_ens_ap": 90.12,
+      "l2v_frozen_ens_ap": 88.34,
+      "pure_weight_gap_v2v_pp": -8.61,
+      "pure_weight_gap_l2v_pp": -10.4,
+      "RefC_orig_800bank_ap": 98.94,
+      "bank_shift_pp": -0.21,
+      "total_gap_v2v_pp": -8.82,
+      "total_gap_l2v_pp": -10.61
+    },
+    "Lite_Residual": {
+      "RefC_matched_400bank_ap": 99.55,
+      "RefC_matched_400bank_rec1": 96.75,
+      "RefC_matched_400bank_fpr1": 1.36,
+      "v2v_frozen_ens_ap": 91.83,
+      "l2v_frozen_ens_ap": 89.65,
+      "pure_weight_gap_v2v_pp": -7.72,
+      "pure_weight_gap_l2v_pp": -9.9,
+      "RefC_orig_800bank_ap": 99.55,
+      "bank_shift_pp": 0.0,
+      "total_gap_v2v_pp": -7.72,
+      "total_gap_l2v_pp": -9.9
+    },
+    "Lite_Residual_FDSS": {
+      "RefC_matched_400bank_ap": 99.69,
+      "RefC_matched_400bank_rec1": 98.0,
+      "RefC_matched_400bank_fpr1": 1.24,
+      "v2v_frozen_ens_ap": 90.63,
+      "l2v_frozen_ens_ap": 90.47,
+      "pure_weight_gap_v2v_pp": -9.06,
+      "pure_weight_gap_l2v_pp": -9.23,
+      "RefC_orig_800bank_ap": 99.67,
+      "bank_shift_pp": 0.02,
+      "total_gap_v2v_pp": -9.04,
+      "total_gap_l2v_pp": -9.2
+    },
+    "ResHead_DINOv2L_Only": {
+      "RefC_matched_400bank_ap": 97.64,
+      "RefC_matched_400bank_rec1": 92.25,
+      "RefC_matched_400bank_fpr1": 0.62,
+      "v2v_frozen_ens_ap": 93.84,
+      "l2v_frozen_ens_ap": 91.92,
+      "pure_weight_gap_v2v_pp": -3.81,
+      "pure_weight_gap_l2v_pp": -5.72
+    },
+    "RefC_strict_400bank_trained_ResD": {
+      "ap": 97.28,
+      "rec1": 89.75,
+      "fpr1": 0.62
+    }
+  }
+}
