@@ -120,7 +120,7 @@
     "DINOv2L_Scalar_t3": {
       "RefC_matched_400bank_ap": 90.85,
       "RefC_matched_400bank_rec1": 59.0,
-      "RefC_matched_400bank_fpr1": 0.44,
+      "RefC_matched_400bank_fpr1": 0.43,
       "v2v_frozen_ens_ap": 90.85,
       "l2v_frozen_ens_ap": 90.85,
       "matched_bank_gap_v2v_pp": 0.0,
@@ -155,7 +155,7 @@
     "Lite_Residual": {
       "RefC_matched_400bank_ap": 99.55,
       "RefC_matched_400bank_rec1": 96.75,
-      "RefC_matched_400bank_fpr1": 1.37,
+      "RefC_matched_400bank_fpr1": 1.36,
       "v2v_frozen_ens_ap": 91.83,
       "l2v_frozen_ens_ap": 89.65,
       "matched_bank_gap_v2v_pp": -7.72,

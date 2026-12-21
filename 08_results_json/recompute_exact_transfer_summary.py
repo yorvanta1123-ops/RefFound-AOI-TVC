@@ -100,12 +100,13 @@ def main():
         }
 
     # 3. Harmonize ALL Table S8h macro_4pcb rows with exact Decimal ROUND_HALF_UP
+    #    (FPRs and recalls computed from raw per-layout fp / N_NEG[t] and tp / N_POS counts)
     pt = s8h["per_target"]
     macro_new = {}
     for m in S8H_MODES:
         m_c400 = sum(Decimal(str(pt[t]["RefC_matched_400bank"][m]["ap"])) for t in PCBS) / Decimal(4)
-        m_rec1 = sum(Decimal(str(pt[t]["RefC_matched_400bank"][m]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)
-        m_fpr1 = sum(Decimal(str(pt[t]["RefC_matched_400bank"][m]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)
+        m_rec1 = sum(exact_rate(pt[t]["RefC_matched_400bank"][m]["regime_B_1pct"]["tp"], N_POS) for t in PCBS) / Decimal(4)
+        m_fpr1 = sum(exact_rate(pt[t]["RefC_matched_400bank"][m]["regime_B_1pct"]["fp"], N_NEG[t]) for t in PCBS) / Decimal(4)
         m_v2v  = sum(Decimal(str(pt[t]["v2v_frozen_ens_mean"][m]["ap"])) for t in PCBS) / Decimal(4)
         m_l2v  = sum(Decimal(str(pt[t]["l2v_frozen_ens"][m]["ap"])) for t in PCBS) / Decimal(4)
         ent = {
@@ -131,8 +132,8 @@ def main():
     macro_new["RefC_strict_400bank_trained_ResD"] = {
         "scoring_rule": "uniform_single_fold_oof_all_samples_label_independent",
         "ap": r2(b_ap),
-        "rec1": r2(sum(Decimal(str(pt[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)),
-        "fpr1": r2(sum(Decimal(str(pt[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)),
+        "rec1": r2(sum(exact_rate(pt[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["tp"], N_POS) for t in PCBS) / Decimal(4)),
+        "fpr1": r2(sum(exact_rate(pt[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fp"], N_NEG[t]) for t in PCBS) / Decimal(4)),
         "matched_bank_gap_v2v_pp": r2(v_resd - b_ap),
         "matched_bank_gap_l2v_pp": r2(l_resd - b_ap),
         "per_fold_mean_ap": r2(sum(Decimal(str(pt[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_ap"])) for t in PCBS) / Decimal(4)),
@@ -140,7 +141,7 @@ def main():
         "per_fold_mean_fpr1": r2(sum(Decimal(str(pt[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_fpr1"])) for t in PCBS) / Decimal(4)),
     }
 
-    s8h["rounding_rule"] = "Decimal ROUND_HALF_UP from archived per-layout two-decimal values"
+    s8h["rounding_rule"] = "Decimal ROUND_HALF_UP (FPR/recall from exact per-layout raw counts; macro AP/gaps from archived two-decimal per-layout APs)"
     s8h["macro_4pcb"] = macro_new
     with open(S8H_PATH, "w", encoding="utf-8", newline="\n") as f:
         json.dump(s8h, f, indent=2)

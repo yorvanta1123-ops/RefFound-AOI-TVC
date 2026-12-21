@@ -338,16 +338,20 @@ def main():
         )
         del tb; torch.cuda.empty_cache(); gc.collect()
 
-    # Macro summary across all 4 VisA targets (standard decimal half-up rounding)
+    # Macro summary across all 4 VisA targets (standard decimal half-up rounding; FPR/recall from exact raw counts)
     from decimal import Decimal, ROUND_HALF_UP
+    N_NEG = {"pcb1": 403, "pcb2": 400, "pcb3": 405, "pcb4": 404}
+    N_POS = 100
     def r2(val):
         return float(Decimal(str(val)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    def exact_rate(num, den):
+        return Decimal(100) * Decimal(int(num)) / Decimal(int(den))
 
     macro = {}
     for mode in MODES:
         m_c400_ap  = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["ap"])) for t in PCBS) / Decimal(4)
-        m_c400_rec = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)
-        m_c400_fpr = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)
+        m_c400_rec = sum(exact_rate(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["tp"], N_POS) for t in PCBS) / Decimal(4)
+        m_c400_fpr = sum(exact_rate(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["fp"], N_NEG[t]) for t in PCBS) / Decimal(4)
         m_v2v_ap   = sum(Decimal(str(per_target[t]["v2v_frozen_ens_mean"][mode]["ap"])) for t in PCBS) / Decimal(4)
         m_l2v_ap   = sum(Decimal(str(per_target[t]["l2v_frozen_ens"][mode]["ap"])) for t in PCBS) / Decimal(4)
         entry = {
@@ -373,8 +377,8 @@ def main():
     macro["RefC_strict_400bank_trained_ResD"] = {
         "scoring_rule": "uniform_single_fold_oof_all_samples_label_independent",
         "ap": r2(b_ap),
-        "rec1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)),
-        "fpr1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)),
+        "rec1": r2(sum(exact_rate(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["tp"], N_POS) for t in PCBS) / Decimal(4)),
+        "fpr1": r2(sum(exact_rate(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fp"], N_NEG[t]) for t in PCBS) / Decimal(4)),
         "matched_bank_gap_v2v_pp": r2(v_resd_ap - b_ap),
         "matched_bank_gap_l2v_pp": r2(l_resd_ap - b_ap),
         "per_fold_mean_ap": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_ap"])) for t in PCBS) / Decimal(4)),
