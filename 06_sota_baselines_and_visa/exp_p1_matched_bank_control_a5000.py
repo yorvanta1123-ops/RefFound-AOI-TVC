@@ -12,14 +12,18 @@ p0_unified_transfer_audit_a5000.json:
 
 Part A (Matched-400-Bank Target-Supervised OOF Evaluation, Ref. C-400):
   Evaluates the exact archived target-trained outer-fold checkpoints (weights/pcb{1..4})
-  on bank_400, selecting strictly out-of-fold predictions (f_out == fold_ids[idx]) for
-  every test and calibration image (zero test/calibration leakage).
-  Decomposes Total Gap = (Ref. C - Ref. C-400) [Bank Shift] + (Ref. C-400 - Frozen) [Weight Shift].
+  on bank_400, selecting per-sample out-of-fold predictions (f_out == fold_ids[idx]) for
+  every test and calibration image (each image is unseen by the fold model that scores it,
+  though other folds' training splits saw other subsets of cal_200/test_nrm).
+  Compares Ref. C, matched-bank Ref. C-400, and frozen cross-layout transfer on the same
+  400-image inference reference bank.
 
 Part B (Strictly bank_400-Trained Standalone Verifier Control, Ref. C-400-Train):
   Trains fresh 5-fold ResHead_DINOv2L (Q+D+S) strictly using ONLY bank_400 normals
-  (self-match masked) + 80 training anomalies per fold (zero exposure to cal_200 or test_nrm),
-  verifying that inference-matched Ref. C-400 closely matches strictly bank-400-trained models.
+  (400 images, self-match masked) + 80 training anomalies per fold (zero exposure to
+  cal_200 or test_nrm in ANY fold). Every test and calibration image (both normal and
+  anomalous) is scored uniformly by its pre-assigned single outer-fold model
+  (f_out == fold_ids[idx]), with zero label-dependent aggregation.
 """
 import os, sys, gc, csv, json, time
 import numpy as np
@@ -257,19 +261,21 @@ def main():
                 oof_tst[mode][m_tst] = sc_t[m_tst]
 
         # ---- PART B: Strictly bank_400-Trained 5-Fold Standalone ResHead_DINOv2L Control ----
-        # Uses ONLY bank_400 normals (400, self-match masked) + 80 anomalies/fold; 0 exposure to cal_200 or test_nrm!
+        # Uses ONLY bank_400 normals (400, self-match masked) + 80 training anomalies/fold;
+        # 0 exposure to cal_200 or test_nrm across ALL five folds.
+        # Uniform label-independent scoring: EVERY calibration and test sample (normal or anomalous)
+        # is scored identically by its pre-assigned single outer-fold model (fold_ids[idx]).
         anom_folds = fold_ids[tb["anom_all"]]
         tr_qs_ref, tr_ds_ref, tr_st_ref = tb["d_ref_tr"]
         an_ev  = tb["d_ev"]["anom"]
-        b400_cal_ens = np.zeros(len(tb["cal_nrm"]), dtype=np.float64)
-        b400_tst_nrm_ens = np.zeros(len(tb["test_idx"]), dtype=np.float64)
+        b400_cal_oof = np.zeros(len(tb["cal_nrm"]), dtype=np.float64)
         b400_tst_oof = np.zeros(len(tb["test_idx"]), dtype=np.float64)
-        is_anom_in_test = (y_test > 0.5)
-        anom_pos_map = {int(idx): pos for pos, idx in enumerate(tb["test_idx"]) if tb["labels"][idx] > 0.5}
+        b400_cal_hit = np.zeros(len(tb["cal_nrm"]), dtype=np.int32)
+        b400_tst_hit = np.zeros(len(tb["test_idx"]), dtype=np.int32)
+        per_fold_b400 = []
 
         for f_out in range(5):
             tr_an_mask = (anom_folds != f_out)
-            va_an_mask = (anom_folds == f_out)
             tr_pack = (
                 np.concatenate([tr_qs_ref, an_ev["qs"][tr_an_mask]], axis=0),
                 np.concatenate([tr_ds_ref, an_ev["ds"][tr_an_mask]], axis=0),
@@ -278,15 +284,22 @@ def main():
             y_tr = np.concatenate([np.zeros(len(tr_qs_ref), dtype=np.float32), np.ones(int(tr_an_mask.sum()), dtype=np.float32)])
             ev_packs = {"cal": tb["d_ev"]["cal"], "test": tb["d_ev"]["test"]}
             preds = base.fit_predict_residual_head(tr_pack, y_tr, ev_packs, seeds=(101, 202, 303), epochs=34)
-            b400_cal_ens += preds["cal"].astype(np.float64) / 5.0
-            b400_tst_nrm_ens += preds["test"].astype(np.float64) / 5.0
-            for a_idx in tb["anom_all"][va_an_mask]:
-                pos = anom_pos_map[int(a_idx)]
-                b400_tst_oof[pos] = float(preds["test"][pos])
+            m_cal = (cal_folds == f_out)
+            m_tst = (tst_folds == f_out)
+            b400_cal_oof[m_cal] = preds["cal"].astype(np.float64)[m_cal]
+            b400_tst_oof[m_tst] = preds["test"].astype(np.float64)[m_tst]
+            b400_cal_hit[m_cal] += 1
+            b400_tst_hit[m_tst] += 1
+            # Also record this single outer fold's evaluation on its own held-out test fold (using full cal_200 scored by this fold)
+            ev_f = uni.eval_scores(y_test[m_tst], preds["cal"].astype(np.float64), preds["test"].astype(np.float64)[m_tst])
+            per_fold_b400.append(ev_f)
 
-        # For strictly unseen test normals use 5-fold ensemble; for anomalies use strictly out-of-fold score
-        b400_tst_final = np.where(is_anom_in_test, b400_tst_oof, b400_tst_nrm_ens)
-        ev_b400_train = uni.eval_scores(y_test, b400_cal_ens, b400_tst_final)
+        assert np.all(b400_cal_hit == 1) and np.all(b400_tst_hit == 1), "Non-uniform fold assignment in Part B"
+        ev_b400_train = uni.eval_scores(y_test, b400_cal_oof, b400_tst_oof)
+        ev_b400_train["scoring_rule"] = "uniform_single_fold_oof_all_samples_label_independent"
+        ev_b400_train["per_fold_mean_ap"] = round(float(np.mean([e["ap"] for e in per_fold_b400])), 2)
+        ev_b400_train["per_fold_mean_rec1"] = round(float(np.mean([e["regime_B_1pct"]["recall"] for e in per_fold_b400])), 2)
+        ev_b400_train["per_fold_mean_fpr1"] = round(float(np.mean([e["regime_B_1pct"]["fpr"] for e in per_fold_b400])), 2)
 
         # Assemble per-mode comparison + paired bootstrap (Ref. C vs Ref. C-400)
         res_tgt = {"RefC_orig_800bank": {}, "RefC_matched_400bank": {}, "bank_shift_boot": {}, "v2v_frozen_ens_mean": {}, "l2v_frozen_ens": {}}
@@ -339,8 +352,8 @@ def main():
             "RefC_matched_400bank_fpr1": round(m_c400_fpr, 2),
             "v2v_frozen_ens_ap": round(m_v2v_ap, 2),
             "l2v_frozen_ens_ap": round(m_l2v_ap, 2),
-            "pure_weight_gap_v2v_pp": round(m_v2v_ap - m_c400_ap, 2),
-            "pure_weight_gap_l2v_pp": round(m_l2v_ap - m_c400_ap, 2),
+            "matched_bank_gap_v2v_pp": round(m_v2v_ap - m_c400_ap, 2),
+            "matched_bank_gap_l2v_pp": round(m_l2v_ap - m_c400_ap, 2),
         }
         if all(mode in per_target[t]["RefC_orig_800bank"] for t in PCBS):
             m_orig_ap = float(np.mean([per_target[t]["RefC_orig_800bank"][mode]["ap"] for t in PCBS]))
@@ -351,9 +364,13 @@ def main():
         macro[mode] = entry
 
     macro["RefC_strict_400bank_trained_ResD"] = {
+        "scoring_rule": "uniform_single_fold_oof_all_samples_label_independent",
         "ap": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["ap"] for t in PCBS])), 2),
         "rec1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["recall"] for t in PCBS])), 2),
         "fpr1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fpr"] for t in PCBS])), 2),
+        "per_fold_mean_ap": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_ap"] for t in PCBS])), 2),
+        "per_fold_mean_rec1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_rec1"] for t in PCBS])), 2),
+        "per_fold_mean_fpr1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_fpr1"] for t in PCBS])), 2),
     }
 
     out = {
