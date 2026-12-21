@@ -338,39 +338,48 @@ def main():
         )
         del tb; torch.cuda.empty_cache(); gc.collect()
 
-    # Macro summary across all 4 VisA targets
+    # Macro summary across all 4 VisA targets (standard decimal half-up rounding)
+    from decimal import Decimal, ROUND_HALF_UP
+    def r2(val):
+        return float(Decimal(str(val)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
     macro = {}
     for mode in MODES:
-        m_c400_ap  = float(np.mean([per_target[t]["RefC_matched_400bank"][mode]["ap"] for t in PCBS]))
-        m_c400_rec = float(np.mean([per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["recall"] for t in PCBS]))
-        m_c400_fpr = float(np.mean([per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["fpr"] for t in PCBS]))
-        m_v2v_ap   = float(np.mean([per_target[t]["v2v_frozen_ens_mean"][mode]["ap"] for t in PCBS]))
-        m_l2v_ap   = float(np.mean([per_target[t]["l2v_frozen_ens"][mode]["ap"] for t in PCBS]))
+        m_c400_ap  = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["ap"])) for t in PCBS) / Decimal(4)
+        m_c400_rec = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)
+        m_c400_fpr = sum(Decimal(str(per_target[t]["RefC_matched_400bank"][mode]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)
+        m_v2v_ap   = sum(Decimal(str(per_target[t]["v2v_frozen_ens_mean"][mode]["ap"])) for t in PCBS) / Decimal(4)
+        m_l2v_ap   = sum(Decimal(str(per_target[t]["l2v_frozen_ens"][mode]["ap"])) for t in PCBS) / Decimal(4)
         entry = {
-            "RefC_matched_400bank_ap": round(m_c400_ap, 2),
-            "RefC_matched_400bank_rec1": round(m_c400_rec, 2),
-            "RefC_matched_400bank_fpr1": round(m_c400_fpr, 2),
-            "v2v_frozen_ens_ap": round(m_v2v_ap, 2),
-            "l2v_frozen_ens_ap": round(m_l2v_ap, 2),
-            "matched_bank_gap_v2v_pp": round(m_v2v_ap - m_c400_ap, 2),
-            "matched_bank_gap_l2v_pp": round(m_l2v_ap - m_c400_ap, 2),
+            "RefC_matched_400bank_ap": r2(m_c400_ap),
+            "RefC_matched_400bank_rec1": r2(m_c400_rec),
+            "RefC_matched_400bank_fpr1": r2(m_c400_fpr),
+            "v2v_frozen_ens_ap": r2(m_v2v_ap),
+            "l2v_frozen_ens_ap": r2(m_l2v_ap),
+            "matched_bank_gap_v2v_pp": r2(m_v2v_ap - m_c400_ap),
+            "matched_bank_gap_l2v_pp": r2(m_l2v_ap - m_c400_ap),
         }
         if all(mode in per_target[t]["RefC_orig_800bank"] for t in PCBS):
-            m_orig_ap = float(np.mean([per_target[t]["RefC_orig_800bank"][mode]["ap"] for t in PCBS]))
-            entry["RefC_orig_800bank_ap"] = round(m_orig_ap, 2)
-            entry["bank_shift_pp"] = round(m_c400_ap - m_orig_ap, 2)
-            entry["total_gap_v2v_pp"] = round(m_v2v_ap - m_orig_ap, 2)
-            entry["total_gap_l2v_pp"] = round(m_l2v_ap - m_orig_ap, 2)
+            m_orig_ap = sum(Decimal(str(per_target[t]["RefC_orig_800bank"][mode]["ap"])) for t in PCBS) / Decimal(4)
+            entry["RefC_orig_800bank_ap"] = r2(m_orig_ap)
+            entry["bank_shift_pp"] = r2(m_c400_ap - m_orig_ap)
+            entry["total_gap_v2v_pp"] = r2(m_v2v_ap - m_orig_ap)
+            entry["total_gap_l2v_pp"] = r2(m_l2v_ap - m_orig_ap)
         macro[mode] = entry
 
+    b_ap = sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["ap"])) for t in PCBS) / Decimal(4)
+    v_resd_ap = sum(Decimal(str(per_target[t]["v2v_frozen_ens_mean"]["ResHead_DINOv2L_Only"]["ap"])) for t in PCBS) / Decimal(4)
+    l_resd_ap = sum(Decimal(str(per_target[t]["l2v_frozen_ens"]["ResHead_DINOv2L_Only"]["ap"])) for t in PCBS) / Decimal(4)
     macro["RefC_strict_400bank_trained_ResD"] = {
         "scoring_rule": "uniform_single_fold_oof_all_samples_label_independent",
-        "ap": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["ap"] for t in PCBS])), 2),
-        "rec1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["recall"] for t in PCBS])), 2),
-        "fpr1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fpr"] for t in PCBS])), 2),
-        "per_fold_mean_ap": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_ap"] for t in PCBS])), 2),
-        "per_fold_mean_rec1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_rec1"] for t in PCBS])), 2),
-        "per_fold_mean_fpr1": round(float(np.mean([per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_fpr1"] for t in PCBS])), 2),
+        "ap": r2(b_ap),
+        "rec1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["recall"])) for t in PCBS) / Decimal(4)),
+        "fpr1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["regime_B_1pct"]["fpr"])) for t in PCBS) / Decimal(4)),
+        "matched_bank_gap_v2v_pp": r2(v_resd_ap - b_ap),
+        "matched_bank_gap_l2v_pp": r2(l_resd_ap - b_ap),
+        "per_fold_mean_ap": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_ap"])) for t in PCBS) / Decimal(4)),
+        "per_fold_mean_rec1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_rec1"])) for t in PCBS) / Decimal(4)),
+        "per_fold_mean_fpr1": r2(sum(Decimal(str(per_target[t]["RefC_strict_400bank_trained_ResD"]["per_fold_mean_fpr1"])) for t in PCBS) / Decimal(4)),
     }
 
     out = {

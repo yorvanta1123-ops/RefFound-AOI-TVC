@@ -1239,7 +1239,7 @@
     "DINOv2L_Scalar_t3": {
       "RefC_matched_400bank_ap": 90.85,
       "RefC_matched_400bank_rec1": 59.0,
-      "RefC_matched_400bank_fpr1": 0.43,
+      "RefC_matched_400bank_fpr1": 0.44,
       "v2v_frozen_ens_ap": 90.85,
       "l2v_frozen_ens_ap": 90.85,
       "matched_bank_gap_v2v_pp": 0.0,
@@ -1252,14 +1252,14 @@
       "v2v_frozen_ens_ap": 59.81,
       "l2v_frozen_ens_ap": 49.44,
       "matched_bank_gap_v2v_pp": -38.87,
-      "matched_bank_gap_l2v_pp": -49.23,
+      "matched_bank_gap_l2v_pp": -49.24,
       "RefC_orig_800bank_ap": 98.79,
       "bank_shift_pp": -0.11,
       "total_gap_v2v_pp": -38.98,
       "total_gap_l2v_pp": -49.35
     },
     "Lite_Scalar": {
-      "RefC_matched_400bank_ap": 98.73,
+      "RefC_matched_400bank_ap": 98.74,
       "RefC_matched_400bank_rec1": 93.25,
       "RefC_matched_400bank_fpr1": 0.31,
       "v2v_frozen_ens_ap": 90.12,
@@ -1274,7 +1274,7 @@
     "Lite_Residual": {
       "RefC_matched_400bank_ap": 99.55,
       "RefC_matched_400bank_rec1": 96.75,
-      "RefC_matched_400bank_fpr1": 1.36,
+      "RefC_matched_400bank_fpr1": 1.37,
       "v2v_frozen_ens_ap": 91.83,
       "l2v_frozen_ens_ap": 89.65,
       "matched_bank_gap_v2v_pp": -7.72,
@@ -1285,7 +1285,7 @@
       "total_gap_l2v_pp": -9.9
     },
     "Lite_Residual_FDSS": {
-      "RefC_matched_400bank_ap": 99.69,
+      "RefC_matched_400bank_ap": 99.7,
       "RefC_matched_400bank_rec1": 98.0,
       "RefC_matched_400bank_fpr1": 1.24,
       "v2v_frozen_ens_ap": 90.63,
@@ -1295,7 +1295,7 @@
       "RefC_orig_800bank_ap": 99.67,
       "bank_shift_pp": 0.02,
       "total_gap_v2v_pp": -9.04,
-      "total_gap_l2v_pp": -9.2
+      "total_gap_l2v_pp": -9.21
     },
     "ResHead_DINOv2L_Only": {
       "RefC_matched_400bank_ap": 97.64,
@@ -1311,9 +1311,12 @@
       "ap": 97.23,
       "rec1": 90.0,
       "fpr1": 0.93,
-      "per_fold_mean_ap": 97.38,
+      "matched_bank_gap_v2v_pp": -3.39,
+      "matched_bank_gap_l2v_pp": -5.3,
+      "per_fold_mean_ap": 97.39,
       "per_fold_mean_rec1": 89.75,
       "per_fold_mean_fpr1": 0.87
     }
-  }
+  },
+  "rounding_rule": "Decimal ROUND_HALF_UP from archived per-layout two-decimal values"
 }

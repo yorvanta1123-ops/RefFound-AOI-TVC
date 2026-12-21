@@ -1,6 +1,5 @@
 {
-  "source": "p0_unified_transfer_audit_a5000.json & p1_matched_bank_transfer_control_a5000.json",
-  "method": "Exact unweighted macro mean of raw per-layout counts (100 * fp / n_neg, 100 * tp / n_pos) prior to final two-decimal rounding.",
+  "scope": "Main Tables 7(a) & 8(a) Regime B 5-fold ensemble recalls/FPRs from raw per-direction counts, plus all Table S8h macro rows under Decimal ROUND_HALF_UP (Table 10 few-shot macro summaries are archived in p1_final_reviewer_controls_a5000.json).",
   "visa_to_visa_12dir_exact": {
     "DINOv2L_Scalar_t3": {
       "ens_regB_1pct_rec_exact": 59.0,
@@ -117,21 +116,87 @@
       "ens_regB_2pct_fpr_unrounded": 1.239796
     }
   },
-  "table_s8h_partB_arithmetic": {
-    "note": "Macro APs and gaps computed from archived 2-decimal per-layout APs in p1_matched_bank_transfer_control_a5000.json before final 2-decimal display rounding.",
-    "strict_400bank_per_layout_ap": {
-      "pcb1": 95.95,
-      "pcb2": 95.2,
-      "pcb3": 98.31,
-      "pcb4": 99.44
+  "table_s8h_macro_round_half_up": {
+    "DINOv2L_Scalar_t3": {
+      "RefC_matched_400bank_ap": 90.85,
+      "RefC_matched_400bank_rec1": 59.0,
+      "RefC_matched_400bank_fpr1": 0.44,
+      "v2v_frozen_ens_ap": 90.85,
+      "l2v_frozen_ens_ap": 90.85,
+      "matched_bank_gap_v2v_pp": 0.0,
+      "matched_bank_gap_l2v_pp": 0.0
     },
-    "strict_400bank_macro_ap_exact": 97.225,
-    "strict_400bank_macro_ap_disp": 97.23,
-    "v2v_resd_macro_ap_exact": 93.8375,
-    "l2v_resd_macro_ap_exact": 91.9225,
-    "gap_v2v_exact": -3.3875,
-    "gap_v2v_disp": -3.39,
-    "gap_l2v_exact": -5.3025,
-    "gap_l2v_disp": -5.3
+    "Branch1": {
+      "RefC_matched_400bank_ap": 98.68,
+      "RefC_matched_400bank_rec1": 91.75,
+      "RefC_matched_400bank_fpr1": 1.18,
+      "v2v_frozen_ens_ap": 59.81,
+      "l2v_frozen_ens_ap": 49.44,
+      "matched_bank_gap_v2v_pp": -38.87,
+      "matched_bank_gap_l2v_pp": -49.24,
+      "RefC_orig_800bank_ap": 98.79,
+      "bank_shift_pp": -0.11,
+      "total_gap_v2v_pp": -38.98,
+      "total_gap_l2v_pp": -49.35
+    },
+    "Lite_Scalar": {
+      "RefC_matched_400bank_ap": 98.74,
+      "RefC_matched_400bank_rec1": 93.25,
+      "RefC_matched_400bank_fpr1": 0.31,
+      "v2v_frozen_ens_ap": 90.12,
+      "l2v_frozen_ens_ap": 88.34,
+      "matched_bank_gap_v2v_pp": -8.61,
+      "matched_bank_gap_l2v_pp": -10.4,
+      "RefC_orig_800bank_ap": 98.94,
+      "bank_shift_pp": -0.21,
+      "total_gap_v2v_pp": -8.82,
+      "total_gap_l2v_pp": -10.61
+    },
+    "Lite_Residual": {
+      "RefC_matched_400bank_ap": 99.55,
+      "RefC_matched_400bank_rec1": 96.75,
+      "RefC_matched_400bank_fpr1": 1.37,
+      "v2v_frozen_ens_ap": 91.83,
+      "l2v_frozen_ens_ap": 89.65,
+      "matched_bank_gap_v2v_pp": -7.72,
+      "matched_bank_gap_l2v_pp": -9.9,
+      "RefC_orig_800bank_ap": 99.55,
+      "bank_shift_pp": 0.0,
+      "total_gap_v2v_pp": -7.72,
+      "total_gap_l2v_pp": -9.9
+    },
+    "Lite_Residual_FDSS": {
+      "RefC_matched_400bank_ap": 99.7,
+      "RefC_matched_400bank_rec1": 98.0,
+      "RefC_matched_400bank_fpr1": 1.24,
+      "v2v_frozen_ens_ap": 90.63,
+      "l2v_frozen_ens_ap": 90.47,
+      "matched_bank_gap_v2v_pp": -9.06,
+      "matched_bank_gap_l2v_pp": -9.23,
+      "RefC_orig_800bank_ap": 99.67,
+      "bank_shift_pp": 0.02,
+      "total_gap_v2v_pp": -9.04,
+      "total_gap_l2v_pp": -9.21
+    },
+    "ResHead_DINOv2L_Only": {
+      "RefC_matched_400bank_ap": 97.64,
+      "RefC_matched_400bank_rec1": 92.25,
+      "RefC_matched_400bank_fpr1": 0.62,
+      "v2v_frozen_ens_ap": 93.84,
+      "l2v_frozen_ens_ap": 91.92,
+      "matched_bank_gap_v2v_pp": -3.81,
+      "matched_bank_gap_l2v_pp": -5.72
+    },
+    "RefC_strict_400bank_trained_ResD": {
+      "scoring_rule": "uniform_single_fold_oof_all_samples_label_independent",
+      "ap": 97.23,
+      "rec1": 90.0,
+      "fpr1": 0.93,
+      "matched_bank_gap_v2v_pp": -3.39,
+      "matched_bank_gap_l2v_pp": -5.3,
+      "per_fold_mean_ap": 97.39,
+      "per_fold_mean_rec1": 89.75,
+      "per_fold_mean_fpr1": 0.87
+    }
   }
 }
