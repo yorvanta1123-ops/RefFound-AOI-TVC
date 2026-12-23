@@ -1,0 +1,39 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+
+=== [Part B] VisA pcb3 Supervised Radius (r=0,2,inf) & Q/D/S Ablation (5x4 Nested CV) ===
+  [pcb3  1/15] excl=(0, 1) done in 100.1s
+  [pcb3  2/15] excl=(0, 2) done in 105.2s
+  [pcb3  3/15] excl=(0, 3) done in 105.2s
+  [pcb3  4/15] excl=(0, 4) done in 104.5s
+  [pcb3  5/15] excl=(1, 2) done in 104.7s
+  [pcb3  6/15] excl=(1, 3) done in 104.1s
+  [pcb3  7/15] excl=(1, 4) done in 100.4s
+  [pcb3  8/15] excl=(2, 3) done in 101.5s
+  [pcb3  9/15] excl=(2, 4) done in 101.5s
+  [pcb3 10/15] excl=(3, 4) done in 101.6s
+  [pcb3 11/15] excl=(0,) done in 127.6s
+  [pcb3 12/15] excl=(1,) done in 128.0s
+  [pcb3 13/15] excl=(2,) done in 127.7s
+  [pcb3 14/15] excl=(3,) done in 127.3s
+  [pcb3 15/15] excl=(4,) done in 128.3s
+  >>> [pcb3 in 1719.1s] Fused AP: B1=94.53 | r0=97.02 | r2=96.62 | rinf=97.53 | Solo Q=93.77 D=89.43 S=89.92 QD=93.76 QDS=95.26
+
+=== [Part B] VisA pcb4 Supervised Radius (r=0,2,inf) & Q/D/S Ablation (5x4 Nested CV) ===
+  [pcb4  1/15] excl=(0, 1) done in 102.2s
+  [pcb4  2/15] excl=(0, 2) done in 101.8s
+  [pcb4  3/15] excl=(0, 3) done in 106.2s
+  [pcb4  4/15] excl=(0, 4) done in 105.3s
+  [pcb4  5/15] excl=(1, 2) done in 105.1s
+  [pcb4  6/15] excl=(1, 3) done in 105.3s
+  [pcb4  7/15] excl=(1, 4) done in 105.5s
+  [pcb4  8/15] excl=(2, 3) done in 102.5s
+  [pcb4  9/15] excl=(2, 4) done in 103.1s
+  [pcb4 10/15] excl=(3, 4) done in 114.3s
+  [pcb4 11/15] excl=(0,) done in 129.9s
+  [pcb4 12/15] excl=(1,) done in 130.1s
+  [pcb4 13/15] excl=(2,) done in 128.8s
+  [pcb4 14/15] excl=(3,) done in 128.5s
+  [pcb4 15/15] excl=(4,) done in 127.5s
+  >>> [pcb4 in 1748.2s] Fused AP: B1=95.25 | r0=99.28 | r2=99.3 | rinf=99.64 | Solo Q=96.66 D=91.83 S=98.69 QD=96.95 QDS=99.45
+
+=== P1 PART B DONE in 3467.5s -> /home/gongwl/tvc_exp/visa_v2_exp/p1_partB_visa_qds_and_radius_a5000.json ===

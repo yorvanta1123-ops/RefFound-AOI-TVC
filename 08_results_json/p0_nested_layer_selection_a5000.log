@@ -1,0 +1,31 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+=== P0-1: Nested Fold-Internal DINOv2-L Layer Selection Control (Lot-II 5x4) ===
+Stage-1 done for 179 boards (4 at 180 deg) in 21.1s
+  [Inner (0,1)] 6 layer configs done in 136.4s
+  [Inner (0,2)] 6 layer configs done in 128.6s
+  [Inner (0,3)] 6 layer configs done in 127.7s
+  [Inner (0,4)] 6 layer configs done in 127.4s
+  [Inner (1,2)] 6 layer configs done in 128.7s
+  [Inner (1,3)] 6 layer configs done in 128.3s
+  [Inner (1,4)] 6 layer configs done in 128.7s
+  [Inner (2,3)] 6 layer configs done in 127.7s
+  [Inner (2,4)] 6 layer configs done in 127.8s
+  [Inner (3,4)] 6 layer configs done in 127.8s
+  [Outer 0] 6 layer configs done in 137.6s
+  [Outer 1] 6 layer configs done in 137.7s
+  [Outer 2] 6 layer configs done in 136.9s
+  [Outer 3] 6 layer configs done in 137.8s
+  [Outer 4] 6 layer configs done in 137.9s
+
+=== SUMMARY ===
+Branch1: {'roc_auc': 95.03, 'ap': 87.37, 'r_fp30': 70.85, 'lock_rec': 68.63, 'lock_fpr': 1.71, 'lock_tp': 186, 'lock_fp': 26, 'lock_slot_b': 112, 'lock_fa_b': 6, 'lock_glare_fp': 5}
+  Fixed b7     : AP=89.26 R@FP30=73.80 Lock=73.06% (198/271, 22 FP)
+  Fixed b11    : AP=89.90 R@FP30=74.91 Lock=73.43% (199/271, 23 FP)
+  Fixed b15    : AP=89.37 R@FP30=76.38 Lock=74.54% (202/271, 25 FP)
+  Fixed b17    : AP=89.04 R@FP30=74.54 Lock=73.80% (200/271, 24 FP)
+  Fixed b11+17 : AP=89.34 R@FP30=77.86 Lock=73.06% (198/271, 22 FP)
+  Fixed b23    : AP=89.30 R@FP30=74.17 Lock=72.69% (197/271, 23 FP)
+  Nested_Unlab_InnerAP    : chosen=['b11+17', 'b11+17', 'b11+17', 'b11+17', 'b11+17'] | AP=89.34 R@FP30=77.86 Lock=73.06% (198/271, 22 FP) | vs B1 dAP={'delta': 1.97, 'ci95': [0.34, 3.62], 'p': 0.0185} | vs Fixed11+17 dAP={'delta': 0.0, 'ci95': [0.0, 0.0], 'p': 1.0}
+  Nested_ResHead_InnerAP  : chosen=['b11', 'b11+17', 'b11', 'b17', 'b11+17'] | AP=89.48 R@FP30=76.75 Lock=73.80% (200/271, 21 FP) | vs B1 dAP={'delta': 2.11, 'ci95': [0.59, 3.62], 'p': 0.0065} | vs Fixed11+17 dAP={'delta': 0.14, 'ci95': [-0.43, 0.67], 'p': 0.6052}
+  Nested_Fused_InnerAP    : chosen=['b15', 'b15', 'b11+17', 'b17', 'b17'] | AP=89.31 R@FP30=74.54 Lock=73.43% (199/271, 23 FP) | vs B1 dAP={'delta': 1.94, 'ci95': [0.43, 3.45], 'p': 0.0115} | vs Fixed11+17 dAP={'delta': -0.03, 'ci95': [-0.99, 0.82], 'p': 0.962}
+[P0-1 NESTED LAYER SELECTION DONE in 2023.2s] -> /home/gongwl/tvc_exp/visa_v2_exp/p0_nested_layer_selection_a5000.json

@@ -1,0 +1,108 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+=== P0 UNIFIED CROSS-LAYOUT & CROSS-DOMAIN TRANSFER AUDIT (d_t3 + Lot-II Regime A + CIs + Cal Sensitivity) ===
+  Verified Lot-II ResHead_DINOv2L source thresholds (1.65% / 1.00% FPR):
+    Fold 0 (n_nrm=1212): thr_1.65%=0.756435 | thr_1.00%=0.835550
+    Fold 1 (n_nrm=1221): thr_1.65%=0.670478 | thr_1.00%=0.783534
+    Fold 2 (n_nrm=1209): thr_1.65%=0.757753 | thr_1.00%=0.852742
+    Fold 3 (n_nrm=1216): thr_1.65%=0.640666 | thr_1.00%=0.790248
+    Fold 4 (n_nrm=1218): thr_1.65%=0.684812 | thr_1.00%=0.801894
+  [Unified Target pcb1] ready in 70.5s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=403 nrm + 100 anom | s2=0.675px
+  [VisA pcb2_to_pcb1] DINO(t3)=84.43 (t1=81.18) | B1=47.41 | LR=95.97 | ResD=95.03 (ens=95.44, B1%=90.0%/1.99%)
+  [VisA pcb3_to_pcb1] DINO(t3)=84.43 (t1=81.18) | B1=66.52 | LR=95.11 | ResD=89.22 (ens=89.56, B1%=63.0%/0.50%)
+  [VisA pcb4_to_pcb1] DINO(t3)=84.43 (t1=81.18) | B1=57.71 | LR=90.12 | ResD=92.52 (ens=93.14, B1%=65.0%/0.74%)
+  [Lot-II -> pcb1] DINO(t3)=84.43 (B1%=25.0%) | ResD=88.37 (ens=89.27) | A(1.65%)=37.6%/0.35% | A(1.00%)=21.8%/0.20% | B1%=55.0%/0.74%
+  [Unified Target pcb2] ready in 71.4s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=400 nrm + 100 anom | s2=0.185px
+  [VisA pcb1_to_pcb2] DINO(t3)=86.91 (t1=85.74) | B1=42.22 | LR=93.42 | ResD=93.53 (ens=93.97, B1%=79.0%/1.50%)
+  [VisA pcb3_to_pcb2] DINO(t3)=86.91 (t1=85.74) | B1=48.69 | LR=90.14 | ResD=91.31 (ens=91.48, B1%=66.0%/0.50%)
+  [VisA pcb4_to_pcb2] DINO(t3)=86.91 (t1=85.74) | B1=53.44 | LR=87.29 | ResD=92.59 (ens=93.14, B1%=71.0%/0.00%)
+  [Lot-II -> pcb2] DINO(t3)=86.91 (B1%=40.0%) | ResD=88.88 (ens=89.46) | A(1.65%)=41.4%/0.40% | A(1.00%)=29.4%/0.25% | B1%=68.0%/0.75%
+  [Unified Target pcb3] ready in 71.2s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=405 nrm + 100 anom | s2=0.264px
+  [VisA pcb1_to_pcb3] DINO(t3)=93.14 (t1=92.01) | B1=42.51 | LR=92.45 | ResD=94.50 (ens=94.81, B1%=89.0%/2.96%)
+  [VisA pcb2_to_pcb3] DINO(t3)=93.14 (t1=92.01) | B1=35.79 | LR=74.42 | ResD=96.04 (ens=96.36, B1%=82.0%/0.74%)
+  [VisA pcb4_to_pcb3] DINO(t3)=93.14 (t1=92.01) | B1=55.84 | LR=83.11 | ResD=92.69 (ens=93.14, B1%=68.0%/1.23%)
+  [Lot-II -> pcb3] DINO(t3)=93.14 (B1%=75.0%) | ResD=92.76 (ens=93.36) | A(1.65%)=30.6%/0.00% | A(1.00%)=19.6%/0.00% | B1%=77.0%/0.74%
+  [Unified Target pcb4] ready in 71.1s | anchor=0 (excl.) | ref=400 nrm, cal=200 nrm, test=404 nrm + 100 anom | s2=0.202px
+  [VisA pcb1_to_pcb4] DINO(t3)=98.93 (t1=99.10) | B1=50.01 | LR=97.01 | ResD=93.38 (ens=93.91, B1%=75.0%/2.48%)
+  [VisA pcb2_to_pcb4] DINO(t3)=98.93 (t1=99.10) | B1=70.41 | LR=94.01 | ResD=95.98 (ens=96.02, B1%=64.0%/1.24%)
+  [VisA pcb3_to_pcb4] DINO(t3)=98.93 (t1=99.10) | B1=67.98 | LR=96.50 | ResD=94.70 (ens=95.09, B1%=53.0%/0.50%)
+  [Lot-II -> pcb4] DINO(t3)=98.93 (B1%=96.0%) | ResD=95.02 (ens=95.60) | A(1.65%)=32.2%/0.15% | A(1.00%)=25.8%/0.05% | B1%=67.0%/0.74%
+
+================================================================================================
+=== P0 AUDIT DONE in 737.5s -> /home/gongwl/tvc_exp/visa_v2_exp/p0_unified_transfer_audit_a5000.json ===
+WIN COUNTS: {'visa_12dir_resd_gt_t3': 8, 'visa_12dir_resd_gt_t1': 9, 'visa_12dir_resd_gt_lr': 6, 'lot2_4tgt_resd_gt_t3': 3, 'lot2_4tgt_resd_gt_t1': 3, 'lot2_4tgt_resd_gt_lr': 2}
+
+--- VisA 12-Dir Summary ---
+  DINOv2L_Scalar_t3     : AP=90.85 (ens 90.85) | A1%=75.35/ 2.02 | B1%=59.00 (ens 59.00)/0.44 | B2%=67.25/1.11
+  DINOv2L_Scalar_t1     : AP=89.51 (ens 89.51) | A1%=68.83/ 2.16 | B1%=52.50 (ens 52.50)/0.50 | B2%=62.50/1.11
+  ResHead_DINOv2L_Only  : AP=93.46 (ens 93.84) | A1%=86.38/ 3.20 | B1%=68.57 (ens 72.08)/1.17 | B2%=82.50/2.09
+  Branch1               : AP=53.21 (ens 59.81) | A1%=65.93/41.28 | B1%=21.07 (ens 21.33)/2.90 | B2%=28.25/2.61
+  Lite_Scalar           : AP=89.18 (ens 90.12) | A1%=86.98/27.82 | B1%=53.95 (ens 55.92)/0.70 | B2%=71.50/1.61
+  Lite_Residual         : AP=90.80 (ens 91.83) | A1%=89.78/34.69 | B1%=68.82 (ens 72.33)/1.48 | B2%=79.58/2.40
+  Lite_Scalar_FDSS      : AP=89.33 (ens 90.18) | A1%=85.68/29.71 | B1%=56.95 (ens 59.08)/0.77 | B2%=72.83/1.63
+  Lite_Residual_FDSS    : AP=89.57 (ens 90.63) | A1%=86.05/35.49 | B1%=67.73 (ens 70.42)/1.56 | B2%=77.33/2.27
+
+--- Lot-II -> VisA Summary ---
+  DINOv2L_Scalar_t3     : AP=90.85 (ens 90.85) | A1.65%=18.85/ 0.06 | A1.00%=12.45/ 0.06 | B1%=59.00 (ens 59.00)/0.43
+  DINOv2L_Scalar_t1     : AP=89.51 (ens 89.51) | A1.65%=25.45/ 0.14 | A1.00%=17.50/ 0.06 | B1%=52.50 (ens 52.50)/0.49
+  ResHead_DINOv2L_Only  : AP=91.26 (ens 91.92) | A1.65%=35.45/ 0.23 | A1.00%=24.15/ 0.12 | B1%=63.05 (ens 66.75)/0.87
+  Branch1               : AP=40.84 (ens 49.44) | A1.65%=10.15/ 4.03 | A1.00%= 5.35/ 1.96 | B1%=11.75 (ens 16.25)/1.44
+  Lite_Scalar           : AP=86.05 (ens 88.34) | A1.65%=16.25/ 0.60 | A1.00%=10.65/ 0.32 | B1%=43.95 (ens 44.25)/0.73
+  Lite_Residual         : AP=87.31 (ens 89.65) | A1.65%=16.25/ 0.90 | A1.00%= 9.90/ 0.28 | B1%=56.55 (ens 60.50)/0.88
+  Lite_Scalar_FDSS      : AP=86.47 (ens 89.31) | A1.65%=25.80/ 1.14 | A1.00%=16.60/ 0.42 | B1%=44.85 (ens 45.25)/0.78
+  Lite_Residual_FDSS    : AP=87.88 (ens 90.47) | A1.65%=24.55/ 1.02 | A1.00%=15.55/ 0.52 | B1%=57.40 (ens 63.25)/0.98
+
+--- Cal Sample-Size Sensitivity (Lot-II ResHead_DINOv2L vs DINOv2-L t3, 100 trials) ---
+{
+  "DINOv2L_Scalar_t3": {
+    "50": {
+      "rec1_mean": 73.03,
+      "rec1_std": 11.81,
+      "fpr1_mean": 2.54,
+      "fpr1_std": 2.04
+    },
+    "100": {
+      "rec1_mean": 70.01,
+      "rec1_std": 10.91,
+      "fpr1_mean": 2.02,
+      "fpr1_std": 1.53
+    },
+    "200": {
+      "rec1_mean": 68.28,
+      "rec1_std": 7.45,
+      "fpr1_mean": 1.49,
+      "fpr1_std": 1.04
+    },
+    "300": {
+      "rec1_mean": 67.13,
+      "rec1_std": 5.67,
+      "fpr1_mean": 1.4,
+      "fpr1_std": 0.94
+    }
+  },
+  "ResHead_DINOv2L_Only": {
+    "50": {
+      "rec1_mean": 72.46,
+      "rec1_std": 13.93,
+      "fpr1_mean": 2.4,
+      "fpr1_std": 2.21
+    },
+    "100": {
+      "rec1_mean": 71.31,
+      "rec1_std": 11.94,
+      "fpr1_mean": 1.92,
+      "fpr1_std": 1.45
+    },
+    "200": {
+      "rec1_mean": 70.81,
+      "rec1_std": 7.59,
+      "fpr1_mean": 1.49,
+      "fpr1_std": 1.09
+    },
+    "300": {
+      "rec1_mean": 70.72,
+      "rec1_std": 5.67,
+      "fpr1_mean": 1.37,
+      "fpr1_std": 0.94
+    }
+  }
+}

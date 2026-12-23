@@ -1,0 +1,3917 @@
+{
+  "experiment": "Cross-Domain Frozen Transfer: Proprietary Industrial Lot-II (5 Outer Folds) -> Public VisA pcb1-pcb4",
+  "source_weights_dir": "/home/gongwl/tvc_exp/zero_leak_5x4_outer_weights",
+  "target_dataset": "/home/gongwl/caee_exp/VisA_pcb",
+  "zero_target_defect_labels": true,
+  "zero_retraining": true,
+  "input_sizing_note": "Optical CNNs & FDSSNet run at their exact frozen Lot-II trained sizes (128x240, 192x360, 224x420) with strict=True checkpoint loading; frozen DINOv2-L (336x336) and WRN50-2 (256x256) run at native square VisA resolution.",
+  "elapsed_sec": 413.9,
+  "macro_4pcb": {
+    "DINOv2L_Scalar": {
+      "mean_ap": 89.51,
+      "mean_roc": 95.76,
+      "ens_ap": 89.51,
+      "ens_roc": 95.76,
+      "regime_A_recall": null,
+      "regime_A_fpr": null,
+      "regime_B1_recall": 52.5,
+      "regime_B1_fpr": 0.49,
+      "regime_B2_recall": 62.5,
+      "regime_B2_fpr": 1.11,
+      "ens_B1_recall": 52.5,
+      "ens_B1_fpr": 0.49,
+      "ens_B2_recall": 62.5,
+      "ens_B2_fpr": 1.11
+    },
+    "ResHead_DINOv2L_Only": {
+      "mean_ap": 91.26,
+      "mean_roc": 96.31,
+      "ens_ap": 91.92,
+      "ens_roc": 96.47,
+      "regime_A_recall": null,
+      "regime_A_fpr": null,
+      "regime_B1_recall": 63.05,
+      "regime_B1_fpr": 0.87,
+      "regime_B2_recall": 71.2,
+      "regime_B2_fpr": 1.76,
+      "ens_B1_recall": 66.75,
+      "ens_B1_fpr": 0.74,
+      "ens_B2_recall": 73.75,
+      "ens_B2_fpr": 1.24
+    },
+    "Branch1": {
+      "mean_ap": 40.15,
+      "mean_roc": 64.96,
+      "ens_ap": 47.69,
+      "ens_roc": 76.22,
+      "regime_A_recall": 8.45,
+      "regime_A_fpr": 3.16,
+      "regime_B1_recall": 11.55,
+      "regime_B1_fpr": 1.41,
+      "regime_B2_recall": 15.7,
+      "regime_B2_fpr": 2.32,
+      "ens_B1_recall": 18.75,
+      "ens_B1_fpr": 1.37,
+      "ens_B2_recall": 22.75,
+      "ens_B2_fpr": 2.24
+    },
+    "Lite_Scalar": {
+      "mean_ap": 85.94,
+      "mean_roc": 94.85,
+      "ens_ap": 88.17,
+      "ens_roc": 96.19,
+      "regime_A_recall": 15.2,
+      "regime_A_fpr": 0.42,
+      "regime_B1_recall": 43.8,
+      "regime_B1_fpr": 0.72,
+      "regime_B2_recall": 57.75,
+      "regime_B2_fpr": 1.4,
+      "ens_B1_recall": 44.75,
+      "ens_B1_fpr": 0.62,
+      "ens_B2_recall": 60.75,
+      "ens_B2_fpr": 1.49
+    },
+    "Lite_Residual": {
+      "mean_ap": 87.17,
+      "mean_roc": 95.19,
+      "ens_ap": 89.54,
+      "ens_roc": 96.54,
+      "regime_A_recall": 15.85,
+      "regime_A_fpr": 0.64,
+      "regime_B1_recall": 55.7,
+      "regime_B1_fpr": 0.78,
+      "regime_B2_recall": 65.3,
+      "regime_B2_fpr": 1.69,
+      "ens_B1_recall": 60.25,
+      "ens_B1_fpr": 0.93,
+      "ens_B2_recall": 69.25,
+      "ens_B2_fpr": 1.36
+    },
+    "Lite_Scalar_FDSS": {
+      "mean_ap": 86.42,
+      "mean_roc": 95.09,
+      "ens_ap": 89.26,
+      "ens_roc": 96.64,
+      "regime_A_recall": 24.6,
+      "regime_A_fpr": 0.83,
+      "regime_B1_recall": 45.2,
+      "regime_B1_fpr": 0.77,
+      "regime_B2_recall": 56.2,
+      "regime_B2_fpr": 1.36,
+      "ens_B1_recall": 45.25,
+      "ens_B1_fpr": 0.62,
+      "ens_B2_recall": 61.0,
+      "ens_B2_fpr": 1.17
+    },
+    "Lite_Residual_FDSS": {
+      "mean_ap": 87.78,
+      "mean_roc": 95.62,
+      "ens_ap": 90.18,
+      "ens_roc": 97.08,
+      "regime_A_recall": 22.95,
+      "regime_A_fpr": 0.81,
+      "regime_B1_recall": 55.9,
+      "regime_B1_fpr": 0.88,
+      "regime_B2_recall": 66.4,
+      "regime_B2_fpr": 1.44,
+      "ens_B1_recall": 64.25,
+      "ens_B1_fpr": 0.93,
+      "ens_B2_recall": 73.5,
+      "ens_B2_fpr": 1.55
+    }
+  },
+  "per_target": {
+    "pcb1": {
+      "regime_C_indomain_visa": {},
+      "per_mode": {
+        "DINOv2L_Scalar": {
+          "mean_ap": 81.18,
+          "std_ap": 0.0,
+          "mean_roc": 93.51,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 15.0,
+          "regime_B1_mean_fpr": 0.0,
+          "regime_B2_mean_recall": 36.0,
+          "regime_B2_mean_fpr": 1.24,
+          "ensemble_5fold": {
+            "ap": 81.18,
+            "roc": 93.51,
+            "regime_B_1pct": {
+              "tp": 15,
+              "fp": 0,
+              "recall": 15.0,
+              "fpr": 0.0
+            },
+            "regime_B_2pct": {
+              "tp": 36,
+              "fp": 5,
+              "recall": 36.0,
+              "fpr": 1.24
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 81.18,
+              "roc": 93.51,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 5,
+                "recall": 36.0,
+                "fpr": 1.24
+              }
+            },
+            {
+              "ap": 81.18,
+              "roc": 93.51,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 5,
+                "recall": 36.0,
+                "fpr": 1.24
+              }
+            },
+            {
+              "ap": 81.18,
+              "roc": 93.51,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 5,
+                "recall": 36.0,
+                "fpr": 1.24
+              }
+            },
+            {
+              "ap": 81.18,
+              "roc": 93.51,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 5,
+                "recall": 36.0,
+                "fpr": 1.24
+              }
+            },
+            {
+              "ap": 81.18,
+              "roc": 93.51,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 5,
+                "recall": 36.0,
+                "fpr": 1.24
+              }
+            }
+          ]
+        },
+        "ResHead_DINOv2L_Only": {
+          "mean_ap": 88.37,
+          "std_ap": 1.52,
+          "mean_roc": 95.36,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 50.6,
+          "regime_B1_mean_fpr": 0.7,
+          "regime_B2_mean_recall": 55.8,
+          "regime_B2_mean_fpr": 1.04,
+          "ensemble_5fold": {
+            "ap": 89.27,
+            "roc": 95.57,
+            "regime_B_1pct": {
+              "tp": 55,
+              "fp": 3,
+              "recall": 55.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 61,
+              "fp": 4,
+              "recall": 61.0,
+              "fpr": 0.99
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 89.38,
+              "roc": 95.3,
+              "regime_B_1pct": {
+                "tp": 48,
+                "fp": 1,
+                "recall": 48.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 58,
+                "fp": 3,
+                "recall": 58.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 87.69,
+              "roc": 95.4,
+              "regime_B_1pct": {
+                "tp": 43,
+                "fp": 2,
+                "recall": 43.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 51,
+                "fp": 4,
+                "recall": 51.0,
+                "fpr": 0.99
+              }
+            },
+            {
+              "ap": 87.51,
+              "roc": 95.31,
+              "regime_B_1pct": {
+                "tp": 48,
+                "fp": 5,
+                "recall": 48.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 54,
+                "fp": 7,
+                "recall": 54.0,
+                "fpr": 1.74
+              }
+            },
+            {
+              "ap": 86.49,
+              "roc": 95.08,
+              "regime_B_1pct": {
+                "tp": 52,
+                "fp": 4,
+                "recall": 52.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 53,
+                "fp": 4,
+                "recall": 53.0,
+                "fpr": 0.99
+              }
+            },
+            {
+              "ap": 90.79,
+              "roc": 95.71,
+              "regime_B_1pct": {
+                "tp": 62,
+                "fp": 2,
+                "recall": 62.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 63,
+                "fp": 3,
+                "recall": 63.0,
+                "fpr": 0.74
+              }
+            }
+          ]
+        },
+        "Branch1": {
+          "mean_ap": 35.87,
+          "std_ap": 12.88,
+          "mean_roc": 62.89,
+          "regime_A_mean_recall": 0.2,
+          "regime_A_mean_fpr": 0.0,
+          "regime_B1_mean_recall": 8.2,
+          "regime_B1_mean_fpr": 1.14,
+          "regime_B2_mean_recall": 9.8,
+          "regime_B2_mean_fpr": 2.03,
+          "ensemble_5fold": {
+            "ap": 36.65,
+            "roc": 73.26,
+            "regime_B_1pct": {
+              "tp": 5,
+              "fp": 2,
+              "recall": 5.0,
+              "fpr": 0.5
+            },
+            "regime_B_2pct": {
+              "tp": 9,
+              "fp": 7,
+              "recall": 9.0,
+              "fpr": 1.74
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 0,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 48.36,
+              "roc": 76.93,
+              "regime_B_1pct": {
+                "tp": 17,
+                "fp": 6,
+                "recall": 17.0,
+                "fpr": 1.49
+              },
+              "regime_B_2pct": {
+                "tp": 21,
+                "fp": 12,
+                "recall": 21.0,
+                "fpr": 2.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 0,
+                "recall": 1.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 42.62,
+              "roc": 72.97,
+              "regime_B_1pct": {
+                "tp": 7,
+                "fp": 3,
+                "recall": 7.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 9,
+                "fp": 9,
+                "recall": 9.0,
+                "fpr": 2.23
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 22.01,
+              "roc": 34.58,
+              "regime_B_1pct": {
+                "tp": 3,
+                "fp": 1,
+                "recall": 3.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 5,
+                "fp": 2,
+                "recall": 5.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 18.66,
+              "roc": 46.43,
+              "regime_B_1pct": {
+                "tp": 0,
+                "fp": 2,
+                "recall": 0.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 0,
+                "fp": 3,
+                "recall": 0.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 47.69,
+              "roc": 83.53,
+              "regime_B_1pct": {
+                "tp": 14,
+                "fp": 11,
+                "recall": 14.0,
+                "fpr": 2.73
+              },
+              "regime_B_2pct": {
+                "tp": 14,
+                "fp": 15,
+                "recall": 14.0,
+                "fpr": 3.72
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar": {
+          "mean_ap": 84.81,
+          "std_ap": 2.57,
+          "mean_roc": 95.3,
+          "regime_A_mean_recall": 9.2,
+          "regime_A_mean_fpr": 0.15,
+          "regime_B1_mean_recall": 20.0,
+          "regime_B1_mean_fpr": 0.5,
+          "regime_B2_mean_recall": 46.0,
+          "regime_B2_mean_fpr": 0.99,
+          "ensemble_5fold": {
+            "ap": 86.3,
+            "roc": 95.94,
+            "regime_B_1pct": {
+              "tp": 19,
+              "fp": 1,
+              "recall": 19.0,
+              "fpr": 0.25
+            },
+            "regime_B_2pct": {
+              "tp": 49,
+              "fp": 3,
+              "recall": 49.0,
+              "fpr": 0.74
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 5,
+              "fp": 0,
+              "recall": 5.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 87.57,
+              "roc": 96.1,
+              "regime_B_1pct": {
+                "tp": 29,
+                "fp": 2,
+                "recall": 29.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 60,
+                "fp": 4,
+                "recall": 60.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 28,
+                "fp": 2,
+                "recall": 28.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 86.44,
+              "roc": 95.82,
+              "regime_B_1pct": {
+                "tp": 21,
+                "fp": 1,
+                "recall": 21.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 48,
+                "fp": 6,
+                "recall": 48.0,
+                "fpr": 1.49
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 4,
+                "fp": 0,
+                "recall": 4.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 82.59,
+              "roc": 94.42,
+              "regime_B_1pct": {
+                "tp": 17,
+                "fp": 2,
+                "recall": 17.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 4,
+                "recall": 46.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 1,
+                "recall": 5.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 80.93,
+              "roc": 94.04,
+              "regime_B_1pct": {
+                "tp": 13,
+                "fp": 3,
+                "recall": 13.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 28,
+                "fp": 3,
+                "recall": 28.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 0,
+                "recall": 5.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 86.51,
+              "roc": 96.11,
+              "regime_B_1pct": {
+                "tp": 20,
+                "fp": 2,
+                "recall": 20.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 48,
+                "fp": 3,
+                "recall": 48.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 4,
+                "fp": 0,
+                "recall": 4.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Residual": {
+          "mean_ap": 91.08,
+          "std_ap": 2.62,
+          "mean_roc": 97.25,
+          "regime_A_mean_recall": 7.0,
+          "regime_A_mean_fpr": 0.1,
+          "regime_B1_mean_recall": 64.2,
+          "regime_B1_mean_fpr": 0.69,
+          "regime_B2_mean_recall": 74.4,
+          "regime_B2_mean_fpr": 1.64,
+          "ensemble_5fold": {
+            "ap": 91.97,
+            "roc": 97.81,
+            "regime_B_1pct": {
+              "tp": 72,
+              "fp": 3,
+              "recall": 72.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 83,
+              "fp": 5,
+              "recall": 83.0,
+              "fpr": 1.24
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 1,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 92.37,
+              "roc": 97.54,
+              "regime_B_1pct": {
+                "tp": 77,
+                "fp": 3,
+                "recall": 77.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 86,
+                "fp": 12,
+                "recall": 86.0,
+                "fpr": 2.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 91.55,
+              "roc": 97.35,
+              "regime_B_1pct": {
+                "tp": 65,
+                "fp": 2,
+                "recall": 65.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 69,
+                "fp": 5,
+                "recall": 69.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 0,
+                "recall": 1.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 87.97,
+              "roc": 96.51,
+              "regime_B_1pct": {
+                "tp": 62,
+                "fp": 3,
+                "recall": 62.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 69,
+                "fp": 6,
+                "recall": 69.0,
+                "fpr": 1.49
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 1,
+                "recall": 0.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 88.44,
+              "roc": 96.55,
+              "regime_B_1pct": {
+                "tp": 45,
+                "fp": 4,
+                "recall": 45.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 69,
+                "fp": 5,
+                "recall": 69.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 2,
+                "fp": 0,
+                "recall": 2.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 95.05,
+              "roc": 98.3,
+              "regime_B_1pct": {
+                "tp": 72,
+                "fp": 2,
+                "recall": 72.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 79,
+                "fp": 5,
+                "recall": 79.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar_FDSS": {
+          "mean_ap": 84.69,
+          "std_ap": 2.05,
+          "mean_roc": 95.23,
+          "regime_A_mean_recall": 12.2,
+          "regime_A_mean_fpr": 0.35,
+          "regime_B1_mean_recall": 23.0,
+          "regime_B1_mean_fpr": 0.59,
+          "regime_B2_mean_recall": 44.2,
+          "regime_B2_mean_fpr": 0.89,
+          "ensemble_5fold": {
+            "ap": 86.74,
+            "roc": 96.05,
+            "regime_B_1pct": {
+              "tp": 21,
+              "fp": 2,
+              "recall": 21.0,
+              "fpr": 0.5
+            },
+            "regime_B_2pct": {
+              "tp": 50,
+              "fp": 3,
+              "recall": 50.0,
+              "fpr": 0.74
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 6,
+              "fp": 1,
+              "recall": 6.0,
+              "fpr": 0.25
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 87.89,
+              "roc": 96.09,
+              "regime_B_1pct": {
+                "tp": 31,
+                "fp": 2,
+                "recall": 31.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 52,
+                "fp": 3,
+                "recall": 52.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 26,
+                "fp": 2,
+                "recall": 26.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 84.75,
+              "roc": 95.13,
+              "regime_B_1pct": {
+                "tp": 19,
+                "fp": 1,
+                "recall": 19.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 51,
+                "fp": 4,
+                "recall": 51.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 1,
+                "recall": 5.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 84.85,
+              "roc": 95.23,
+              "regime_B_1pct": {
+                "tp": 27,
+                "fp": 3,
+                "recall": 27.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 53,
+                "fp": 5,
+                "recall": 53.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 1,
+                "recall": 5.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 81.41,
+              "roc": 94.19,
+              "regime_B_1pct": {
+                "tp": 13,
+                "fp": 3,
+                "recall": 13.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 30,
+                "fp": 3,
+                "recall": 30.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 21,
+                "fp": 3,
+                "recall": 21.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 84.54,
+              "roc": 95.53,
+              "regime_B_1pct": {
+                "tp": 25,
+                "fp": 3,
+                "recall": 25.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 35,
+                "fp": 3,
+                "recall": 35.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 4,
+                "fp": 0,
+                "recall": 4.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Residual_FDSS": {
+          "mean_ap": 90.66,
+          "std_ap": 1.02,
+          "mean_roc": 97.21,
+          "regime_A_mean_recall": 12.4,
+          "regime_A_mean_fpr": 0.2,
+          "regime_B1_mean_recall": 63.4,
+          "regime_B1_mean_fpr": 0.79,
+          "regime_B2_mean_recall": 73.0,
+          "regime_B2_mean_fpr": 1.04,
+          "ensemble_5fold": {
+            "ap": 90.87,
+            "roc": 97.73,
+            "regime_B_1pct": {
+              "tp": 68,
+              "fp": 3,
+              "recall": 68.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 82,
+              "fp": 5,
+              "recall": 82.0,
+              "fpr": 1.24
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 2,
+              "fp": 1,
+              "recall": 2.0,
+              "fpr": 0.25
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 91.71,
+              "roc": 97.36,
+              "regime_B_1pct": {
+                "tp": 65,
+                "fp": 1,
+                "recall": 65.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 77,
+                "fp": 4,
+                "recall": 77.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 29,
+                "fp": 1,
+                "recall": 29.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 90.02,
+              "roc": 96.93,
+              "regime_B_1pct": {
+                "tp": 62,
+                "fp": 4,
+                "recall": 62.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 68,
+                "fp": 4,
+                "recall": 68.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 1,
+                "recall": 5.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 89.66,
+              "roc": 97.0,
+              "regime_B_1pct": {
+                "tp": 73,
+                "fp": 3,
+                "recall": 73.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 77,
+                "fp": 4,
+                "recall": 77.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 1,
+                "recall": 0.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 89.84,
+              "roc": 96.96,
+              "regime_B_1pct": {
+                "tp": 49,
+                "fp": 4,
+                "recall": 49.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 69,
+                "fp": 4,
+                "recall": 69.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 28,
+                "fp": 1,
+                "recall": 28.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 92.08,
+              "roc": 97.81,
+              "regime_B_1pct": {
+                "tp": 68,
+                "fp": 4,
+                "recall": 68.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 74,
+                "fp": 5,
+                "recall": 74.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pcb2": {
+      "regime_C_indomain_visa": {},
+      "per_mode": {
+        "DINOv2L_Scalar": {
+          "mean_ap": 85.74,
+          "std_ap": 0.0,
+          "mean_roc": 93.72,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 32.0,
+          "regime_B1_mean_fpr": 0.25,
+          "regime_B2_mean_recall": 46.0,
+          "regime_B2_mean_fpr": 0.5,
+          "ensemble_5fold": {
+            "ap": 85.74,
+            "roc": 93.72,
+            "regime_B_1pct": {
+              "tp": 32,
+              "fp": 1,
+              "recall": 32.0,
+              "fpr": 0.25
+            },
+            "regime_B_2pct": {
+              "tp": 46,
+              "fp": 2,
+              "recall": 46.0,
+              "fpr": 0.5
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 85.74,
+              "roc": 93.72,
+              "regime_B_1pct": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 85.74,
+              "roc": 93.72,
+              "regime_B_1pct": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 85.74,
+              "roc": 93.72,
+              "regime_B_1pct": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 85.74,
+              "roc": 93.72,
+              "regime_B_1pct": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 85.74,
+              "roc": 93.72,
+              "regime_B_1pct": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              }
+            }
+          ]
+        },
+        "ResHead_DINOv2L_Only": {
+          "mean_ap": 88.89,
+          "std_ap": 0.68,
+          "mean_roc": 93.97,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 59.0,
+          "regime_B1_mean_fpr": 0.75,
+          "regime_B2_mean_recall": 67.0,
+          "regime_B2_mean_fpr": 1.2,
+          "ensemble_5fold": {
+            "ap": 89.46,
+            "roc": 94.05,
+            "regime_B_1pct": {
+              "tp": 68,
+              "fp": 3,
+              "recall": 68.0,
+              "fpr": 0.75
+            },
+            "regime_B_2pct": {
+              "tp": 70,
+              "fp": 4,
+              "recall": 70.0,
+              "fpr": 1.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 89.19,
+              "roc": 94.25,
+              "regime_B_1pct": {
+                "tp": 66,
+                "fp": 3,
+                "recall": 66.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 6,
+                "recall": 71.0,
+                "fpr": 1.5
+              }
+            },
+            {
+              "ap": 87.65,
+              "roc": 93.33,
+              "regime_B_1pct": {
+                "tp": 45,
+                "fp": 2,
+                "recall": 45.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 70,
+                "fp": 5,
+                "recall": 70.0,
+                "fpr": 1.25
+              }
+            },
+            {
+              "ap": 89.28,
+              "roc": 93.97,
+              "regime_B_1pct": {
+                "tp": 60,
+                "fp": 4,
+                "recall": 60.0,
+                "fpr": 1.0
+              },
+              "regime_B_2pct": {
+                "tp": 68,
+                "fp": 5,
+                "recall": 68.0,
+                "fpr": 1.25
+              }
+            },
+            {
+              "ap": 88.71,
+              "roc": 94.29,
+              "regime_B_1pct": {
+                "tp": 63,
+                "fp": 3,
+                "recall": 63.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 65,
+                "fp": 5,
+                "recall": 65.0,
+                "fpr": 1.25
+              }
+            },
+            {
+              "ap": 89.61,
+              "roc": 94.0,
+              "regime_B_1pct": {
+                "tp": 61,
+                "fp": 3,
+                "recall": 61.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 61,
+                "fp": 3,
+                "recall": 61.0,
+                "fpr": 0.75
+              }
+            }
+          ]
+        },
+        "Branch1": {
+          "mean_ap": 44.7,
+          "std_ap": 25.79,
+          "mean_roc": 59.54,
+          "regime_A_mean_recall": 0.6,
+          "regime_A_mean_fpr": 0.0,
+          "regime_B1_mean_recall": 13.6,
+          "regime_B1_mean_fpr": 1.0,
+          "regime_B2_mean_recall": 22.6,
+          "regime_B2_mean_fpr": 1.8,
+          "ensemble_5fold": {
+            "ap": 56.42,
+            "roc": 79.06,
+            "regime_B_1pct": {
+              "tp": 28,
+              "fp": 10,
+              "recall": 28.0,
+              "fpr": 2.5
+            },
+            "regime_B_2pct": {
+              "tp": 33,
+              "fp": 10,
+              "recall": 33.0,
+              "fpr": 2.5
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 0,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 74.39,
+              "roc": 90.16,
+              "regime_B_1pct": {
+                "tp": 41,
+                "fp": 7,
+                "recall": 41.0,
+                "fpr": 1.75
+              },
+              "regime_B_2pct": {
+                "tp": 45,
+                "fp": 11,
+                "recall": 45.0,
+                "fpr": 2.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 11.68,
+              "roc": 14.12,
+              "regime_B_1pct": {
+                "tp": 0,
+                "fp": 4,
+                "recall": 0.0,
+                "fpr": 1.0
+              },
+              "regime_B_2pct": {
+                "tp": 0,
+                "fp": 8,
+                "recall": 0.0,
+                "fpr": 2.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 17.14,
+              "roc": 34.36,
+              "regime_B_1pct": {
+                "tp": 0,
+                "fp": 4,
+                "recall": 0.0,
+                "fpr": 1.0
+              },
+              "regime_B_2pct": {
+                "tp": 1,
+                "fp": 6,
+                "recall": 1.0,
+                "fpr": 1.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 52.45,
+              "roc": 73.37,
+              "regime_B_1pct": {
+                "tp": 14,
+                "fp": 2,
+                "recall": 14.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 20,
+                "fp": 4,
+                "recall": 20.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 3,
+                "fp": 0,
+                "recall": 3.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 67.82,
+              "roc": 85.71,
+              "regime_B_1pct": {
+                "tp": 13,
+                "fp": 3,
+                "recall": 13.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 47,
+                "fp": 7,
+                "recall": 47.0,
+                "fpr": 1.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar": {
+          "mean_ap": 83.0,
+          "std_ap": 6.93,
+          "mean_roc": 93.28,
+          "regime_A_mean_recall": 5.6,
+          "regime_A_mean_fpr": 0.2,
+          "regime_B1_mean_recall": 29.6,
+          "regime_B1_mean_fpr": 0.45,
+          "regime_B2_mean_recall": 41.0,
+          "regime_B2_mean_fpr": 0.5,
+          "ensemble_5fold": {
+            "ap": 87.42,
+            "roc": 96.49,
+            "regime_B_1pct": {
+              "tp": 33,
+              "fp": 1,
+              "recall": 33.0,
+              "fpr": 0.25
+            },
+            "regime_B_2pct": {
+              "tp": 41,
+              "fp": 2,
+              "recall": 41.0,
+              "fpr": 0.5
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 2,
+              "fp": 1,
+              "recall": 2.0,
+              "fpr": 0.25
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 89.23,
+              "roc": 97.45,
+              "regime_B_1pct": {
+                "tp": 37,
+                "fp": 1,
+                "recall": 37.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 54,
+                "fp": 2,
+                "recall": 54.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 19,
+                "fp": 1,
+                "recall": 19.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 72.74,
+              "roc": 85.77,
+              "regime_B_1pct": {
+                "tp": 28,
+                "fp": 3,
+                "recall": 28.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 29,
+                "fp": 3,
+                "recall": 29.0,
+                "fpr": 0.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 1,
+                "recall": 0.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 76.78,
+              "roc": 90.56,
+              "regime_B_1pct": {
+                "tp": 12,
+                "fp": 2,
+                "recall": 12.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 27,
+                "fp": 2,
+                "recall": 27.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 1,
+                "recall": 1.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 89.67,
+              "roc": 96.67,
+              "regime_B_1pct": {
+                "tp": 26,
+                "fp": 1,
+                "recall": 26.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 42,
+                "fp": 1,
+                "recall": 42.0,
+                "fpr": 0.25
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 8,
+                "fp": 1,
+                "recall": 8.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 86.57,
+              "roc": 95.93,
+              "regime_B_1pct": {
+                "tp": 45,
+                "fp": 2,
+                "recall": 45.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 53,
+                "fp": 2,
+                "recall": 53.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Residual": {
+          "mean_ap": 84.33,
+          "std_ap": 6.52,
+          "mean_roc": 93.57,
+          "regime_A_mean_recall": 5.0,
+          "regime_A_mean_fpr": 0.1,
+          "regime_B1_mean_recall": 39.8,
+          "regime_B1_mean_fpr": 0.55,
+          "regime_B2_mean_recall": 52.2,
+          "regime_B2_mean_fpr": 0.85,
+          "ensemble_5fold": {
+            "ap": 88.83,
+            "roc": 96.41,
+            "regime_B_1pct": {
+              "tp": 43,
+              "fp": 3,
+              "recall": 43.0,
+              "fpr": 0.75
+            },
+            "regime_B_2pct": {
+              "tp": 61,
+              "fp": 5,
+              "recall": 61.0,
+              "fpr": 1.25
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 1,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 90.33,
+              "roc": 97.21,
+              "regime_B_1pct": {
+                "tp": 59,
+                "fp": 2,
+                "recall": 59.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 66,
+                "fp": 4,
+                "recall": 66.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 15,
+                "fp": 1,
+                "recall": 15.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 75.81,
+              "roc": 88.39,
+              "regime_B_1pct": {
+                "tp": 19,
+                "fp": 2,
+                "recall": 19.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 32,
+                "fp": 3,
+                "recall": 32.0,
+                "fpr": 0.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 76.95,
+              "roc": 90.26,
+              "regime_B_1pct": {
+                "tp": 21,
+                "fp": 2,
+                "recall": 21.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 38,
+                "fp": 4,
+                "recall": 38.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 89.77,
+              "roc": 96.39,
+              "regime_B_1pct": {
+                "tp": 39,
+                "fp": 1,
+                "recall": 39.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 63,
+                "fp": 2,
+                "recall": 63.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 10,
+                "fp": 1,
+                "recall": 10.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 88.8,
+              "roc": 95.6,
+              "regime_B_1pct": {
+                "tp": 61,
+                "fp": 4,
+                "recall": 61.0,
+                "fpr": 1.0
+              },
+              "regime_B_2pct": {
+                "tp": 62,
+                "fp": 4,
+                "recall": 62.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar_FDSS": {
+          "mean_ap": 82.5,
+          "std_ap": 5.93,
+          "mean_roc": 92.96,
+          "regime_A_mean_recall": 12.6,
+          "regime_A_mean_fpr": 0.2,
+          "regime_B1_mean_recall": 26.6,
+          "regime_B1_mean_fpr": 0.35,
+          "regime_B2_mean_recall": 37.4,
+          "regime_B2_mean_fpr": 0.55,
+          "ensemble_5fold": {
+            "ap": 87.13,
+            "roc": 96.5,
+            "regime_B_1pct": {
+              "tp": 30,
+              "fp": 1,
+              "recall": 30.0,
+              "fpr": 0.25
+            },
+            "regime_B_2pct": {
+              "tp": 41,
+              "fp": 2,
+              "recall": 41.0,
+              "fpr": 0.5
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 7,
+              "fp": 1,
+              "recall": 7.0,
+              "fpr": 0.25
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 86.66,
+              "roc": 96.51,
+              "regime_B_1pct": {
+                "tp": 28,
+                "fp": 1,
+                "recall": 28.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 44,
+                "fp": 2,
+                "recall": 44.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 29,
+                "fp": 1,
+                "recall": 29.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 73.27,
+              "roc": 84.78,
+              "regime_B_1pct": {
+                "tp": 33,
+                "fp": 2,
+                "recall": 33.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 35,
+                "fp": 3,
+                "recall": 35.0,
+                "fpr": 0.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 1,
+                "recall": 5.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 77.97,
+              "roc": 91.0,
+              "regime_B_1pct": {
+                "tp": 16,
+                "fp": 2,
+                "recall": 16.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 30,
+                "fp": 2,
+                "recall": 30.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 89.18,
+              "roc": 96.55,
+              "regime_B_1pct": {
+                "tp": 26,
+                "fp": 1,
+                "recall": 26.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 41,
+                "fp": 1,
+                "recall": 41.0,
+                "fpr": 0.25
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 27,
+                "fp": 1,
+                "recall": 27.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 85.4,
+              "roc": 95.97,
+              "regime_B_1pct": {
+                "tp": 30,
+                "fp": 1,
+                "recall": 30.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 37,
+                "fp": 3,
+                "recall": 37.0,
+                "fpr": 0.75
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 2,
+                "fp": 1,
+                "recall": 2.0,
+                "fpr": 0.25
+              }
+            }
+          ]
+        },
+        "Lite_Residual_FDSS": {
+          "mean_ap": 83.99,
+          "std_ap": 5.42,
+          "mean_roc": 93.53,
+          "regime_A_mean_recall": 12.6,
+          "regime_A_mean_fpr": 0.2,
+          "regime_B1_mean_recall": 32.8,
+          "regime_B1_mean_fpr": 0.5,
+          "regime_B2_mean_recall": 50.2,
+          "regime_B2_mean_fpr": 0.8,
+          "ensemble_5fold": {
+            "ap": 87.55,
+            "roc": 96.42,
+            "regime_B_1pct": {
+              "tp": 46,
+              "fp": 2,
+              "recall": 46.0,
+              "fpr": 0.5
+            },
+            "regime_B_2pct": {
+              "tp": 60,
+              "fp": 4,
+              "recall": 60.0,
+              "fpr": 1.0
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 7,
+              "fp": 1,
+              "recall": 7.0,
+              "fpr": 0.25
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 87.01,
+              "roc": 96.57,
+              "regime_B_1pct": {
+                "tp": 42,
+                "fp": 2,
+                "recall": 42.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 52,
+                "fp": 4,
+                "recall": 52.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 23,
+                "fp": 2,
+                "recall": 23.0,
+                "fpr": 0.5
+              }
+            },
+            {
+              "ap": 75.11,
+              "roc": 87.37,
+              "regime_B_1pct": {
+                "tp": 23,
+                "fp": 2,
+                "recall": 23.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 35,
+                "fp": 2,
+                "recall": 35.0,
+                "fpr": 0.5
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 7,
+                "fp": 1,
+                "recall": 7.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 81.23,
+              "roc": 91.48,
+              "regime_B_1pct": {
+                "tp": 25,
+                "fp": 3,
+                "recall": 25.0,
+                "fpr": 0.75
+              },
+              "regime_B_2pct": {
+                "tp": 45,
+                "fp": 4,
+                "recall": 45.0,
+                "fpr": 1.0
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 90.98,
+              "roc": 96.76,
+              "regime_B_1pct": {
+                "tp": 36,
+                "fp": 1,
+                "recall": 36.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 68,
+                "fp": 1,
+                "recall": 68.0,
+                "fpr": 0.25
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 32,
+                "fp": 1,
+                "recall": 32.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 85.63,
+              "roc": 95.48,
+              "regime_B_1pct": {
+                "tp": 38,
+                "fp": 2,
+                "recall": 38.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 51,
+                "fp": 5,
+                "recall": 51.0,
+                "fpr": 1.25
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 0,
+                "recall": 1.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pcb3": {
+      "regime_C_indomain_visa": {},
+      "per_mode": {
+        "DINOv2L_Scalar": {
+          "mean_ap": 92.01,
+          "std_ap": 0.0,
+          "mean_roc": 96.12,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 67.0,
+          "regime_B1_mean_fpr": 0.74,
+          "regime_B2_mean_recall": 71.0,
+          "regime_B2_mean_fpr": 0.74,
+          "ensemble_5fold": {
+            "ap": 92.01,
+            "roc": 96.12,
+            "regime_B_1pct": {
+              "tp": 67,
+              "fp": 3,
+              "recall": 67.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 71,
+              "fp": 3,
+              "recall": 71.0,
+              "fpr": 0.74
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 92.01,
+              "roc": 96.12,
+              "regime_B_1pct": {
+                "tp": 67,
+                "fp": 3,
+                "recall": 67.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 3,
+                "recall": 71.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 92.01,
+              "roc": 96.12,
+              "regime_B_1pct": {
+                "tp": 67,
+                "fp": 3,
+                "recall": 67.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 3,
+                "recall": 71.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 92.01,
+              "roc": 96.12,
+              "regime_B_1pct": {
+                "tp": 67,
+                "fp": 3,
+                "recall": 67.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 3,
+                "recall": 71.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 92.01,
+              "roc": 96.12,
+              "regime_B_1pct": {
+                "tp": 67,
+                "fp": 3,
+                "recall": 67.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 3,
+                "recall": 71.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 92.01,
+              "roc": 96.12,
+              "regime_B_1pct": {
+                "tp": 67,
+                "fp": 3,
+                "recall": 67.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 71,
+                "fp": 3,
+                "recall": 71.0,
+                "fpr": 0.74
+              }
+            }
+          ]
+        },
+        "ResHead_DINOv2L_Only": {
+          "mean_ap": 92.76,
+          "std_ap": 0.77,
+          "mean_roc": 97.1,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 74.6,
+          "regime_B1_mean_fpr": 0.99,
+          "regime_B2_mean_recall": 78.8,
+          "regime_B2_mean_fpr": 2.12,
+          "ensemble_5fold": {
+            "ap": 93.36,
+            "roc": 97.31,
+            "regime_B_1pct": {
+              "tp": 77,
+              "fp": 3,
+              "recall": 77.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 81,
+              "fp": 6,
+              "recall": 81.0,
+              "fpr": 1.48
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 91.37,
+              "roc": 96.44,
+              "regime_B_1pct": {
+                "tp": 76,
+                "fp": 5,
+                "recall": 76.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 80,
+                "fp": 14,
+                "recall": 80.0,
+                "fpr": 3.46
+              }
+            },
+            {
+              "ap": 93.39,
+              "roc": 97.12,
+              "regime_B_1pct": {
+                "tp": 70,
+                "fp": 2,
+                "recall": 70.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 79,
+                "fp": 6,
+                "recall": 79.0,
+                "fpr": 1.48
+              }
+            },
+            {
+              "ap": 93.4,
+              "roc": 97.23,
+              "regime_B_1pct": {
+                "tp": 78,
+                "fp": 2,
+                "recall": 78.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 79,
+                "fp": 3,
+                "recall": 79.0,
+                "fpr": 0.74
+              }
+            },
+            {
+              "ap": 93.15,
+              "roc": 97.4,
+              "regime_B_1pct": {
+                "tp": 72,
+                "fp": 4,
+                "recall": 72.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 74,
+                "fp": 5,
+                "recall": 74.0,
+                "fpr": 1.23
+              }
+            },
+            {
+              "ap": 92.48,
+              "roc": 97.33,
+              "regime_B_1pct": {
+                "tp": 77,
+                "fp": 7,
+                "recall": 77.0,
+                "fpr": 1.73
+              },
+              "regime_B_2pct": {
+                "tp": 82,
+                "fp": 15,
+                "recall": 82.0,
+                "fpr": 3.7
+              }
+            }
+          ]
+        },
+        "Branch1": {
+          "mean_ap": 36.9,
+          "std_ap": 6.2,
+          "mean_roc": 70.96,
+          "regime_A_mean_recall": 31.6,
+          "regime_A_mean_fpr": 12.59,
+          "regime_B1_mean_recall": 5.6,
+          "regime_B1_mean_fpr": 1.28,
+          "regime_B2_mean_recall": 8.4,
+          "regime_B2_mean_fpr": 1.88,
+          "ensemble_5fold": {
+            "ap": 40.83,
+            "roc": 75.84,
+            "regime_B_1pct": {
+              "tp": 7,
+              "fp": 5,
+              "recall": 7.0,
+              "fpr": 1.23
+            },
+            "regime_B_2pct": {
+              "tp": 10,
+              "fp": 9,
+              "recall": 10.0,
+              "fpr": 2.22
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 32,
+              "fp": 43,
+              "recall": 32.0,
+              "fpr": 10.62
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 47.14,
+              "roc": 76.74,
+              "regime_B_1pct": {
+                "tp": 14,
+                "fp": 8,
+                "recall": 14.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 20,
+                "fp": 10,
+                "recall": 20.0,
+                "fpr": 2.47
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 28,
+                "fp": 25,
+                "recall": 28.0,
+                "fpr": 6.17
+              }
+            },
+            {
+              "ap": 29.29,
+              "roc": 65.67,
+              "regime_B_1pct": {
+                "tp": 2,
+                "fp": 3,
+                "recall": 2.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 3,
+                "fp": 5,
+                "recall": 3.0,
+                "fpr": 1.23
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 50,
+                "fp": 108,
+                "recall": 50.0,
+                "fpr": 26.67
+              }
+            },
+            {
+              "ap": 40.03,
+              "roc": 75.15,
+              "regime_B_1pct": {
+                "tp": 3,
+                "fp": 2,
+                "recall": 3.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 8,
+                "fp": 8,
+                "recall": 8.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 50,
+                "fp": 70,
+                "recall": 50.0,
+                "fpr": 17.28
+              }
+            },
+            {
+              "ap": 32.85,
+              "roc": 64.12,
+              "regime_B_1pct": {
+                "tp": 7,
+                "fp": 8,
+                "recall": 7.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 7,
+                "fp": 8,
+                "recall": 7.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 12,
+                "fp": 19,
+                "recall": 12.0,
+                "fpr": 4.69
+              }
+            },
+            {
+              "ap": 35.18,
+              "roc": 73.13,
+              "regime_B_1pct": {
+                "tp": 2,
+                "fp": 5,
+                "recall": 2.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 4,
+                "fp": 7,
+                "recall": 4.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 18,
+                "fp": 33,
+                "recall": 18.0,
+                "fpr": 8.15
+              }
+            }
+          ]
+        },
+        "Lite_Scalar": {
+          "mean_ap": 77.53,
+          "std_ap": 5.18,
+          "mean_roc": 91.33,
+          "regime_A_mean_recall": 33.6,
+          "regime_A_mean_fpr": 1.33,
+          "regime_B1_mean_recall": 32.2,
+          "regime_B1_mean_fpr": 0.74,
+          "regime_B2_mean_recall": 49.2,
+          "regime_B2_mean_fpr": 2.47,
+          "ensemble_5fold": {
+            "ap": 80.52,
+            "roc": 92.8,
+            "regime_B_1pct": {
+              "tp": 31,
+              "fp": 2,
+              "recall": 31.0,
+              "fpr": 0.49
+            },
+            "regime_B_2pct": {
+              "tp": 57,
+              "fp": 13,
+              "recall": 57.0,
+              "fpr": 3.21
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 31,
+              "fp": 2,
+              "recall": 31.0,
+              "fpr": 0.49
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 82.68,
+              "roc": 92.48,
+              "regime_B_1pct": {
+                "tp": 53,
+                "fp": 5,
+                "recall": 53.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 55,
+                "fp": 6,
+                "recall": 55.0,
+                "fpr": 1.48
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 36,
+                "fp": 2,
+                "recall": 36.0,
+                "fpr": 0.49
+              }
+            },
+            {
+              "ap": 72.36,
+              "roc": 88.52,
+              "regime_B_1pct": {
+                "tp": 15,
+                "fp": 0,
+                "recall": 15.0,
+                "fpr": 0.0
+              },
+              "regime_B_2pct": {
+                "tp": 49,
+                "fp": 14,
+                "recall": 49.0,
+                "fpr": 3.46
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 34,
+                "fp": 4,
+                "recall": 34.0,
+                "fpr": 0.99
+              }
+            },
+            {
+              "ap": 74.02,
+              "roc": 90.33,
+              "regime_B_1pct": {
+                "tp": 31,
+                "fp": 5,
+                "recall": 31.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 41,
+                "fp": 12,
+                "recall": 41.0,
+                "fpr": 2.96
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 49,
+                "fp": 18,
+                "recall": 49.0,
+                "fpr": 4.44
+              }
+            },
+            {
+              "ap": 84.87,
+              "roc": 94.11,
+              "regime_B_1pct": {
+                "tp": 42,
+                "fp": 2,
+                "recall": 42.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 69,
+                "fp": 12,
+                "recall": 69.0,
+                "fpr": 2.96
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 21,
+                "fp": 0,
+                "recall": 21.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 73.71,
+              "roc": 91.22,
+              "regime_B_1pct": {
+                "tp": 20,
+                "fp": 3,
+                "recall": 20.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 32,
+                "fp": 6,
+                "recall": 32.0,
+                "fpr": 1.48
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 28,
+                "fp": 3,
+                "recall": 28.0,
+                "fpr": 0.74
+              }
+            }
+          ]
+        },
+        "Lite_Residual": {
+          "mean_ap": 77.63,
+          "std_ap": 4.76,
+          "mean_roc": 91.51,
+          "regime_A_mean_recall": 42.0,
+          "regime_A_mean_fpr": 2.32,
+          "regime_B1_mean_recall": 35.6,
+          "regime_B1_mean_fpr": 0.84,
+          "regime_B2_mean_recall": 48.2,
+          "regime_B2_mean_fpr": 2.17,
+          "ensemble_5fold": {
+            "ap": 80.77,
+            "roc": 93.19,
+            "regime_B_1pct": {
+              "tp": 41,
+              "fp": 6,
+              "recall": 41.0,
+              "fpr": 1.48
+            },
+            "regime_B_2pct": {
+              "tp": 45,
+              "fp": 6,
+              "recall": 45.0,
+              "fpr": 1.48
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 41,
+              "fp": 6,
+              "recall": 41.0,
+              "fpr": 1.48
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 81.34,
+              "roc": 92.14,
+              "regime_B_1pct": {
+                "tp": 52,
+                "fp": 8,
+                "recall": 52.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 58,
+                "fp": 10,
+                "recall": 58.0,
+                "fpr": 2.47
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 44,
+                "fp": 4,
+                "recall": 44.0,
+                "fpr": 0.99
+              }
+            },
+            {
+              "ap": 74.67,
+              "roc": 89.62,
+              "regime_B_1pct": {
+                "tp": 23,
+                "fp": 1,
+                "recall": 23.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 44,
+                "fp": 8,
+                "recall": 44.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 50,
+                "fp": 11,
+                "recall": 50.0,
+                "fpr": 2.72
+              }
+            },
+            {
+              "ap": 72.06,
+              "roc": 89.57,
+              "regime_B_1pct": {
+                "tp": 25,
+                "fp": 1,
+                "recall": 25.0,
+                "fpr": 0.25
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 10,
+                "recall": 36.0,
+                "fpr": 2.47
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 54,
+                "fp": 25,
+                "recall": 54.0,
+                "fpr": 6.17
+              }
+            },
+            {
+              "ap": 84.94,
+              "roc": 94.0,
+              "regime_B_1pct": {
+                "tp": 59,
+                "fp": 5,
+                "recall": 59.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 65,
+                "fp": 9,
+                "recall": 65.0,
+                "fpr": 2.22
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 30,
+                "fp": 1,
+                "recall": 30.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 75.16,
+              "roc": 92.21,
+              "regime_B_1pct": {
+                "tp": 19,
+                "fp": 2,
+                "recall": 19.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 38,
+                "fp": 7,
+                "recall": 38.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 32,
+                "fp": 6,
+                "recall": 32.0,
+                "fpr": 1.48
+              }
+            }
+          ]
+        },
+        "Lite_Scalar_FDSS": {
+          "mean_ap": 79.95,
+          "std_ap": 3.56,
+          "mean_roc": 92.54,
+          "regime_A_mean_recall": 46.8,
+          "regime_A_mean_fpr": 2.71,
+          "regime_B1_mean_recall": 37.2,
+          "regime_B1_mean_fpr": 1.08,
+          "regime_B2_mean_recall": 48.2,
+          "regime_B2_mean_fpr": 2.17,
+          "ensemble_5fold": {
+            "ap": 84.33,
+            "roc": 94.3,
+            "regime_B_1pct": {
+              "tp": 35,
+              "fp": 1,
+              "recall": 35.0,
+              "fpr": 0.25
+            },
+            "regime_B_2pct": {
+              "tp": 57,
+              "fp": 7,
+              "recall": 57.0,
+              "fpr": 1.73
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 43,
+              "fp": 3,
+              "recall": 43.0,
+              "fpr": 0.74
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 85.45,
+              "roc": 93.6,
+              "regime_B_1pct": {
+                "tp": 56,
+                "fp": 5,
+                "recall": 56.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 61,
+                "fp": 6,
+                "recall": 61.0,
+                "fpr": 1.48
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 37,
+                "fp": 2,
+                "recall": 37.0,
+                "fpr": 0.49
+              }
+            },
+            {
+              "ap": 76.26,
+              "roc": 90.73,
+              "regime_B_1pct": {
+                "tp": 25,
+                "fp": 2,
+                "recall": 25.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 44,
+                "fp": 11,
+                "recall": 44.0,
+                "fpr": 2.72
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 58,
+                "fp": 16,
+                "recall": 58.0,
+                "fpr": 3.95
+              }
+            },
+            {
+              "ap": 78.83,
+              "roc": 92.37,
+              "regime_B_1pct": {
+                "tp": 40,
+                "fp": 8,
+                "recall": 40.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 46,
+                "fp": 11,
+                "recall": 46.0,
+                "fpr": 2.72
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 72,
+                "fp": 28,
+                "recall": 72.0,
+                "fpr": 6.91
+              }
+            },
+            {
+              "ap": 82.62,
+              "roc": 93.39,
+              "regime_B_1pct": {
+                "tp": 36,
+                "fp": 2,
+                "recall": 36.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 56,
+                "fp": 9,
+                "recall": 56.0,
+                "fpr": 2.22
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 36,
+                "fp": 2,
+                "recall": 36.0,
+                "fpr": 0.49
+              }
+            },
+            {
+              "ap": 76.61,
+              "roc": 92.59,
+              "regime_B_1pct": {
+                "tp": 29,
+                "fp": 5,
+                "recall": 29.0,
+                "fpr": 1.23
+              },
+              "regime_B_2pct": {
+                "tp": 34,
+                "fp": 7,
+                "recall": 34.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 31,
+                "fp": 7,
+                "recall": 31.0,
+                "fpr": 1.73
+              }
+            }
+          ]
+        },
+        "Lite_Residual_FDSS": {
+          "mean_ap": 80.23,
+          "std_ap": 3.2,
+          "mean_roc": 92.79,
+          "regime_A_mean_recall": 48.6,
+          "regime_A_mean_fpr": 2.81,
+          "regime_B1_mean_recall": 42.2,
+          "regime_B1_mean_fpr": 1.33,
+          "regime_B2_mean_recall": 52.6,
+          "regime_B2_mean_fpr": 2.22,
+          "ensemble_5fold": {
+            "ap": 85.02,
+            "roc": 94.91,
+            "regime_B_1pct": {
+              "tp": 53,
+              "fp": 7,
+              "recall": 53.0,
+              "fpr": 1.73
+            },
+            "regime_B_2pct": {
+              "tp": 61,
+              "fp": 12,
+              "recall": 61.0,
+              "fpr": 2.96
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 52,
+              "fp": 7,
+              "recall": 52.0,
+              "fpr": 1.73
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 83.55,
+              "roc": 93.16,
+              "regime_B_1pct": {
+                "tp": 57,
+                "fp": 8,
+                "recall": 57.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 67,
+                "fp": 13,
+                "recall": 67.0,
+                "fpr": 3.21
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 37,
+                "fp": 4,
+                "recall": 37.0,
+                "fpr": 0.99
+              }
+            },
+            {
+              "ap": 78.34,
+              "roc": 91.82,
+              "regime_B_1pct": {
+                "tp": 28,
+                "fp": 2,
+                "recall": 28.0,
+                "fpr": 0.49
+              },
+              "regime_B_2pct": {
+                "tp": 51,
+                "fp": 8,
+                "recall": 51.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 59,
+                "fp": 18,
+                "recall": 59.0,
+                "fpr": 4.44
+              }
+            },
+            {
+              "ap": 79.53,
+              "roc": 92.86,
+              "regime_B_1pct": {
+                "tp": 39,
+                "fp": 6,
+                "recall": 39.0,
+                "fpr": 1.48
+              },
+              "regime_B_2pct": {
+                "tp": 44,
+                "fp": 9,
+                "recall": 44.0,
+                "fpr": 2.22
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 68,
+                "fp": 23,
+                "recall": 68.0,
+                "fpr": 5.68
+              }
+            },
+            {
+              "ap": 84.09,
+              "roc": 93.55,
+              "regime_B_1pct": {
+                "tp": 53,
+                "fp": 3,
+                "recall": 53.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 59,
+                "fp": 3,
+                "recall": 59.0,
+                "fpr": 0.74
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 39,
+                "fp": 2,
+                "recall": 39.0,
+                "fpr": 0.49
+              }
+            },
+            {
+              "ap": 75.62,
+              "roc": 92.57,
+              "regime_B_1pct": {
+                "tp": 34,
+                "fp": 8,
+                "recall": 34.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 42,
+                "fp": 12,
+                "recall": 42.0,
+                "fpr": 2.96
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 40,
+                "fp": 10,
+                "recall": 40.0,
+                "fpr": 2.47
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pcb4": {
+      "regime_C_indomain_visa": {},
+      "per_mode": {
+        "DINOv2L_Scalar": {
+          "mean_ap": 99.1,
+          "std_ap": 0.0,
+          "mean_roc": 99.7,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 96.0,
+          "regime_B1_mean_fpr": 0.99,
+          "regime_B2_mean_recall": 97.0,
+          "regime_B2_mean_fpr": 1.98,
+          "ensemble_5fold": {
+            "ap": 99.1,
+            "roc": 99.7,
+            "regime_B_1pct": {
+              "tp": 96,
+              "fp": 4,
+              "recall": 96.0,
+              "fpr": 0.99
+            },
+            "regime_B_2pct": {
+              "tp": 97,
+              "fp": 8,
+              "recall": 97.0,
+              "fpr": 1.98
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 99.1,
+              "roc": 99.7,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 97,
+                "fp": 8,
+                "recall": 97.0,
+                "fpr": 1.98
+              }
+            },
+            {
+              "ap": 99.1,
+              "roc": 99.7,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 97,
+                "fp": 8,
+                "recall": 97.0,
+                "fpr": 1.98
+              }
+            },
+            {
+              "ap": 99.1,
+              "roc": 99.7,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 97,
+                "fp": 8,
+                "recall": 97.0,
+                "fpr": 1.98
+              }
+            },
+            {
+              "ap": 99.1,
+              "roc": 99.7,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 97,
+                "fp": 8,
+                "recall": 97.0,
+                "fpr": 1.98
+              }
+            },
+            {
+              "ap": 99.1,
+              "roc": 99.7,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 97,
+                "fp": 8,
+                "recall": 97.0,
+                "fpr": 1.98
+              }
+            }
+          ]
+        },
+        "ResHead_DINOv2L_Only": {
+          "mean_ap": 95.02,
+          "std_ap": 0.77,
+          "mean_roc": 98.82,
+          "regime_A_mean_recall": null,
+          "regime_A_mean_fpr": null,
+          "regime_B1_mean_recall": 68.0,
+          "regime_B1_mean_fpr": 1.04,
+          "regime_B2_mean_recall": 83.2,
+          "regime_B2_mean_fpr": 2.67,
+          "ensemble_5fold": {
+            "ap": 95.6,
+            "roc": 98.93,
+            "regime_B_1pct": {
+              "tp": 67,
+              "fp": 3,
+              "recall": 67.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 83,
+              "fp": 6,
+              "recall": 83.0,
+              "fpr": 1.49
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 94.16,
+              "roc": 98.7,
+              "regime_B_1pct": {
+                "tp": 76,
+                "fp": 4,
+                "recall": 76.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 93,
+                "fp": 15,
+                "recall": 93.0,
+                "fpr": 3.71
+              }
+            },
+            {
+              "ap": 94.74,
+              "roc": 98.76,
+              "regime_B_1pct": {
+                "tp": 56,
+                "fp": 2,
+                "recall": 56.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 88,
+                "fp": 13,
+                "recall": 88.0,
+                "fpr": 3.22
+              }
+            },
+            {
+              "ap": 94.59,
+              "roc": 98.73,
+              "regime_B_1pct": {
+                "tp": 71,
+                "fp": 4,
+                "recall": 71.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 87,
+                "fp": 8,
+                "recall": 87.0,
+                "fpr": 1.98
+              }
+            },
+            {
+              "ap": 96.42,
+              "roc": 99.08,
+              "regime_B_1pct": {
+                "tp": 91,
+                "fp": 9,
+                "recall": 91.0,
+                "fpr": 2.23
+              },
+              "regime_B_2pct": {
+                "tp": 94,
+                "fp": 15,
+                "recall": 94.0,
+                "fpr": 3.71
+              }
+            },
+            {
+              "ap": 95.19,
+              "roc": 98.82,
+              "regime_B_1pct": {
+                "tp": 46,
+                "fp": 2,
+                "recall": 46.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 54,
+                "fp": 3,
+                "recall": 54.0,
+                "fpr": 0.74
+              }
+            }
+          ]
+        },
+        "Branch1": {
+          "mean_ap": 43.14,
+          "std_ap": 17.67,
+          "mean_roc": 66.45,
+          "regime_A_mean_recall": 1.4,
+          "regime_A_mean_fpr": 0.05,
+          "regime_B1_mean_recall": 18.8,
+          "regime_B1_mean_fpr": 2.23,
+          "regime_B2_mean_recall": 22.0,
+          "regime_B2_mean_fpr": 3.57,
+          "ensemble_5fold": {
+            "ap": 56.87,
+            "roc": 76.72,
+            "regime_B_1pct": {
+              "tp": 35,
+              "fp": 5,
+              "recall": 35.0,
+              "fpr": 1.24
+            },
+            "regime_B_2pct": {
+              "tp": 39,
+              "fp": 10,
+              "recall": 39.0,
+              "fpr": 2.48
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 0,
+              "fp": 0,
+              "recall": 0.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 54.0,
+              "roc": 79.2,
+              "regime_B_1pct": {
+                "tp": 19,
+                "fp": 6,
+                "recall": 19.0,
+                "fpr": 1.49
+              },
+              "regime_B_2pct": {
+                "tp": 22,
+                "fp": 6,
+                "recall": 22.0,
+                "fpr": 1.49
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 1,
+                "recall": 1.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 17.92,
+              "roc": 41.36,
+              "regime_B_1pct": {
+                "tp": 2,
+                "fp": 8,
+                "recall": 2.0,
+                "fpr": 1.98
+              },
+              "regime_B_2pct": {
+                "tp": 5,
+                "fp": 21,
+                "recall": 5.0,
+                "fpr": 5.2
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 25.85,
+              "roc": 48.22,
+              "regime_B_1pct": {
+                "tp": 9,
+                "fp": 11,
+                "recall": 9.0,
+                "fpr": 2.72
+              },
+              "regime_B_2pct": {
+                "tp": 9,
+                "fp": 11,
+                "recall": 9.0,
+                "fpr": 2.72
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 60.82,
+              "roc": 82.09,
+              "regime_B_1pct": {
+                "tp": 33,
+                "fp": 11,
+                "recall": 33.0,
+                "fpr": 2.72
+              },
+              "regime_B_2pct": {
+                "tp": 36,
+                "fp": 14,
+                "recall": 36.0,
+                "fpr": 3.47
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 6,
+                "fp": 0,
+                "recall": 6.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 57.11,
+              "roc": 81.38,
+              "regime_B_1pct": {
+                "tp": 31,
+                "fp": 9,
+                "recall": 31.0,
+                "fpr": 2.23
+              },
+              "regime_B_2pct": {
+                "tp": 38,
+                "fp": 20,
+                "recall": 38.0,
+                "fpr": 4.95
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar": {
+          "mean_ap": 98.41,
+          "std_ap": 0.69,
+          "mean_roc": 99.49,
+          "regime_A_mean_recall": 12.4,
+          "regime_A_mean_fpr": 0.0,
+          "regime_B1_mean_recall": 93.4,
+          "regime_B1_mean_fpr": 1.19,
+          "regime_B2_mean_recall": 94.8,
+          "regime_B2_mean_fpr": 1.63,
+          "ensemble_5fold": {
+            "ap": 98.42,
+            "roc": 99.51,
+            "regime_B_1pct": {
+              "tp": 96,
+              "fp": 6,
+              "recall": 96.0,
+              "fpr": 1.49
+            },
+            "regime_B_2pct": {
+              "tp": 96,
+              "fp": 6,
+              "recall": 96.0,
+              "fpr": 1.49
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 8,
+              "fp": 0,
+              "recall": 8.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 97.09,
+              "roc": 99.08,
+              "regime_B_1pct": {
+                "tp": 88,
+                "fp": 5,
+                "recall": 88.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 92,
+                "fp": 8,
+                "recall": 92.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 32,
+                "fp": 0,
+                "recall": 32.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 98.4,
+              "roc": 99.45,
+              "regime_B_1pct": {
+                "tp": 95,
+                "fp": 7,
+                "recall": 95.0,
+                "fpr": 1.73
+              },
+              "regime_B_2pct": {
+                "tp": 96,
+                "fp": 7,
+                "recall": 96.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 2,
+                "fp": 0,
+                "recall": 2.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 98.62,
+              "roc": 99.54,
+              "regime_B_1pct": {
+                "tp": 93,
+                "fp": 4,
+                "recall": 93.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 94,
+                "fp": 4,
+                "recall": 94.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 3,
+                "fp": 0,
+                "recall": 3.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 98.93,
+              "roc": 99.68,
+              "regime_B_1pct": {
+                "tp": 95,
+                "fp": 4,
+                "recall": 95.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 96,
+                "fp": 7,
+                "recall": 96.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 24,
+                "fp": 0,
+                "recall": 24.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 98.99,
+              "roc": 99.71,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 96,
+                "fp": 7,
+                "recall": 96.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 0,
+                "recall": 1.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Residual": {
+          "mean_ap": 95.66,
+          "std_ap": 1.59,
+          "mean_roc": 98.44,
+          "regime_A_mean_recall": 9.4,
+          "regime_A_mean_fpr": 0.05,
+          "regime_B1_mean_recall": 83.2,
+          "regime_B1_mean_fpr": 1.04,
+          "regime_B2_mean_recall": 86.4,
+          "regime_B2_mean_fpr": 2.08,
+          "ensemble_5fold": {
+            "ap": 96.58,
+            "roc": 98.75,
+            "regime_B_1pct": {
+              "tp": 85,
+              "fp": 3,
+              "recall": 85.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 88,
+              "fp": 6,
+              "recall": 88.0,
+              "fpr": 1.49
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 1,
+              "fp": 0,
+              "recall": 1.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 93.13,
+              "roc": 97.43,
+              "regime_B_1pct": {
+                "tp": 76,
+                "fp": 4,
+                "recall": 76.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 79,
+                "fp": 7,
+                "recall": 79.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 23,
+                "fp": 1,
+                "recall": 23.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 96.33,
+              "roc": 98.74,
+              "regime_B_1pct": {
+                "tp": 88,
+                "fp": 5,
+                "recall": 88.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 89,
+                "fp": 8,
+                "recall": 89.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 2,
+                "fp": 0,
+                "recall": 2.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 94.54,
+              "roc": 98.0,
+              "regime_B_1pct": {
+                "tp": 75,
+                "fp": 5,
+                "recall": 75.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 79,
+                "fp": 5,
+                "recall": 79.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 96.83,
+              "roc": 98.87,
+              "regime_B_1pct": {
+                "tp": 88,
+                "fp": 4,
+                "recall": 88.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 92,
+                "fp": 16,
+                "recall": 92.0,
+                "fpr": 3.96
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 22,
+                "fp": 0,
+                "recall": 22.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 97.46,
+              "roc": 99.16,
+              "regime_B_1pct": {
+                "tp": 89,
+                "fp": 3,
+                "recall": 89.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 93,
+                "fp": 6,
+                "recall": 93.0,
+                "fpr": 1.49
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 0,
+                "fp": 0,
+                "recall": 0.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Scalar_FDSS": {
+          "mean_ap": 98.53,
+          "std_ap": 0.66,
+          "mean_roc": 99.62,
+          "regime_A_mean_recall": 26.8,
+          "regime_A_mean_fpr": 0.05,
+          "regime_B1_mean_recall": 94.0,
+          "regime_B1_mean_fpr": 1.04,
+          "regime_B2_mean_recall": 95.0,
+          "regime_B2_mean_fpr": 1.83,
+          "ensemble_5fold": {
+            "ap": 98.84,
+            "roc": 99.71,
+            "regime_B_1pct": {
+              "tp": 95,
+              "fp": 6,
+              "recall": 95.0,
+              "fpr": 1.49
+            },
+            "regime_B_2pct": {
+              "tp": 96,
+              "fp": 7,
+              "recall": 96.0,
+              "fpr": 1.73
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 22,
+              "fp": 0,
+              "recall": 22.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 97.29,
+              "roc": 99.26,
+              "regime_B_1pct": {
+                "tp": 91,
+                "fp": 6,
+                "recall": 91.0,
+                "fpr": 1.49
+              },
+              "regime_B_2pct": {
+                "tp": 93,
+                "fp": 8,
+                "recall": 93.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 52,
+                "fp": 1,
+                "recall": 52.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 98.76,
+              "roc": 99.72,
+              "regime_B_1pct": {
+                "tp": 95,
+                "fp": 2,
+                "recall": 95.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 95,
+                "fp": 5,
+                "recall": 95.0,
+                "fpr": 1.24
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 0,
+                "recall": 5.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 99.08,
+              "roc": 99.77,
+              "regime_B_1pct": {
+                "tp": 95,
+                "fp": 5,
+                "recall": 95.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 96,
+                "fp": 9,
+                "recall": 96.0,
+                "fpr": 2.23
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 8,
+                "fp": 0,
+                "recall": 8.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 99.05,
+              "roc": 99.73,
+              "regime_B_1pct": {
+                "tp": 96,
+                "fp": 4,
+                "recall": 96.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 96,
+                "fp": 8,
+                "recall": 96.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 65,
+                "fp": 0,
+                "recall": 65.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 98.47,
+              "roc": 99.63,
+              "regime_B_1pct": {
+                "tp": 93,
+                "fp": 4,
+                "recall": 93.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 95,
+                "fp": 7,
+                "recall": 95.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 4,
+                "fp": 0,
+                "recall": 4.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        },
+        "Lite_Residual_FDSS": {
+          "mean_ap": 96.26,
+          "std_ap": 1.44,
+          "mean_roc": 98.96,
+          "regime_A_mean_recall": 18.2,
+          "regime_A_mean_fpr": 0.05,
+          "regime_B1_mean_recall": 85.2,
+          "regime_B1_mean_fpr": 0.89,
+          "regime_B2_mean_recall": 89.8,
+          "regime_B2_mean_fpr": 1.68,
+          "ensemble_5fold": {
+            "ap": 97.27,
+            "roc": 99.27,
+            "regime_B_1pct": {
+              "tp": 90,
+              "fp": 3,
+              "recall": 90.0,
+              "fpr": 0.74
+            },
+            "regime_B_2pct": {
+              "tp": 91,
+              "fp": 4,
+              "recall": 91.0,
+              "fpr": 0.99
+            },
+            "regime_A_lot2_thr165": {
+              "tp": 11,
+              "fp": 0,
+              "recall": 11.0,
+              "fpr": 0.0
+            }
+          },
+          "per_fold": [
+            {
+              "ap": 93.56,
+              "roc": 97.96,
+              "regime_B_1pct": {
+                "tp": 73,
+                "fp": 2,
+                "recall": 73.0,
+                "fpr": 0.5
+              },
+              "regime_B_2pct": {
+                "tp": 85,
+                "fp": 8,
+                "recall": 85.0,
+                "fpr": 1.98
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 33,
+                "fp": 1,
+                "recall": 33.0,
+                "fpr": 0.25
+              }
+            },
+            {
+              "ap": 97.31,
+              "roc": 99.38,
+              "regime_B_1pct": {
+                "tp": 88,
+                "fp": 4,
+                "recall": 88.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 89,
+                "fp": 4,
+                "recall": 89.0,
+                "fpr": 0.99
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 5,
+                "fp": 0,
+                "recall": 5.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 96.37,
+              "roc": 99.08,
+              "regime_B_1pct": {
+                "tp": 88,
+                "fp": 5,
+                "recall": 88.0,
+                "fpr": 1.24
+              },
+              "regime_B_2pct": {
+                "tp": 91,
+                "fp": 6,
+                "recall": 91.0,
+                "fpr": 1.49
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 1,
+                "fp": 0,
+                "recall": 1.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 97.64,
+              "roc": 99.24,
+              "regime_B_1pct": {
+                "tp": 91,
+                "fp": 3,
+                "recall": 91.0,
+                "fpr": 0.74
+              },
+              "regime_B_2pct": {
+                "tp": 93,
+                "fp": 9,
+                "recall": 93.0,
+                "fpr": 2.23
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 49,
+                "fp": 0,
+                "recall": 49.0,
+                "fpr": 0.0
+              }
+            },
+            {
+              "ap": 96.41,
+              "roc": 99.14,
+              "regime_B_1pct": {
+                "tp": 86,
+                "fp": 4,
+                "recall": 86.0,
+                "fpr": 0.99
+              },
+              "regime_B_2pct": {
+                "tp": 91,
+                "fp": 7,
+                "recall": 91.0,
+                "fpr": 1.73
+              },
+              "regime_A_lot2_thr165": {
+                "tp": 3,
+                "fp": 0,
+                "recall": 3.0,
+                "fpr": 0.0
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

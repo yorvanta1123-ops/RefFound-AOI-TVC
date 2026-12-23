@@ -1,0 +1,1944 @@
+{
+  "pcb": "pcb3",
+  "stage1_stats": {
+    "N": 1106,
+    "n_normal": 1006,
+    "n_anomaly": 100,
+    "raw_shape": [
+      960,
+      1562
+    ],
+    "anchor_rel": "pcb3\\Data\\Images\\Normal\\0562.JPG",
+    "stage1_accepted_pct": 100.0,
+    "n_rot180_corrected": 4,
+    "inlier_ratio_median": 0.7778,
+    "interior_residual_raw": 0.0524,
+    "interior_residual_stage1": 0.0291
+  },
+  "stage2_mean_shift_px": 0.26,
+  "reload_parity_max_abs_diff": {
+    "outer_fold_0": {
+      "sod128": 0.0,
+      "sod192": 0.0,
+      "hr256": 0.0,
+      "fdss": 0.0
+    },
+    "outer_fold_1": {
+      "sod128": 0.0,
+      "sod192": 0.0,
+      "hr256": 0.0,
+      "fdss": 0.0
+    },
+    "outer_fold_2": {
+      "sod128": 0.0,
+      "sod192": 0.0,
+      "hr256": 0.0,
+      "fdss": 0.0
+    },
+    "outer_fold_3": {
+      "sod128": 0.0,
+      "sod192": 0.0,
+      "hr256": 0.0,
+      "fdss": 0.0
+    },
+    "outer_fold_4": {
+      "sod128": 0.0,
+      "sod192": 0.0,
+      "hr256": 0.0,
+      "fdss": 0.0
+    }
+  },
+  "tta_4x": {
+    "DINOv2L_Scalar_Unlabeled": {
+      "roc": 97.54,
+      "ap": 90.23,
+      "f1_max": 85.71,
+      "retro_r_fp10": 82.0,
+      "retro_r_fp20": 88.0,
+      "locked_1pct": {
+        "recall": 79.0,
+        "tp": 79,
+        "fp": 5,
+        "actual_fpr": 0.5
+      },
+      "locked_2pct": {
+        "recall": 85.0,
+        "tp": 85,
+        "fp": 15,
+        "actual_fpr": 1.49
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 99.5,
+          "ap": 93.61,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.99
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 95.06,
+          "ap": 84.59,
+          "lock1_rec": 70.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 75.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 96.54,
+          "ap": 91.39,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 99.6,
+          "ap": 97.18,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 96.44,
+          "ap": 83.82,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 75.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Branch1_Nested": {
+      "roc": 99.41,
+      "ap": 94.53,
+      "f1_max": 88.17,
+      "retro_r_fp10": 85.0,
+      "retro_r_fp20": 90.0,
+      "locked_1pct": {
+        "recall": 87.0,
+        "tp": 87,
+        "fp": 12,
+        "actual_fpr": 1.19
+      },
+      "locked_2pct": {
+        "recall": 94.0,
+        "tp": 94,
+        "fp": 25,
+        "actual_fpr": 2.49
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.334,
+            0.332,
+            0.334
+          ],
+          "roc": 99.73,
+          "ap": 98.08,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 2.48
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 2.5,
+          "norm_weights": [
+            0.332,
+            0.333,
+            0.334
+          ],
+          "roc": 99.28,
+          "ap": 95.06,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.334,
+            0.331,
+            0.335
+          ],
+          "roc": 99.3,
+          "ap": 95.3,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 3.98
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 1.0,
+          "norm_weights": [
+            0.333,
+            0.332,
+            0.336
+          ],
+          "roc": 99.43,
+          "ap": 91.71,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 2.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.334,
+            0.332,
+            0.334
+          ],
+          "roc": 99.45,
+          "ap": 95.32,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Scalar_Nested": {
+      "roc": 99.43,
+      "ap": 95.92,
+      "f1_max": 91.67,
+      "retro_r_fp10": 89.0,
+      "retro_r_fp20": 93.0,
+      "locked_1pct": {
+        "recall": 89.0,
+        "tp": 89,
+        "fp": 13,
+        "actual_fpr": 1.29
+      },
+      "locked_2pct": {
+        "recall": 93.0,
+        "tp": 93,
+        "fp": 16,
+        "actual_fpr": 1.59
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.184,
+            0.149,
+            0.171,
+            0.138,
+            0.151,
+            0.095,
+            0.113
+          ],
+          "roc": 99.85,
+          "ap": 98.46,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 0.99
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.157,
+            0.16,
+            0.16,
+            0.138,
+            0.145,
+            0.115,
+            0.125
+          ],
+          "roc": 98.03,
+          "ap": 92.13,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.0
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.169,
+            0.14,
+            0.168,
+            0.141,
+            0.149,
+            0.112,
+            0.122
+          ],
+          "roc": 99.58,
+          "ap": 96.57,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 2.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.189,
+            0.157,
+            0.177,
+            0.136,
+            0.148,
+            0.089,
+            0.106
+          ],
+          "roc": 99.83,
+          "ap": 98.26,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.169,
+            0.146,
+            0.164,
+            0.138,
+            0.145,
+            0.114,
+            0.123
+          ],
+          "roc": 99.43,
+          "ap": 95.41,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.99
+        }
+      ]
+    },
+    "Lite_Residual_Nested": {
+      "roc": 99.72,
+      "ap": 97.1,
+      "f1_max": 93.94,
+      "retro_r_fp10": 95.0,
+      "retro_r_fp20": 97.0,
+      "locked_1pct": {
+        "recall": 96.0,
+        "tp": 96,
+        "fp": 10,
+        "actual_fpr": 0.99
+      },
+      "locked_2pct": {
+        "recall": 97.0,
+        "tp": 97,
+        "fp": 22,
+        "actual_fpr": 2.19
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.192,
+            0.175,
+            0.185,
+            0.258,
+            0.189
+          ],
+          "roc": 99.88,
+          "ap": 98.68,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 1.0,
+          "norm_weights": [
+            0.198,
+            0.199,
+            0.2,
+            0.205,
+            0.198
+          ],
+          "roc": 99.38,
+          "ap": 95.83,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.206,
+            0.143,
+            0.196,
+            0.258,
+            0.197
+          ],
+          "roc": 99.9,
+          "ap": 99.03,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.2,
+            0.2,
+            0.2,
+            0.201,
+            0.199
+          ],
+          "roc": 99.75,
+          "ap": 97.44,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 1.0,
+          "norm_weights": [
+            0.202,
+            0.196,
+            0.201,
+            0.205,
+            0.196
+          ],
+          "roc": 99.88,
+          "ap": 98.83,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Scalar_FDSS_Nested": {
+      "roc": 99.72,
+      "ap": 97.05,
+      "f1_max": 92.78,
+      "retro_r_fp10": 94.0,
+      "retro_r_fp20": 97.0,
+      "locked_1pct": {
+        "recall": 92.0,
+        "tp": 92,
+        "fp": 10,
+        "actual_fpr": 0.99
+      },
+      "locked_2pct": {
+        "recall": 96.0,
+        "tp": 96,
+        "fp": 16,
+        "actual_fpr": 1.59
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.145,
+            0.122,
+            0.133,
+            0.117,
+            0.126,
+            0.082,
+            0.095,
+            0.18
+          ],
+          "roc": 99.85,
+          "ap": 98.36,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 0.99
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.132,
+            0.132,
+            0.133,
+            0.118,
+            0.123,
+            0.099,
+            0.107,
+            0.156
+          ],
+          "roc": 99.8,
+          "ap": 98.15,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.142,
+            0.116,
+            0.139,
+            0.119,
+            0.125,
+            0.095,
+            0.102,
+            0.162
+          ],
+          "roc": 99.63,
+          "ap": 97.2,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 2.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.156,
+            0.127,
+            0.14,
+            0.11,
+            0.119,
+            0.072,
+            0.084,
+            0.192
+          ],
+          "roc": 99.78,
+          "ap": 97.59,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.143,
+            0.121,
+            0.137,
+            0.118,
+            0.124,
+            0.1,
+            0.107,
+            0.151
+          ],
+          "roc": 99.65,
+          "ap": 97.23,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Residual_FDSS_Nested": {
+      "roc": 99.87,
+      "ap": 98.67,
+      "f1_max": 95.0,
+      "retro_r_fp10": 97.0,
+      "retro_r_fp20": 100.0,
+      "locked_1pct": {
+        "recall": 95.0,
+        "tp": 95,
+        "fp": 10,
+        "actual_fpr": 0.99
+      },
+      "locked_2pct": {
+        "recall": 100.0,
+        "tp": 100,
+        "fp": 18,
+        "actual_fpr": 1.79
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.5,
+          "norm_weights": [
+            0.163,
+            0.158,
+            0.164,
+            0.177,
+            0.164,
+            0.173
+          ],
+          "roc": 99.88,
+          "ap": 98.68,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.152,
+            0.142,
+            0.142,
+            0.204,
+            0.16,
+            0.2
+          ],
+          "roc": 100.0,
+          "ap": 100.0,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.0
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 2.5,
+          "norm_weights": [
+            0.166,
+            0.163,
+            0.167,
+            0.169,
+            0.165,
+            0.17
+          ],
+          "roc": 99.88,
+          "ap": 98.92,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 2.5,
+          "norm_weights": [
+            0.166,
+            0.165,
+            0.167,
+            0.168,
+            0.165,
+            0.169
+          ],
+          "roc": 99.78,
+          "ap": 97.46,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.171,
+            0.148,
+            0.165,
+            0.18,
+            0.159,
+            0.178
+          ],
+          "roc": 99.98,
+          "ap": 99.76,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Branch1_EqualWt": {
+      "roc": 99.43,
+      "ap": 95.14,
+      "f1_max": 88.17,
+      "retro_r_fp10": 85.0,
+      "retro_r_fp20": 90.0,
+      "locked_1pct": {
+        "recall": 87.0,
+        "tp": 87,
+        "fp": 12,
+        "actual_fpr": 1.19
+      },
+      "locked_2pct": {
+        "recall": 94.0,
+        "tp": 94,
+        "fp": 25,
+        "actual_fpr": 2.49
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.73,
+          "ap": 98.08,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 2.48
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.28,
+          "ap": 95.06,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.3,
+          "ap": 95.3,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 3.98
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.43,
+          "ap": 91.71,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 2.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.45,
+          "ap": 95.32,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Residual_FDSS_EqualWt": {
+      "roc": 99.87,
+      "ap": 98.62,
+      "f1_max": 95.52,
+      "retro_r_fp10": 97.0,
+      "retro_r_fp20": 100.0,
+      "locked_1pct": {
+        "recall": 95.0,
+        "tp": 95,
+        "fp": 10,
+        "actual_fpr": 0.99
+      },
+      "locked_2pct": {
+        "recall": 100.0,
+        "tp": 100,
+        "fp": 20,
+        "actual_fpr": 1.99
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.88,
+          "ap": 98.68,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 100.0,
+          "ap": 100.0,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.9,
+          "ap": 99.1,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.78,
+          "ap": 97.46,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.98,
+          "ap": 99.76,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    }
+  },
+  "no_tta_1x": {
+    "DINOv2L_Scalar_Unlabeled": {
+      "roc": 97.54,
+      "ap": 90.23,
+      "f1_max": 85.71,
+      "retro_r_fp10": 82.0,
+      "retro_r_fp20": 88.0,
+      "locked_1pct": {
+        "recall": 79.0,
+        "tp": 79,
+        "fp": 5,
+        "actual_fpr": 0.5
+      },
+      "locked_2pct": {
+        "recall": 85.0,
+        "tp": 85,
+        "fp": 15,
+        "actual_fpr": 1.49
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 99.5,
+          "ap": 93.61,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.99
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 95.06,
+          "ap": 84.59,
+          "lock1_rec": 70.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 75.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 96.54,
+          "ap": 91.39,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 99.6,
+          "ap": 97.18,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            1.0
+          ],
+          "roc": 96.44,
+          "ap": 83.82,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 75.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Branch1_Nested": {
+      "roc": 99.35,
+      "ap": 94.93,
+      "f1_max": 88.32,
+      "retro_r_fp10": 87.0,
+      "retro_r_fp20": 91.0,
+      "locked_1pct": {
+        "recall": 88.0,
+        "tp": 88,
+        "fp": 11,
+        "actual_fpr": 1.09
+      },
+      "locked_2pct": {
+        "recall": 93.0,
+        "tp": 93,
+        "fp": 22,
+        "actual_fpr": 2.19
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.333,
+            0.332,
+            0.335
+          ],
+          "roc": 99.8,
+          "ap": 98.21,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.334
+          ],
+          "roc": 99.25,
+          "ap": 95.03,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 1.0,
+          "norm_weights": [
+            0.337,
+            0.325,
+            0.337
+          ],
+          "roc": 99.15,
+          "ap": 93.69,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 3.98
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.334
+          ],
+          "roc": 99.6,
+          "ap": 95.34,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 5.0,
+          "norm_weights": [
+            0.334,
+            0.332,
+            0.334
+          ],
+          "roc": 99.23,
+          "ap": 94.74,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Scalar_Nested": {
+      "roc": 99.33,
+      "ap": 95.57,
+      "f1_max": 91.28,
+      "retro_r_fp10": 89.0,
+      "retro_r_fp20": 93.0,
+      "locked_1pct": {
+        "recall": 89.0,
+        "tp": 89,
+        "fp": 9,
+        "actual_fpr": 0.89
+      },
+      "locked_2pct": {
+        "recall": 92.0,
+        "tp": 92,
+        "fp": 14,
+        "actual_fpr": 1.39
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.175,
+            0.147,
+            0.176,
+            0.14,
+            0.154,
+            0.095,
+            0.113
+          ],
+          "roc": 99.8,
+          "ap": 97.81,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.99,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.16,
+            0.16,
+            0.161,
+            0.137,
+            0.144,
+            0.114,
+            0.124
+          ],
+          "roc": 98.03,
+          "ap": 92.48,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.203,
+            0.117,
+            0.174,
+            0.146,
+            0.158,
+            0.092,
+            0.11
+          ],
+          "roc": 99.23,
+          "ap": 95.32,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.186,
+            0.149,
+            0.185,
+            0.137,
+            0.149,
+            0.089,
+            0.105
+          ],
+          "roc": 99.85,
+          "ap": 98.56,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.195,
+            0.123,
+            0.181,
+            0.139,
+            0.149,
+            0.098,
+            0.113
+          ],
+          "roc": 99.3,
+          "ap": 95.07,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 80.0,
+          "lock2_fpr": 1.0
+        }
+      ]
+    },
+    "Lite_Residual_Nested": {
+      "roc": 99.43,
+      "ap": 96.62,
+      "f1_max": 93.14,
+      "retro_r_fp10": 95.0,
+      "retro_r_fp20": 97.0,
+      "locked_1pct": {
+        "recall": 93.0,
+        "tp": 93,
+        "fp": 9,
+        "actual_fpr": 0.89
+      },
+      "locked_2pct": {
+        "recall": 95.0,
+        "tp": 95,
+        "fp": 15,
+        "actual_fpr": 1.49
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.187,
+            0.172,
+            0.188,
+            0.262,
+            0.191
+          ],
+          "roc": 99.83,
+          "ap": 98.03,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.195,
+            0.182,
+            0.184,
+            0.243,
+            0.195
+          ],
+          "roc": 99.2,
+          "ap": 95.49,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.206,
+            0.173,
+            0.199,
+            0.224,
+            0.198
+          ],
+          "roc": 99.75,
+          "ap": 97.75,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.203,
+            0.163,
+            0.2,
+            0.245,
+            0.188
+          ],
+          "roc": 99.83,
+          "ap": 98.26,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 2.5,
+          "norm_weights": [
+            0.201,
+            0.198,
+            0.201,
+            0.202,
+            0.198
+          ],
+          "roc": 99.78,
+          "ap": 98.45,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.0
+        }
+      ]
+    },
+    "Lite_Scalar_FDSS_Nested": {
+      "roc": 99.43,
+      "ap": 96.47,
+      "f1_max": 92.78,
+      "retro_r_fp10": 94.0,
+      "retro_r_fp20": 97.0,
+      "locked_1pct": {
+        "recall": 92.0,
+        "tp": 92,
+        "fp": 6,
+        "actual_fpr": 0.6
+      },
+      "locked_2pct": {
+        "recall": 94.0,
+        "tp": 94,
+        "fp": 11,
+        "actual_fpr": 1.09
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.14,
+            0.118,
+            0.136,
+            0.118,
+            0.129,
+            0.082,
+            0.095,
+            0.182
+          ],
+          "roc": 99.8,
+          "ap": 97.67,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 0.99
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.5,
+          "norm_weights": [
+            0.131,
+            0.132,
+            0.133,
+            0.12,
+            0.123,
+            0.107,
+            0.113,
+            0.142
+          ],
+          "roc": 99.78,
+          "ap": 97.94,
+          "lock1_rec": 80.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.167,
+            0.092,
+            0.133,
+            0.117,
+            0.125,
+            0.076,
+            0.088,
+            0.201
+          ],
+          "roc": 99.38,
+          "ap": 96.85,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.155,
+            0.122,
+            0.147,
+            0.112,
+            0.122,
+            0.071,
+            0.083,
+            0.188
+          ],
+          "roc": 99.83,
+          "ap": 98.23,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.165,
+            0.093,
+            0.141,
+            0.118,
+            0.125,
+            0.088,
+            0.1,
+            0.17
+          ],
+          "roc": 99.68,
+          "ap": 97.59,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 1.0
+        }
+      ]
+    },
+    "Lite_Residual_FDSS_Nested": {
+      "roc": 99.81,
+      "ap": 97.49,
+      "f1_max": 95.0,
+      "retro_r_fp10": 96.0,
+      "retro_r_fp20": 100.0,
+      "locked_1pct": {
+        "recall": 96.0,
+        "tp": 96,
+        "fp": 8,
+        "actual_fpr": 0.8
+      },
+      "locked_2pct": {
+        "recall": 97.0,
+        "tp": 97,
+        "fp": 11,
+        "actual_fpr": 1.09
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.152,
+            0.14,
+            0.148,
+            0.218,
+            0.159,
+            0.184
+          ],
+          "roc": 99.83,
+          "ap": 98.03,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": 0.05,
+          "norm_weights": [
+            0.159,
+            0.142,
+            0.148,
+            0.204,
+            0.16,
+            0.187
+          ],
+          "roc": 100.0,
+          "ap": 100.0,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.0
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.17,
+            0.14,
+            0.16,
+            0.183,
+            0.159,
+            0.188
+          ],
+          "roc": 99.83,
+          "ap": 98.49,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": 0.2,
+          "norm_weights": [
+            0.163,
+            0.151,
+            0.166,
+            0.18,
+            0.156,
+            0.184
+          ],
+          "roc": 99.78,
+          "ap": 97.46,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": 1.0,
+          "norm_weights": [
+            0.168,
+            0.161,
+            0.168,
+            0.17,
+            0.163,
+            0.17
+          ],
+          "roc": 99.95,
+          "ap": 99.55,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.5
+        }
+      ]
+    },
+    "Branch1_EqualWt": {
+      "roc": 99.36,
+      "ap": 94.98,
+      "f1_max": 88.32,
+      "retro_r_fp10": 87.0,
+      "retro_r_fp20": 92.0,
+      "locked_1pct": {
+        "recall": 88.0,
+        "tp": 88,
+        "fp": 11,
+        "actual_fpr": 1.09
+      },
+      "locked_2pct": {
+        "recall": 93.0,
+        "tp": 93,
+        "fp": 22,
+        "actual_fpr": 2.19
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.8,
+          "ap": 98.21,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.25,
+          "ap": 95.03,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 0.5,
+          "lock2_rec": 85.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.13,
+          "ap": 93.61,
+          "lock1_rec": 85.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 90.0,
+          "lock2_fpr": 3.98
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.6,
+          "ap": 95.34,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 2.49
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            0.333,
+            0.333,
+            0.333
+          ],
+          "roc": 99.23,
+          "ap": 94.74,
+          "lock1_rec": 75.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        }
+      ]
+    },
+    "Lite_Residual_FDSS_EqualWt": {
+      "roc": 99.84,
+      "ap": 98.34,
+      "f1_max": 94.58,
+      "retro_r_fp10": 96.0,
+      "retro_r_fp20": 100.0,
+      "locked_1pct": {
+        "recall": 96.0,
+        "tp": 96,
+        "fp": 8,
+        "actual_fpr": 0.8
+      },
+      "locked_2pct": {
+        "recall": 97.0,
+        "tp": 97,
+        "fp": 12,
+        "actual_fpr": 1.19
+      },
+      "per_fold": [
+        {
+          "outer_fold": 0,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.85,
+          "ap": 98.36,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 1,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.95,
+          "ap": 99.51,
+          "lock1_rec": 90.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.5
+        },
+        {
+          "outer_fold": 2,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.78,
+          "ap": 97.98,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 1.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 1.49
+        },
+        {
+          "outer_fold": 3,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.78,
+          "ap": 97.46,
+          "lock1_rec": 100.0,
+          "lock1_fpr": 1.49,
+          "lock2_rec": 100.0,
+          "lock2_fpr": 1.99
+        },
+        {
+          "outer_fold": 4,
+          "selected_reg": null,
+          "norm_weights": [
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167,
+            0.167
+          ],
+          "roc": 99.95,
+          "ap": 99.55,
+          "lock1_rec": 95.0,
+          "lock1_fpr": 0.0,
+          "lock2_rec": 95.0,
+          "lock2_fpr": 0.5
+        }
+      ]
+    }
+  },
+  "bootstraps": {
+    "tta_4x_LiteScalar_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 1.38,
+      "boot_mean_delta_ap_pp": 1.35,
+      "ci95_ap": [
+        -0.89,
+        4.25
+      ],
+      "p_ap_raw": 0.269,
+      "p_ap_finite_corr": 0.2694,
+      "raw_delta_rfp_pp": 4.0,
+      "boot_mean_delta_rfp_pp": 4.21,
+      "ci95_rfp": [
+        -2.86,
+        11.32
+      ],
+      "p_rfp_raw": 0.278,
+      "p_rfp_finite_corr": 0.2784
+    },
+    "tta_4x_LiteResidual_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 2.56,
+      "boot_mean_delta_ap_pp": 2.55,
+      "ci95_ap": [
+        -0.74,
+        6.31
+      ],
+      "p_ap_raw": 0.136,
+      "p_ap_finite_corr": 0.1364,
+      "raw_delta_rfp_pp": 10.0,
+      "boot_mean_delta_rfp_pp": 8.94,
+      "ci95_rfp": [
+        2.25,
+        16.22
+      ],
+      "p_rfp_raw": 0.01,
+      "p_rfp_finite_corr": 0.0105
+    },
+    "tta_4x_LiteResFDSS_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 4.13,
+      "boot_mean_delta_ap_pp": 4.15,
+      "ci95_ap": [
+        1.55,
+        7.64
+      ],
+      "p_ap_raw": 0.0,
+      "p_ap_finite_corr": 0.0005,
+      "raw_delta_rfp_pp": 12.0,
+      "boot_mean_delta_rfp_pp": 11.86,
+      "ci95_rfp": [
+        4.9,
+        19.61
+      ],
+      "p_rfp_raw": 0.0,
+      "p_rfp_finite_corr": 0.0005
+    },
+    "tta_4x_LiteResFDSS_vs_LiteRes": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 1.57,
+      "boot_mean_delta_ap_pp": 1.59,
+      "ci95_ap": [
+        0.23,
+        3.53
+      ],
+      "p_ap_raw": 0.012,
+      "p_ap_finite_corr": 0.0125,
+      "raw_delta_rfp_pp": 2.0,
+      "boot_mean_delta_rfp_pp": 2.93,
+      "ci95_rfp": [
+        -1.03,
+        7.69
+      ],
+      "p_rfp_raw": 0.241,
+      "p_rfp_finite_corr": 0.2414
+    },
+    "tta_4x_LiteRes_vs_DINO_Unlab": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 6.86,
+      "boot_mean_delta_ap_pp": 6.9,
+      "ci95_ap": [
+        3.32,
+        11.15
+      ],
+      "p_ap_raw": 0.0,
+      "p_ap_finite_corr": 0.0005,
+      "raw_delta_rfp_pp": 13.0,
+      "boot_mean_delta_rfp_pp": 13.07,
+      "ci95_rfp": [
+        4.85,
+        22.43
+      ],
+      "p_rfp_raw": 0.001,
+      "p_rfp_finite_corr": 0.0015
+    },
+    "no_tta_1x_LiteScalar_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 0.64,
+      "boot_mean_delta_ap_pp": 0.63,
+      "ci95_ap": [
+        -1.12,
+        2.4
+      ],
+      "p_ap_raw": 0.485,
+      "p_ap_finite_corr": 0.4853,
+      "raw_delta_rfp_pp": 2.0,
+      "boot_mean_delta_rfp_pp": 3.99,
+      "ci95_rfp": [
+        -1.98,
+        10.87
+      ],
+      "p_rfp_raw": 0.278,
+      "p_rfp_finite_corr": 0.2784
+    },
+    "no_tta_1x_LiteResidual_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 1.7,
+      "boot_mean_delta_ap_pp": 1.7,
+      "ci95_ap": [
+        -0.11,
+        3.66
+      ],
+      "p_ap_raw": 0.061,
+      "p_ap_finite_corr": 0.0615,
+      "raw_delta_rfp_pp": 8.0,
+      "boot_mean_delta_rfp_pp": 7.62,
+      "ci95_rfp": [
+        1.06,
+        15.12
+      ],
+      "p_rfp_raw": 0.028,
+      "p_rfp_finite_corr": 0.0285
+    },
+    "no_tta_1x_LiteResFDSS_vs_B1": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 2.56,
+      "boot_mean_delta_ap_pp": 2.59,
+      "ci95_ap": [
+        -0.21,
+        5.29
+      ],
+      "p_ap_raw": 0.072,
+      "p_ap_finite_corr": 0.0725,
+      "raw_delta_rfp_pp": 9.0,
+      "boot_mean_delta_rfp_pp": 10.87,
+      "ci95_rfp": [
+        4.54,
+        18.89
+      ],
+      "p_rfp_raw": 0.0,
+      "p_rfp_finite_corr": 0.0005
+    },
+    "no_tta_1x_LiteResFDSS_vs_LiteRes": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 0.87,
+      "boot_mean_delta_ap_pp": 0.89,
+      "ci95_ap": [
+        -0.87,
+        2.82
+      ],
+      "p_ap_raw": 0.312,
+      "p_ap_finite_corr": 0.3123,
+      "raw_delta_rfp_pp": 1.0,
+      "boot_mean_delta_rfp_pp": 3.25,
+      "ci95_rfp": [
+        0.0,
+        9.47
+      ],
+      "p_rfp_raw": 0.234,
+      "p_rfp_finite_corr": 0.2344
+    },
+    "no_tta_1x_LiteRes_vs_DINO_Unlab": {
+      "n_boot": 2000,
+      "max_fp": 10,
+      "raw_delta_ap_pp": 6.39,
+      "boot_mean_delta_ap_pp": 6.42,
+      "ci95_ap": [
+        2.96,
+        10.39
+      ],
+      "p_ap_raw": 0.0,
+      "p_ap_finite_corr": 0.0005,
+      "raw_delta_rfp_pp": 13.0,
+      "boot_mean_delta_rfp_pp": 12.21,
+      "ci95_rfp": [
+        3.22,
+        22.11
+      ],
+      "p_rfp_raw": 0.008,
+      "p_rfp_finite_corr": 0.0085
+    }
+  },
+  "elapsed_sec": 7623.3
+}

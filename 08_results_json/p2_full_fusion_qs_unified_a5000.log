@@ -1,0 +1,61 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+
+=== PART 1 (P2-1A): Industrial Lot-II 5x4 Nested CV (Branch 1 + Q+S Full Fusion) ===
+  Lot-II cohort: 179 boards, 271 def, 22 glare hard negatives
+  Stage-1 aligned 179 Lot-II boards (4 at 180 deg) in 23.1s
+  [Lot-II Inner (0,1)] Q+S DINO+WRN done in 56.5s
+  [Lot-II Inner (0,2)] Q+S DINO+WRN done in 55.9s
+  [Lot-II Inner (0,3)] Q+S DINO+WRN done in 55.9s
+  [Lot-II Inner (0,4)] Q+S DINO+WRN done in 55.9s
+  [Lot-II Inner (1,2)] Q+S DINO+WRN done in 56.1s
+  [Lot-II Inner (1,3)] Q+S DINO+WRN done in 56.0s
+  [Lot-II Inner (1,4)] Q+S DINO+WRN done in 56.2s
+  [Lot-II Inner (2,3)] Q+S DINO+WRN done in 56.1s
+  [Lot-II Inner (2,4)] Q+S DINO+WRN done in 56.3s
+  [Lot-II Inner (3,4)] Q+S DINO+WRN done in 56.1s
+  [Lot-II Outer 0] Q+S DINO+WRN done in 60.4s
+  [Lot-II Outer 1] Q+S DINO+WRN done in 60.3s
+  [Lot-II Outer 2] Q+S DINO+WRN done in 60.2s
+  [Lot-II Outer 3] Q+S DINO+WRN done in 60.5s
+  [Lot-II Outer 4] Q+S DINO+WRN done in 61.0s
+  [Lot-II 5x4 Branch1             ] ROC=95.03 AP=87.37 R@30=70.85 Lock=68.63(1.71%, 26 FP, gl=5/22) Q85=77.78(6/35)
+  [Lot-II 5x4 Lite_Residual_QDS   ] ROC=96.02 AP=89.34 R@30=77.49 Lock=73.06(1.45%, 22 FP, gl=3/22) Q85=81.94(3/35)
+  [Lot-II 5x4 Lite_Residual_QS    ] ROC=95.97 AP=89.60 R@30=76.75 Lock=73.06(1.38%, 21 FP, gl=3/22) Q85=81.94(3/35)
+  [Lot-II 5x4 Lite_Res_FDSS_QS    ] ROC=95.72 AP=89.70 R@30=76.01 Lock=73.06(1.32%, 20 FP, gl=2/22) Q85=80.56(3/35)
+  [Lot-II 5x4 ResHead_DINOv2L_QS  ] ROC=92.88 AP=82.94 R@30=66.05 Lock=64.58(1.78%, 27 FP, gl=3/22) Q85=83.33(6/35)
+  [Lot-II Bootstrap] QS vs B1: {'ap': {'delta': 2.23, 'ci95': [0.77, 3.75], 'p': 0.0055}, 'r30': {'delta': 5.9, 'ci95': [0.38, 10.35], 'p': 0.0355}} | QS vs QDS: {'ap': {'delta': 0.26, 'ci95': [-0.3, 0.8], 'p': 0.3803}, 'r30': {'delta': -0.74, 'ci95': [-4.17, 1.13], 'p': 0.4413}}
+
+=== PART 2 (P2-1B): Frozen Lot-II -> VisA Full-Fusion Transfer (Q+S vs Q+D+S) ===
+  [Lot-II->VisA Lite_Residual_QDS   ] pcb1-4=[92.18 / 88.86 / 80.81 / 96.75] | Macro Ens=89.65 (no-p3=92.60) | B1=60.50(0.81%) | R@1%=67.00
+  [Lot-II->VisA Lite_Residual_QS    ] pcb1-4=[91.92 / 89.14 / 83.25 / 97.37] | Macro Ens=90.42 (no-p3=92.81) | B1=60.50(0.93%) | R@1%=68.50
+  [Lot-II->VisA Lite_Res_FDSS_QS    ] pcb1-4=[91.48 / 88.24 / 86.65 / 97.67] | Macro Ens=91.01 (no-p3=92.46) | B1=61.00(0.87%) | R@1%=70.50
+  [Lot-II->VisA ResHead_DINOv2L_QS  ] pcb1-4=[90.19 / 91.56 / 94.42 / 97.93] | Macro Ens=93.53 (no-p3=93.23) | B1=72.50(0.93%) | R@1%=76.50
+  [Lot-II->VisA Boot Lite-Res QS vs QDS]: {'pcb1': {'delta': -0.26, 'ci95': [-1.49, 1.03], 'p': 0.6442}, 'pcb2': {'delta': 0.28, 'ci95': [-1.29, 1.96], 'p': 0.5442}, 'pcb3': {'delta': 2.44, 'ci95': [1.12, 3.87], 'p': 0.0005}, 'pcb4': {'delta': 0.62, 'ci95': [-0.02, 1.36], 'p': 0.0615}}
+
+=== PART 3 (P2-1C): VisA 5x4 Independent Supervised & 12-Dir VisA->VisA Full-Fusion Q+S ===
+  [VisA Sup pcb1] B1=98.17 | QDS=99.46(99.0%) | QS=99.24(99.0%) in 738.0s
+  [VisA Sup pcb2] B1=96.93 | QDS=98.38(97.0%) | QS=98.46(96.0%) in 741.3s
+  [VisA Sup pcb3] B1=94.53 | QDS=97.10(96.0%) | QS=97.23(95.0%) in 740.1s
+  [VisA Sup pcb4] B1=95.25 | QDS=99.58(100.0%) | QS=99.66(99.0%) in 740.9s
+  [VisA Sup Macro] B1={'macro_ap': 96.22, 'macro_roc': 99.49, 'l1_rec': 93.0, 'l1_fp_total': 44, 'l1_fpr_pool': 1.1} | QDS={'macro_ap': 98.63, 'macro_roc': 99.78, 'l1_rec': 98.0, 'l1_fp_total': 34, 'l1_fpr_pool': 0.85} | QS={'macro_ap': 98.65, 'macro_roc': 99.81, 'l1_rec': 97.25, 'l1_fp_total': 39, 'l1_fpr_pool': 0.97} | boot={'QS_vs_B1_pool': {'delta': 2.57, 'ci95': [0.88, 4.63], 'p': 0.0005}, 'QS_vs_QDS_pool': {'delta': 0.16, 'ci95': [-0.2, 0.59], 'p': 0.4203}}
+  Running 12 directed VisA->VisA frozen full-fusion Q+S transfers...
+  [VisA->VisA 12-dir Lite_Residual_QS    ] Mean/Ens AP=91.7/92.59 (no-p3=95.04) | B1=72.5(1.28%) | R@1%=75.08
+  [VisA->VisA 12-dir ResHead_DINOv2L_QS  ] Mean/Ens AP=94.55/94.68 (no-p3=94.39) | B1=77.75(1.18%) | R@1%=77.0
+
+=== PART 4 (P2-2): Multi-Anchor Stage-1 Sensitivity for FULL Multi-Branch Fusion ===
+Traceback (most recent call last):
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_p2_full_fusion_qs_unified_a5000.py", line 1282, in <module>
+    main()
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_p2_full_fusion_qs_unified_a5000.py", line 1273, in main
+    p4 = run_part4_multianchor_full_fusion(lot2_qs_heads, lot2_qs_pkgs)
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_p2_full_fusion_qs_unified_a5000.py", line 1159, in run_part4_multianchor_full_fusion
+    _, d_ev = base.compute_boundary_masked_residuals(feats_d, labels, tr_mask, {"cal": cal_nrm.tolist(), "test": test_idx.tolist()}, r=2)
+  File "/home/gongwl/.conda/envs/env1/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_visa_pcb_e2e_supervised.py", line 659, in compute_boundary_masked_residuals
+    tr_qs, tr_ds, tr_st, _, _ = query_subset(tr_b, exclude_self=True)
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_visa_pcb_e2e_supervised.py", line 653, in query_subset
+    qs, ds, st, t1, t3 = pool_self(q_gpu, best_ref, dist_top3)
+  File "/home/gongwl/tvc_exp/visa_v2_exp/exp_visa_pcb_e2e_supervised.py", line 566, in pool_self
+    delta = q_vchw.float() - ref_vchw.float()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 360.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 347.06 MiB is free. Process 1477626 has 20.95 GiB memory in use. Including non-PyTorch memory, this process has 2.19 GiB memory in use. Of the allocated memory 1.69 GiB is allocated by PyTorch, and 25.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

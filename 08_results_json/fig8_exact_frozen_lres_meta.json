@@ -1,0 +1,140 @@
+{
+  "parity": {
+    "pcb1": {
+      "lr_ap": 92.18,
+      "ref_lr_ap": 92.18,
+      "lr_tp": 72,
+      "lr_fp": 3,
+      "rd_ap": 89.27,
+      "ref_rd_ap": 89.27
+    },
+    "pcb2": {
+      "lr_ap": 88.86,
+      "ref_lr_ap": 88.86,
+      "lr_tp": 47,
+      "lr_fp": 3,
+      "rd_ap": 89.46,
+      "ref_rd_ap": 89.46
+    },
+    "pcb3": {
+      "lr_ap": 80.82,
+      "ref_lr_ap": 80.81,
+      "lr_tp": 36,
+      "lr_fp": 4,
+      "rd_ap": 93.36,
+      "ref_rd_ap": 93.36
+    },
+    "pcb4": {
+      "lr_ap": 96.75,
+      "ref_lr_ap": 96.75,
+      "lr_tp": 87,
+      "lr_fp": 3,
+      "rd_ap": 95.6,
+      "ref_rd_ap": 95.6
+    }
+  },
+  "cases": {
+    "pcb1__opt_miss_recovered": {
+      "layout": "pcb1",
+      "rel_tail": "Anomaly/074.JPG",
+      "y": 1,
+      "local_i": 477,
+      "global_idx": 1078,
+      "Frozen_Lite_Residual": {
+        "score": 0.178617,
+        "thr_1pct": 0.117921,
+        "decision": "TP"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.833423,
+        "thr_1pct": 0.432656,
+        "decision": "TP"
+      }
+    },
+    "pcb2__opt_miss_recovered": {
+      "layout": "pcb2",
+      "rel_tail": "Anomaly/082.JPG",
+      "y": 1,
+      "local_i": 482,
+      "global_idx": 1083,
+      "Frozen_Lite_Residual": {
+        "score": 0.124186,
+        "thr_1pct": 0.146415,
+        "decision": "FN"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.494761,
+        "thr_1pct": 0.305419,
+        "decision": "TP"
+      }
+    },
+    "pcb2__opt_fp_eliminated": {
+      "layout": "pcb2",
+      "rel_tail": "Normal/0987.JPG",
+      "y": 0,
+      "local_i": 338,
+      "global_idx": 829,
+      "Frozen_Lite_Residual": {
+        "score": 0.050918,
+        "thr_1pct": 0.146415,
+        "decision": "TN"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.010406,
+        "thr_1pct": 0.305419,
+        "decision": "TN"
+      }
+    },
+    "pcb3__opt_miss_recovered": {
+      "layout": "pcb3",
+      "rel_tail": "Anomaly/025.JPG",
+      "y": 1,
+      "local_i": 430,
+      "global_idx": 1031,
+      "Frozen_Lite_Residual": {
+        "score": 0.365307,
+        "thr_1pct": 0.358447,
+        "decision": "TP"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.296809,
+        "thr_1pct": 0.116094,
+        "decision": "TP"
+      }
+    },
+    "pcb3__shared_fn": {
+      "layout": "pcb3",
+      "rel_tail": "Anomaly/056.JPG",
+      "y": 1,
+      "local_i": 461,
+      "global_idx": 1062,
+      "Frozen_Lite_Residual": {
+        "score": 0.105144,
+        "thr_1pct": 0.358447,
+        "decision": "FN"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.022457,
+        "thr_1pct": 0.116094,
+        "decision": "FN"
+      }
+    },
+    "pcb4__opt_miss_recovered": {
+      "layout": "pcb4",
+      "rel_tail": "Anomaly/018.JPG",
+      "y": 1,
+      "local_i": 422,
+      "global_idx": 1023,
+      "Frozen_Lite_Residual": {
+        "score": 0.283367,
+        "thr_1pct": 0.083954,
+        "decision": "TP"
+      },
+      "Frozen_ResHead_DINOv2L": {
+        "score": 0.947987,
+        "thr_1pct": 0.212351,
+        "decision": "TP"
+      }
+    }
+  }
+}

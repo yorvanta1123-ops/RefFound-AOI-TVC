@@ -1,0 +1,229 @@
+=== REAL END-TO-END RAM-TO-SCORE FULL-BOARD TIMING (OUTER FOLD 0) ===
+Building REAL Fold 0 training-only normal feature banks from 144 training boards...
+Real Fold 0 normal banks ready in 156.3s | per-slot M_s = [131, 88, 139, 94, 141, 123, 134, 89, 138, 135]
+Preloading all 35 real 20 MP Outer Fold 0 test boards into host RAM...
+{
+  "gpu": "NVIDIA RTX A5000",
+  "outer_fold_benchmarked": 0,
+  "n_warmup_boards": 5,
+  "n_timed_boards": 30,
+  "timed_board_ids": [
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120,
+    125,
+    130,
+    135,
+    140,
+    145,
+    150,
+    155,
+    160,
+    165,
+    170,
+    175,
+    180
+  ],
+  "real_bank_sizes_per_slot": [
+    131,
+    88,
+    139,
+    94,
+    141,
+    123,
+    134,
+    89,
+    138,
+    135
+  ],
+  "configurations": {
+    "1x": {
+      "stages_ms": {
+        "stage1_cpu_ms": {
+          "mean_ms": 289.46,
+          "std_ms": 1.91,
+          "median_ms": 288.39,
+          "p95_ms": 293.34
+        },
+        "stage2_phot_cpu_ms": {
+          "mean_ms": 66.72,
+          "std_ms": 1.6,
+          "median_ms": 66.6,
+          "p95_ms": 69.26
+        },
+        "branch1_gpu_ms": {
+          "mean_ms": 19.38,
+          "std_ms": 0.23,
+          "median_ms": 19.37,
+          "p95_ms": 19.73
+        },
+        "fdss_gpu_ms": {
+          "mean_ms": 5.15,
+          "std_ms": 0.06,
+          "median_ms": 5.15,
+          "p95_ms": 5.25
+        },
+        "found_extract_gpu_ms": {
+          "mean_ms": 161.03,
+          "std_ms": 0.73,
+          "median_ms": 160.92,
+          "p95_ms": 162.06
+        },
+        "bank_match_gpu_ms": {
+          "mean_ms": 8587.71,
+          "std_ms": 33.4,
+          "median_ms": 8572.12,
+          "p95_ms": 8651.72
+        },
+        "reshead_gpu_ms": {
+          "mean_ms": 3.63,
+          "std_ms": 0.15,
+          "median_ms": 3.6,
+          "p95_ms": 3.79
+        },
+        "fusion_thr_cpu_ms": {
+          "mean_ms": 0.17,
+          "std_ms": 0.01,
+          "median_ms": 0.17,
+          "p95_ms": 0.19
+        }
+      },
+      "end_to_end_ram_to_score_ms": {
+        "Branch1_Nested": {
+          "mean_ms": 375.74,
+          "std_ms": 2.29,
+          "median_ms": 375.12,
+          "p95_ms": 379.8
+        },
+        "Lite_Scalar_Nested": {
+          "mean_ms": 9124.48,
+          "std_ms": 33.53,
+          "median_ms": 9110.3,
+          "p95_ms": 9188.2
+        },
+        "Lite_Residual_Nested": {
+          "mean_ms": 9128.11,
+          "std_ms": 33.54,
+          "median_ms": 9113.86,
+          "p95_ms": 9191.88
+        },
+        "Lite_Residual_FDSS_Nested": {
+          "mean_ms": 9133.26,
+          "std_ms": 33.55,
+          "median_ms": 9118.95,
+          "p95_ms": 9197.07
+        }
+      }
+    },
+    "4x": {
+      "stages_ms": {
+        "stage1_cpu_ms": {
+          "mean_ms": 293.25,
+          "std_ms": 10.07,
+          "median_ms": 290.39,
+          "p95_ms": 315.26
+        },
+        "stage2_phot_cpu_ms": {
+          "mean_ms": 66.5,
+          "std_ms": 1.14,
+          "median_ms": 66.58,
+          "p95_ms": 67.48
+        },
+        "branch1_gpu_ms": {
+          "mean_ms": 72.83,
+          "std_ms": 0.48,
+          "median_ms": 72.73,
+          "p95_ms": 73.69
+        },
+        "fdss_gpu_ms": {
+          "mean_ms": 19.84,
+          "std_ms": 1.01,
+          "median_ms": 19.61,
+          "p95_ms": 20.11
+        },
+        "found_extract_gpu_ms": {
+          "mean_ms": 161.1,
+          "std_ms": 0.55,
+          "median_ms": 160.99,
+          "p95_ms": 161.79
+        },
+        "bank_match_gpu_ms": {
+          "mean_ms": 8552.62,
+          "std_ms": 5.67,
+          "median_ms": 8553.35,
+          "p95_ms": 8560.5
+        },
+        "reshead_gpu_ms": {
+          "mean_ms": 3.73,
+          "std_ms": 0.14,
+          "median_ms": 3.77,
+          "p95_ms": 3.94
+        },
+        "fusion_thr_cpu_ms": {
+          "mean_ms": 0.18,
+          "std_ms": 0.01,
+          "median_ms": 0.17,
+          "p95_ms": 0.18
+        }
+      },
+      "end_to_end_ram_to_score_ms": {
+        "Branch1_Nested": {
+          "mean_ms": 432.75,
+          "std_ms": 10.17,
+          "median_ms": 429.66,
+          "p95_ms": 455.37
+        },
+        "Lite_Scalar_Nested": {
+          "mean_ms": 9146.48,
+          "std_ms": 9.62,
+          "median_ms": 9146.52,
+          "p95_ms": 9162.77
+        },
+        "Lite_Residual_Nested": {
+          "mean_ms": 9150.21,
+          "std_ms": 9.6,
+          "median_ms": 9150.24,
+          "p95_ms": 9166.37
+        },
+        "Lite_Residual_FDSS_Nested": {
+          "mean_ms": 9170.05,
+          "std_ms": 9.6,
+          "median_ms": 9170.27,
+          "p95_ms": 9186.04
+        }
+      }
+    }
+  },
+  "parity_vs_published_csv_max_abs_diff": {
+    "1x": {
+      "Branch1_Nested": 0.000191,
+      "Lite_Scalar_Nested": 0.000454,
+      "Lite_Residual_Nested": 0.000896,
+      "Lite_Residual_FDSS_Nested": 0.000714
+    },
+    "4x": {
+      "Branch1_Nested": 7.8e-05,
+      "Lite_Scalar_Nested": 0.000303,
+      "Lite_Residual_Nested": 0.000889,
+      "Lite_Residual_FDSS_Nested": 0.000709
+    }
+  },
+  "peak_vram_gib": 7.066
+}
+
+=== REAL RAM-TO-SCORE TIMING COMPLETE -> /home/gongwl/tvc_exp/tvc_real_ram_to_score_timing.json ===

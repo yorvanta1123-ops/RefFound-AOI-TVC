@@ -1,0 +1,16 @@
+[Init] Loading frozen DINOv2-L and WRN50-2 from local offline HF cache...
+=== PART 4 (LOW-VRAM): Multi-Anchor Stage-1 Sensitivity for UNIFIED Q+S Full Fusion ===
+  [P2-2 UNIFIED pcb1 anc#  0] L-Res(QS)=91.75 (B1=83.0, FPR=1.75) in 98.2s
+  [P2-2 UNIFIED pcb1 anc#100] L-Res(QS)=92.92 (B1=83.0, FPR=2.49) in 93.1s
+  [P2-2 UNIFIED pcb1 anc#250] L-Res(QS)=93.02 (B1=84.0, FPR=2.00) in 92.8s
+  [P2-2 UNIFIED pcb2 anc#  0] L-Res(QS)=88.77 (B1=53.0, FPR=0.75) in 96.4s
+  [P2-2 UNIFIED pcb2 anc#100] L-Res(QS)=88.56 (B1=49.0, FPR=0.50) in 95.3s
+  [P2-2 UNIFIED pcb2 anc#250] L-Res(QS)=89.38 (B1=55.0, FPR=0.75) in 95.3s
+  [P2-2 UNIFIED pcb3 anc#  0] L-Res(QS)=82.98 (B1=51.0, FPR=1.74) in 96.7s
+  [P2-2 UNIFIED pcb3 anc#100] L-Res(QS)=85.25 (B1=45.0, FPR=0.50) in 95.2s
+  [P2-2 UNIFIED pcb3 anc#250] L-Res(QS)=83.19 (B1=48.0, FPR=0.74) in 95.2s
+  [P2-2 UNIFIED pcb4 anc#  0] L-Res(QS)=96.88 (B1=88.0, FPR=1.49) in 96.5s
+  [P2-2 UNIFIED pcb4 anc#100] L-Res(QS)=96.55 (B1=90.0, FPR=2.24) in 95.2s
+  [P2-2 UNIFIED pcb4 anc#250] L-Res(QS)=97.67 (B1=87.0, FPR=1.24) in 94.9s
+
+[UNIFIED PART 4 DONE in 1144.9s] MACRO L-Res(QS) = {'macro_ap_by_anchor': {'0': 90.09, '100': 90.82, '250': 90.81}, 'macro_ap_range': 0.73, 'max_per_pcb_ap_range': 2.27}
