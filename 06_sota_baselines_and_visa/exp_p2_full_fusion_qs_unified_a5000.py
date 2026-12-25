@@ -1245,12 +1245,13 @@ def main():
     parser = argparse.ArgumentParser(
         description="Unified matched-preprocessing full-fusion Q+S ablation and multi-anchor audit. "
                     "Pass --visa-only (or --part visa) to run public VisA supervised & 12-direction VisA->VisA Q+S "
-                    "independently without private industrial Lot-II imagery or caches."
+                    "(Table 7(b)) using Step 2-3 VisA outputs plus the Step 5 VisA feature cache "
+                    "(cache/visa_p0_respacks.npz, generated with released Lot-II weights; zero private industrial raw images)."
     )
     parser.add_argument("--visa-only", action="store_true",
-                        help="Run ONLY Part 3 (public VisA supervised 5x4 CV & 12-direction VisA->VisA full-fusion Q+S; zero industrial data required).")
+                        help="Run ONLY Part 3 (public VisA supervised 5x4 CV & 12-direction VisA->VisA full-fusion Q+S; requires Step 2-3 VisA outputs + Step 5 cache/visa_p0_respacks.npz, zero private industrial raw images).")
     parser.add_argument("--part", choices=["all", "visa", "lot2", "lot2_to_visa", "multianchor"], default="all",
-                        help="Select execution stage (default: all; 'visa' requires only public VisA + Step 2/3 VisA checkpoints).")
+                        help="Select execution stage (default: all; 'visa' requires Step 2-3 VisA checkpoints + Step 5 cache/visa_p0_respacks.npz, zero private industrial raw images).")
     parser.add_argument("--visa-dir", default=None, help="Override VISA_DIR (default: env VISA_DIR or ./data/VisA_pcb).")
     parser.add_argument("--out-dir", default=None, help="Override VISA_E2E_OUT (default: env VISA_E2E_OUT or ./visa_outputs).")
     parser.add_argument("--out-json", default=None, help="Optional explicit output JSON path.")
