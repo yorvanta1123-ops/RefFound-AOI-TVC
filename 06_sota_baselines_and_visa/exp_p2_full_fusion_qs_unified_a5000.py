@@ -16,19 +16,16 @@ P2 Reviewer High-Impact Experiments on RTX A5000 (<1.5 GiB peak VRAM):
                   Lite-Residual Q+S, ResHead_DINOv2L, d_t3) across 3 disjoint normal anchors
                   per VisA layout (12 runs).
 """
-import os, sys, gc, re, csv, glob, math, json, time
+import os, sys, gc, re, csv, glob, math, json, time, argparse
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ["HF_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["TORCH_HOME"] = "/home/gongwl/dsp_a5000_exp/hf_cache"
-os.environ["VISA_DIR"] = "/home/gongwl/caee_exp/VisA_pcb"
-os.environ["VISA_E2E_OUT"] = "/home/gongwl/tvc_exp/visa_v2_exp"
-os.environ["LOT2_WT_DIR"] = "/home/gongwl/tvc_exp/zero_leak_5x4_outer_weights"
-os.environ["LOT2_ROOT"] = "/home/gongwl/tvc_exp"
-os.environ["LOT2_RAW_DIR"] = "/home/gongwl/photo/RO"
-os.environ["V7_TOOL_DIR"] = "/home/gongwl/dsp_a5000_exp/v7_tool"
-os.environ["LOT2_META_NPZ"] = "/home/gongwl/dsp_a5000_exp/v9_local_kref_224x420.npz"
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
+os.environ.setdefault("VISA_DIR", "./data/VisA_pcb")
+os.environ.setdefault("VISA_E2E_OUT", "./visa_outputs")
+os.environ.setdefault("LOT2_WT_DIR", "./lot2_outer_weights")
+os.environ.setdefault("LOT2_ROOT", "./lot2_outputs")
+os.environ.setdefault("LOT2_RAW_DIR", "./lot2_raw_png")
+os.environ.setdefault("V7_TOOL_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "01_lot1_and_registration"))
+os.environ.setdefault("LOT2_META_NPZ", "./lot2_data/v9_local_kref_224x420.npz")
 
 import cv2
 import numpy as np
@@ -41,6 +38,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 from sklearn.preprocessing import StandardScaler, normalize
 from sklearn.linear_model import LogisticRegression
 
+SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
 VISA_DIR     = os.environ["VISA_DIR"]
 VISA_E2E_OUT = os.environ["VISA_E2E_OUT"]
 LOT2_WT_DIR  = os.environ["LOT2_WT_DIR"]
@@ -51,7 +49,7 @@ NPZ_META     = os.environ["LOT2_META_NPZ"]
 LOT2_CACHE   = os.path.join(LOT2_ROOT, "zero_leak_5x4_cache")
 OUT_JSON     = os.path.join(VISA_E2E_OUT, "p2_full_fusion_qs_unified_a5000.json")
 
-for p in (VISA_E2E_OUT, LOT2_ROOT, V7_TOOL):
+for p in (SCRIPT_DIR, VISA_E2E_OUT, LOT2_ROOT, V7_TOOL):
     if p not in sys.path and os.path.isdir(p):
         sys.path.insert(0, p)
 
@@ -1243,39 +1241,83 @@ def run_part4_multianchor_full_fusion(lot2_qs_heads, lot2_qs_fusion_pkgs):
 
 
 def main():
+    global VISA_DIR, VISA_E2E_OUT, LOT2_WT_DIR, LOT2_ROOT, RAW_DIR, LOT2_CACHE, OUT_JSON
+    parser = argparse.ArgumentParser(
+        description="Unified matched-preprocessing full-fusion Q+S ablation and multi-anchor audit. "
+                    "Pass --visa-only (or --part visa) to run public VisA supervised & 12-direction VisA->VisA Q+S "
+                    "independently without private industrial Lot-II imagery or caches."
+    )
+    parser.add_argument("--visa-only", action="store_true",
+                        help="Run ONLY Part 3 (public VisA supervised 5x4 CV & 12-direction VisA->VisA full-fusion Q+S; zero industrial data required).")
+    parser.add_argument("--part", choices=["all", "visa", "lot2", "lot2_to_visa", "multianchor"], default="all",
+                        help="Select execution stage (default: all; 'visa' requires only public VisA + Step 2/3 VisA checkpoints).")
+    parser.add_argument("--visa-dir", default=None, help="Override VISA_DIR (default: env VISA_DIR or ./data/VisA_pcb).")
+    parser.add_argument("--out-dir", default=None, help="Override VISA_E2E_OUT (default: env VISA_E2E_OUT or ./visa_outputs).")
+    parser.add_argument("--out-json", default=None, help="Optional explicit output JSON path.")
+    args = parser.parse_args()
+
+    if args.visa_dir:
+        VISA_DIR = args.visa_dir
+        os.environ["VISA_DIR"] = VISA_DIR
+        base.VISA_DIR = VISA_DIR
+    if args.out_dir:
+        VISA_E2E_OUT = args.out_dir
+        os.environ["VISA_E2E_OUT"] = VISA_E2E_OUT
+        base.OUT_DIR = VISA_E2E_OUT
+    os.makedirs(os.path.join(VISA_E2E_OUT, "cache"), exist_ok=True)
+    part = "visa" if args.visa_only else args.part
+    if args.out_json:
+        OUT_JSON = args.out_json
+    elif part == "visa":
+        OUT_JSON = os.path.join(VISA_E2E_OUT, "p2_full_fusion_qs_unified_visa_only.json")
+    else:
+        OUT_JSON = os.path.join(VISA_E2E_OUT, "p2_full_fusion_qs_unified_a5000.json")
+
     t_all = time.time()
     out = json.load(open(OUT_JSON)) if os.path.exists(OUT_JSON) else {}
-    qs_ckpt_path = os.path.join(VISA_E2E_OUT, "cache", "lot2_qs_unified_outer_heads_and_pkgs.pt")
-    if "part1_lot2_full_fusion_qs" in out and os.path.exists(qs_ckpt_path):
-        ck = torch.load(qs_ckpt_path, map_location="cpu", weights_only=False)
-        lot2_qs_heads, lot2_qs_pkgs = ck["heads"], ck["pkgs"]
-        print("[Resume] Loaded Part 1 Lot-II Q+S heads & pkgs from cache!", flush=True)
-    else:
-        p1, lot2_qs_heads, lot2_qs_pkgs = run_part1_lot2_full_fusion_qs()
-        out["part1_lot2_full_fusion_qs"] = p1
-        torch.save({"heads": lot2_qs_heads, "pkgs": lot2_qs_pkgs}, qs_ckpt_path)
+
+    if part == "visa":
+        p3 = run_part3_visa_sup_and_v2v_full_fusion_qs()
+        out["part3_visa_sup_and_v2v_full_fusion_qs"] = p3
+        out["total_elapsed_sec"] = round(time.time() - t_all, 1)
         with open(OUT_JSON, "w") as f:
             json.dump(out, f, indent=2)
+        print(f"\n[PUBLIC VISA-ONLY Q+S FULL-FUSION DONE in {round(time.time() - t_all, 1)}s] -> {OUT_JSON}", flush=True)
+        return
 
-    if "part2_lot2_to_visa_full_fusion_qs" not in out:
+    qs_ckpt_path = os.path.join(VISA_E2E_OUT, "cache", "lot2_qs_unified_outer_heads_and_pkgs.pt")
+    lot2_qs_heads, lot2_qs_pkgs = None, None
+    if part in ("all", "lot2", "lot2_to_visa", "multianchor"):
+        if os.path.exists(qs_ckpt_path) and (part != "lot2" or "part1_lot2_full_fusion_qs" in out):
+            ck = torch.load(qs_ckpt_path, map_location="cpu", weights_only=False)
+            lot2_qs_heads, lot2_qs_pkgs = ck["heads"], ck["pkgs"]
+            print("[Resume] Loaded Part 1 Lot-II Q+S heads & pkgs from cache!", flush=True)
+        else:
+            p1, lot2_qs_heads, lot2_qs_pkgs = run_part1_lot2_full_fusion_qs()
+            out["part1_lot2_full_fusion_qs"] = p1
+            torch.save({"heads": lot2_qs_heads, "pkgs": lot2_qs_pkgs}, qs_ckpt_path)
+            with open(OUT_JSON, "w") as f:
+                json.dump(out, f, indent=2)
+
+    if part in ("all", "lot2_to_visa") and "part2_lot2_to_visa_full_fusion_qs" not in out:
         p2 = run_part2_lot2_to_visa_full_fusion_qs(lot2_qs_heads, lot2_qs_pkgs)
         out["part2_lot2_to_visa_full_fusion_qs"] = p2
         with open(OUT_JSON, "w") as f:
             json.dump(out, f, indent=2)
 
-    if "part3_visa_sup_and_v2v_full_fusion_qs" not in out:
+    if part == "all" and "part3_visa_sup_and_v2v_full_fusion_qs" not in out:
         p3 = run_part3_visa_sup_and_v2v_full_fusion_qs()
         out["part3_visa_sup_and_v2v_full_fusion_qs"] = p3
         with open(OUT_JSON, "w") as f:
             json.dump(out, f, indent=2)
 
-    if "part4_multianchor_full_fusion" not in out:
+    if part in ("all", "multianchor") and "part4_multianchor_full_fusion" not in out:
         p4 = run_part4_multianchor_full_fusion(lot2_qs_heads, lot2_qs_pkgs)
         out["part4_multianchor_full_fusion"] = p4
         out["total_elapsed_sec"] = round(time.time() - t_all, 1)
         with open(OUT_JSON, "w") as f:
             json.dump(out, f, indent=2)
-    print(f"\n[ALL P2 FULL-FUSION Q+S & MULTI-ANCHOR DONE in {round(time.time() - t_all, 1)}s] -> {OUT_JSON}", flush=True)
+    print(f"\n[P2 FULL-FUSION Q+S ({part}) DONE in {round(time.time() - t_all, 1)}s] -> {OUT_JSON}", flush=True)
 
 
 if __name__ == "__main__":

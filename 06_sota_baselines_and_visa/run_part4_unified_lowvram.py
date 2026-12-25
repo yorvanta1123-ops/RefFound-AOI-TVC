@@ -1,8 +1,11 @@
-import os, gc, csv, json, time
+import os, sys, gc, csv, json, time
 import numpy as np
 import torch
 
-os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ.setdefault("HF_HUB_OFFLINE", "0")
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
 import exp_p2_full_fusion_qs_unified_a5000 as mod
 
 base = mod.base
